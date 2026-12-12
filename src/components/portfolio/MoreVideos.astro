@@ -1,0 +1,26 @@
+---
+const videos = [
+  { slug: 'poupanca-43-ganhadores', title: 'Os ganhadores das mini bikes elétricas' },
+  { slug: 'poupanca-concorra-premios', title: 'Poupe com o Sicredi e concorra a prêmios' },
+  { slug: 'poupanca-programada', title: 'Poupança programada no Sicredi' },
+  { slug: 'seguro-vida-contemplado', title: 'Associado contemplado no sorteio do Seguro de Vida' },
+  { slug: 'assembleia-digital-sicredi', title: 'Como participar da Assembleia Digital' },
+  { slug: 'inauguracao-vila-nova', title: 'Inauguração da agência Vila Nova' },
+  { slug: 'movimento-batalhao-getulio-vargas', title: 'Movimento nas agências Batalhão e Getúlio Vargas' },
+];
+---
+
+<details class="more-videos">
+  <summary>Ver mais produções audiovisuais</summary>
+  <div class="more-videos-grid">
+    {videos.map(({ slug, title }) => (
+      <figure>
+        <video controls preload="none" playsinline aria-label={title} poster={`/media/videos/posters/${slug}.webp`}>
+          <source src={`/media/videos/${slug}.mp4`} type="video/mp4" />
+          Seu navegador não suporta reprodução de vídeo.
+        </video>
+        <figcaption>{title}</figcaption>
+      </figure>
+    ))}
+  </div>
+</details>

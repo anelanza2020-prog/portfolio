@@ -20,6 +20,7 @@
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
+		"sharp": "^0.35.6",
 		"wrangler": "4.136.1"
 	},
 	"engines": {
@@ -28,11 +29,15 @@
 	"private": true,
 	"scripts": {
 		"astro": "astro",
+		"prebuild": "node scripts/prepare-public-media.mjs",
 		"build": "astro build",
 		"cf-typegen": "wrangler types",
-		"check": "astro build && tsc && wrangler deploy --dry-run",
-		"deploy": "wrangler deploy",
+		"check": "npm run build && tsc && wrangler deploy --dry-run",
+		"deploy": "node scripts/deploy.mjs",
+		"predev": "node scripts/prepare-public-media.mjs",
 		"dev": "astro dev",
+		"media:optimize": "node scripts/optimize-media.mjs",
+		"media:sync": "node scripts/media-sync.mjs",
 		"preview": "astro build && wrangler dev"
 	},
 	"type": "module"

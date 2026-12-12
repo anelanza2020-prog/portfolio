@@ -1,0 +1,1250 @@
+{
+  "docs/ane-beatriz-lanza-curriculo.pdf": {
+    "key": "docs/ane-beatriz-lanza-curriculo.pdf",
+    "size": 211048,
+    "hash": "391f758cb7a6",
+    "contentType": "application/pdf"
+  },
+  "illustrations/caveira.webp": {
+    "key": "illustrations/caveira.webp",
+    "size": 40598,
+    "hash": "200bb3ea12d4",
+    "contentType": "image/webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "illustrations/foguete.webp": {
+    "key": "illustrations/foguete.webp",
+    "size": 7458,
+    "hash": "ff2801f26270",
+    "contentType": "image/webp",
+    "width": 1085,
+    "height": 1083
+  },
+  "illustrations/morceguito.webp": {
+    "key": "illustrations/morceguito.webp",
+    "size": 22190,
+    "hash": "0f4a564dde24",
+    "contentType": "image/webp",
+    "width": 1155,
+    "height": 1026
+  },
+  "illustrations/sicredi-jaragua-futsal.webp": {
+    "key": "illustrations/sicredi-jaragua-futsal.webp",
+    "size": 2804676,
+    "hash": "4953ff665501",
+    "contentType": "image/webp",
+    "width": 2160,
+    "height": 1350
+  },
+  "illustrations/stormtrooper.webp": {
+    "key": "illustrations/stormtrooper.webp",
+    "size": 74218,
+    "hash": "8c124b1200a9",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "portfolio/ilustracoes/caveira.webp": {
+    "key": "portfolio/ilustracoes/caveira.webp",
+    "size": 29488,
+    "hash": "9eb4dd509704",
+    "contentType": "image/webp",
+    "width": 760,
+    "height": 760
+  },
+  "portfolio/ilustracoes/foguete.webp": {
+    "key": "portfolio/ilustracoes/foguete.webp",
+    "size": 13982,
+    "hash": "bfbf4bd10e2a",
+    "contentType": "image/webp",
+    "width": 760,
+    "height": 760
+  },
+  "portfolio/ilustracoes/morcego.webp": {
+    "key": "portfolio/ilustracoes/morcego.webp",
+    "size": 12118,
+    "hash": "b1750534c2f9",
+    "contentType": "image/webp",
+    "width": 760,
+    "height": 675
+  },
+  "portfolio/ilustracoes/stormtrooper-pop-art.webp": {
+    "key": "portfolio/ilustracoes/stormtrooper-pop-art.webp",
+    "size": 59098,
+    "hash": "b4516acee9e5",
+    "contentType": "image/webp",
+    "width": 608,
+    "height": 760
+  },
+  "portfolio/perfil/ane-beatriz-retrato.webp": {
+    "key": "portfolio/perfil/ane-beatriz-retrato.webp",
+    "size": 38650,
+    "hash": "816faf00792f",
+    "contentType": "image/webp",
+    "width": 800,
+    "height": 1000
+  },
+  "portfolio/projetos/agenda-eventos/carrossel-capa.webp": {
+    "key": "portfolio/projetos/agenda-eventos/carrossel-capa.webp",
+    "size": 14050,
+    "hash": "8c89de617a73",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 698
+  },
+  "portfolio/projetos/agenda-eventos/carrossel-joinville.webp": {
+    "key": "portfolio/projetos/agenda-eventos/carrossel-joinville.webp",
+    "size": 26988,
+    "hash": "3e93f8ba8c17",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 698
+  },
+  "portfolio/projetos/agenda-eventos/carrossel-schroeder-corupa.webp": {
+    "key": "portfolio/projetos/agenda-eventos/carrossel-schroeder-corupa.webp",
+    "size": 21984,
+    "hash": "9f29e475191e",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 698
+  },
+  "portfolio/projetos/agenda-eventos/stories-joinville.webp": {
+    "key": "portfolio/projetos/agenda-eventos/stories-joinville.webp",
+    "size": 23686,
+    "hash": "19edd7969fa4",
+    "contentType": "image/webp",
+    "width": 460,
+    "height": 818
+  },
+  "portfolio/projetos/agenda-eventos/stories-schroeder-corupa.webp": {
+    "key": "portfolio/projetos/agenda-eventos/stories-schroeder-corupa.webp",
+    "size": 19926,
+    "hash": "d34db665129f",
+    "contentType": "image/webp",
+    "width": 460,
+    "height": 817
+  },
+  "portfolio/projetos/agenda-eventos/stories-semana.webp": {
+    "key": "portfolio/projetos/agenda-eventos/stories-semana.webp",
+    "size": 15198,
+    "hash": "ae2cb7969eb6",
+    "contentType": "image/webp",
+    "width": 460,
+    "height": 819
+  },
+  "portfolio/projetos/aniversarios/balneario-picarras-63.webp": {
+    "key": "portfolio/projetos/aniversarios/balneario-picarras-63.webp",
+    "size": 168196,
+    "hash": "b8b9760653f6",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/barra-do-sul-34.webp": {
+    "key": "portfolio/projetos/aniversarios/barra-do-sul-34.webp",
+    "size": 220454,
+    "hash": "bd1190cde2bf",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/barra-velha-65.webp": {
+    "key": "portfolio/projetos/aniversarios/barra-velha-65.webp",
+    "size": 242734,
+    "hash": "bdf2bc9bd993",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/campo-alegre-129.webp": {
+    "key": "portfolio/projetos/aniversarios/campo-alegre-129.webp",
+    "size": 192960,
+    "hash": "f44a327f443f",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/corupa-129.webp": {
+    "key": "portfolio/projetos/aniversarios/corupa-129.webp",
+    "size": 255558,
+    "hash": "cef14cc8c059",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/garuva-63.webp": {
+    "key": "portfolio/projetos/aniversarios/garuva-63.webp",
+    "size": 151172,
+    "hash": "37cd20d6dc13",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/guaramirim-77.webp": {
+    "key": "portfolio/projetos/aniversarios/guaramirim-77.webp",
+    "size": 221764,
+    "hash": "c8ac68931720",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/itapoa-37.webp": {
+    "key": "portfolio/projetos/aniversarios/itapoa-37.webp",
+    "size": 227176,
+    "hash": "d6bd06550485",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/jaragua-do-sul-150.webp": {
+    "key": "portfolio/projetos/aniversarios/jaragua-do-sul-150.webp",
+    "size": 134588,
+    "hash": "9daf74557df9",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/joinville-175.webp": {
+    "key": "portfolio/projetos/aniversarios/joinville-175.webp",
+    "size": 321422,
+    "hash": "263f203d0541",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/massaranduba-65.webp": {
+    "key": "portfolio/projetos/aniversarios/massaranduba-65.webp",
+    "size": 164316,
+    "hash": "ed0a8e58d923",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/penha-68.webp": {
+    "key": "portfolio/projetos/aniversarios/penha-68.webp",
+    "size": 212024,
+    "hash": "6d868d3e52e3",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/sao-bento-do-sul-153.webp": {
+    "key": "portfolio/projetos/aniversarios/sao-bento-do-sul-153.webp",
+    "size": 314884,
+    "hash": "9ad81a21f46c",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/sao-francisco-do-sul-367.webp": {
+    "key": "portfolio/projetos/aniversarios/sao-francisco-do-sul-367.webp",
+    "size": 264214,
+    "hash": "9addf5e1de79",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/sao-joao-itaperiu-34.webp": {
+    "key": "portfolio/projetos/aniversarios/sao-joao-itaperiu-34.webp",
+    "size": 139814,
+    "hash": "4e5e3e59ad7c",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/aniversarios/schroeder-62.webp": {
+    "key": "portfolio/projetos/aniversarios/schroeder-62.webp",
+    "size": 219050,
+    "hash": "2ece5590abc3",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "portfolio/projetos/podcast/capa-fala-sicredi.webp": {
+    "key": "portfolio/projetos/podcast/capa-fala-sicredi.webp",
+    "size": 11244,
+    "hash": "f9db1e8b0c40",
+    "contentType": "image/webp",
+    "width": 800,
+    "height": 800
+  },
+  "portfolio/projetos/podcast/icone-perfil.webp": {
+    "key": "portfolio/projetos/podcast/icone-perfil.webp",
+    "size": 6258,
+    "hash": "2eeb776a149a",
+    "contentType": "image/webp",
+    "width": 473,
+    "height": 473
+  },
+  "portfolio/projetos/podcast/lower-third.webp": {
+    "key": "portfolio/projetos/podcast/lower-third.webp",
+    "size": 6670,
+    "hash": "0d921120316c",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 210
+  },
+  "portfolio/projetos/poupanca/capa-poupanca-2024.jpg": {
+    "key": "portfolio/projetos/poupanca/capa-poupanca-2024.jpg",
+    "size": 60903,
+    "hash": "dc9fcdfe6c92",
+    "contentType": "image/jpeg"
+  },
+  "portfolio/projetos/projecta/capa-simbolo.webp": {
+    "key": "portfolio/projetos/projecta/capa-simbolo.webp",
+    "size": 9584,
+    "hash": "a3705840203d",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 900
+  },
+  "portfolio/projetos/projecta/feed-maquina-projetora.webp": {
+    "key": "portfolio/projetos/projecta/feed-maquina-projetora.webp",
+    "size": 44648,
+    "hash": "5a5b2032fc23",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
+  },
+  "portfolio/projetos/projecta/feed-menos-gente.webp": {
+    "key": "portfolio/projetos/projecta/feed-menos-gente.webp",
+    "size": 48814,
+    "hash": "2b792a39da33",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
+  },
+  "portfolio/projetos/projecta/feed-reboco-projetado.webp": {
+    "key": "portfolio/projetos/projecta/feed-reboco-projetado.webp",
+    "size": 48640,
+    "hash": "908475db67a9",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
+  },
+  "portfolio/projetos/projecta/mao-de-obra-01.webp": {
+    "key": "portfolio/projetos/projecta/mao-de-obra-01.webp",
+    "size": 34434,
+    "hash": "0373bc7592e4",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/mao-de-obra-02.webp": {
+    "key": "portfolio/projetos/projecta/mao-de-obra-02.webp",
+    "size": 29122,
+    "hash": "07170466ff6d",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/mao-de-obra-03.webp": {
+    "key": "portfolio/projetos/projecta/mao-de-obra-03.webp",
+    "size": 28534,
+    "hash": "fa316b46337e",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/mao-de-obra-04.webp": {
+    "key": "portfolio/projetos/projecta/mao-de-obra-04.webp",
+    "size": 31700,
+    "hash": "330203ec5360",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/maquina-projetora-01.webp": {
+    "key": "portfolio/projetos/projecta/maquina-projetora-01.webp",
+    "size": 47554,
+    "hash": "01906af14554",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/maquina-projetora-02.webp": {
+    "key": "portfolio/projetos/projecta/maquina-projetora-02.webp",
+    "size": 25418,
+    "hash": "db78256308b2",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/maquina-projetora-03.webp": {
+    "key": "portfolio/projetos/projecta/maquina-projetora-03.webp",
+    "size": 46648,
+    "hash": "97bf4d65ac6b",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/maquina-projetora-04.webp": {
+    "key": "portfolio/projetos/projecta/maquina-projetora-04.webp",
+    "size": 29906,
+    "hash": "93f6cb337010",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "portfolio/projetos/projecta/marca-capacete.webp": {
+    "key": "portfolio/projetos/projecta/marca-capacete.webp",
+    "size": 5686,
+    "hash": "bd93b4bd5a2f",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
+  },
+  "portfolio/projetos/projecta/post-lancamento.webp": {
+    "key": "portfolio/projetos/projecta/post-lancamento.webp",
+    "size": 57122,
+    "hash": "9487e4a9ad56",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 693
+  },
+  "profile/ane-beatriz-portrait.webp": {
+    "key": "profile/ane-beatriz-portrait.webp",
+    "size": 994640,
+    "hash": "64aed274ddce",
+    "contentType": "image/webp",
+    "width": 1000,
+    "height": 1250
+  },
+  "projects/aniversarios-cidades/balneario-picarras-63.webp": {
+    "key": "projects/aniversarios-cidades/balneario-picarras-63.webp",
+    "size": 1768934,
+    "hash": "fc9a8af30fac",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/barra-do-sul-34.webp": {
+    "key": "projects/aniversarios-cidades/barra-do-sul-34.webp",
+    "size": 1736574,
+    "hash": "3030ce78c3b8",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/barra-velha-65.webp": {
+    "key": "projects/aniversarios-cidades/barra-velha-65.webp",
+    "size": 1910434,
+    "hash": "2a601014aa44",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/campo-alegre-129.webp": {
+    "key": "projects/aniversarios-cidades/campo-alegre-129.webp",
+    "size": 1727200,
+    "hash": "96e311422ab7",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/corupa-129.webp": {
+    "key": "projects/aniversarios-cidades/corupa-129.webp",
+    "size": 1946870,
+    "hash": "b7def708069f",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/garuva-63.webp": {
+    "key": "projects/aniversarios-cidades/garuva-63.webp",
+    "size": 1569610,
+    "hash": "5b9eeea0a10c",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/guaramirim-77.webp": {
+    "key": "projects/aniversarios-cidades/guaramirim-77.webp",
+    "size": 1955962,
+    "hash": "4103a859e4da",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/itapoa-37.webp": {
+    "key": "projects/aniversarios-cidades/itapoa-37.webp",
+    "size": 1776576,
+    "hash": "d97e769fac4c",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/jaragua-do-sul-150.webp": {
+    "key": "projects/aniversarios-cidades/jaragua-do-sul-150.webp",
+    "size": 1813834,
+    "hash": "db307cd68c57",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/joinville-175.webp": {
+    "key": "projects/aniversarios-cidades/joinville-175.webp",
+    "size": 2219076,
+    "hash": "7fa71316a4a7",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/massaranduba-65.webp": {
+    "key": "projects/aniversarios-cidades/massaranduba-65.webp",
+    "size": 1704244,
+    "hash": "e11623913c8a",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/penha-68.webp": {
+    "key": "projects/aniversarios-cidades/penha-68.webp",
+    "size": 1841880,
+    "hash": "7a672f8e02a7",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/sao-bento-do-sul-153.webp": {
+    "key": "projects/aniversarios-cidades/sao-bento-do-sul-153.webp",
+    "size": 2318036,
+    "hash": "30ec472928c9",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/sao-francisco-do-sul-367.webp": {
+    "key": "projects/aniversarios-cidades/sao-francisco-do-sul-367.webp",
+    "size": 1972714,
+    "hash": "50d56a4e01f0",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/sao-joao-do-itaperiu-34.webp": {
+    "key": "projects/aniversarios-cidades/sao-joao-do-itaperiu-34.webp",
+    "size": 1880226,
+    "hash": "d11baa627ed8",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/aniversarios-cidades/schroeder-62.webp": {
+    "key": "projects/aniversarios-cidades/schroeder-62.webp",
+    "size": 1799968,
+    "hash": "e2d59f3be019",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/calendario-eventos/carrossel-01-capa.webp": {
+    "key": "projects/calendario-eventos/carrossel-01-capa.webp",
+    "size": 993142,
+    "hash": "5058ad8aa365",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1450
+  },
+  "projects/calendario-eventos/carrossel-02-joinville.webp": {
+    "key": "projects/calendario-eventos/carrossel-02-joinville.webp",
+    "size": 35186,
+    "hash": "b59d4666dad9",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1450
+  },
+  "projects/calendario-eventos/carrossel-03-schroeder-corupa.webp": {
+    "key": "projects/calendario-eventos/carrossel-03-schroeder-corupa.webp",
+    "size": 28664,
+    "hash": "5ac0280452c8",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1450
+  },
+  "projects/calendario-eventos/cover.webp": {
+    "key": "projects/calendario-eventos/cover.webp",
+    "size": 224742,
+    "hash": "703bfb9cb388",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 1208
+  },
+  "projects/calendario-eventos/stories-01-capa.webp": {
+    "key": "projects/calendario-eventos/stories-01-capa.webp",
+    "size": 1884402,
+    "hash": "d53ebb474f8b",
+    "contentType": "image/webp",
+    "width": 1079,
+    "height": 1920
+  },
+  "projects/calendario-eventos/stories-02-semana.webp": {
+    "key": "projects/calendario-eventos/stories-02-semana.webp",
+    "size": 40542,
+    "hash": "ec85f0a8cdc2",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1920
+  },
+  "projects/calendario-eventos/stories-03-joinville.webp": {
+    "key": "projects/calendario-eventos/stories-03-joinville.webp",
+    "size": 28784,
+    "hash": "6e9304e5c775",
+    "contentType": "image/webp",
+    "width": 1081,
+    "height": 1920
+  },
+  "projects/fala-sicredi-podcast/cover.webp": {
+    "key": "projects/fala-sicredi-podcast/cover.webp",
+    "size": 44410,
+    "hash": "50e5256416d5",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
+  },
+  "projects/fala-sicredi-podcast/icone-perfil.webp": {
+    "key": "projects/fala-sicredi-podcast/icone-perfil.webp",
+    "size": 4596,
+    "hash": "adaa424abcea",
+    "contentType": "image/webp",
+    "width": 413,
+    "height": 413
+  },
+  "projects/fala-sicredi-podcast/logo-transparente.svg": {
+    "key": "projects/fala-sicredi-podcast/logo-transparente.svg",
+    "size": 10623,
+    "hash": "d2e73e3911bb",
+    "contentType": "image/svg+xml"
+  },
+  "projects/fala-sicredi-podcast/logo-verde.svg": {
+    "key": "projects/fala-sicredi-podcast/logo-verde.svg",
+    "size": 10452,
+    "hash": "6bd85cb0656b",
+    "contentType": "image/svg+xml"
+  },
+  "projects/fala-sicredi-podcast/lower-third.webp": {
+    "key": "projects/fala-sicredi-podcast/lower-third.webp",
+    "size": 5950,
+    "hash": "2886ddf46d4e",
+    "contentType": "image/webp",
+    "width": 834,
+    "height": 834
+  },
+  "projects/poupanca-rende-mais/cover.webp": {
+    "key": "projects/poupanca-rende-mais/cover.webp",
+    "size": 295002,
+    "hash": "0995625d9730",
+    "contentType": "image/webp",
+    "width": 897,
+    "height": 897
+  },
+  "projects/poupanca-rende-mais/thumb-como-participar.webp": {
+    "key": "projects/poupanca-rende-mais/thumb-como-participar.webp",
+    "size": 681402,
+    "hash": "49dc18eaaff4",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/poupanca-rende-mais/thumb-mini-bike.webp": {
+    "key": "projects/poupanca-rende-mais/thumb-mini-bike.webp",
+    "size": 763548,
+    "hash": "e565fd1fbfd9",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/poupanca-rende-mais/thumb-poupanca-programada.webp": {
+    "key": "projects/poupanca-rende-mais/thumb-poupanca-programada.webp",
+    "size": 1047142,
+    "hash": "f65c8eb572d3",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/projecta/carrossel-mao-de-obra-01.webp": {
+    "key": "projects/projecta/carrossel-mao-de-obra-01.webp",
+    "size": 1226086,
+    "hash": "9d68b2a2eafe",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-mao-de-obra-02.webp": {
+    "key": "projects/projecta/carrossel-mao-de-obra-02.webp",
+    "size": 289334,
+    "hash": "8faa37c2abda",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-mao-de-obra-03.webp": {
+    "key": "projects/projecta/carrossel-mao-de-obra-03.webp",
+    "size": 821656,
+    "hash": "c9c57ab8b14b",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-mao-de-obra-04.webp": {
+    "key": "projects/projecta/carrossel-mao-de-obra-04.webp",
+    "size": 540182,
+    "hash": "37b62ccb9b3a",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-maquina-01.webp": {
+    "key": "projects/projecta/carrossel-maquina-01.webp",
+    "size": 1630926,
+    "hash": "4f66053d8895",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-maquina-02.webp": {
+    "key": "projects/projecta/carrossel-maquina-02.webp",
+    "size": 354974,
+    "hash": "b77706062d5f",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-maquina-03.webp": {
+    "key": "projects/projecta/carrossel-maquina-03.webp",
+    "size": 1011974,
+    "hash": "de7173dbea73",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/carrossel-maquina-04.webp": {
+    "key": "projects/projecta/carrossel-maquina-04.webp",
+    "size": 975238,
+    "hash": "c251b18959c2",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/projecta/cover.webp": {
+    "key": "projects/projecta/cover.webp",
+    "size": 31538,
+    "hash": "face483694cf",
+    "contentType": "image/webp",
+    "width": 4500,
+    "height": 4500
+  },
+  "projects/projecta/feed-01-cronograma.webp": {
+    "key": "projects/projecta/feed-01-cronograma.webp",
+    "size": 930696,
+    "hash": "ae3f3768e0ee",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "projects/projecta/feed-02-menos-gente.webp": {
+    "key": "projects/projecta/feed-02-menos-gente.webp",
+    "size": 984144,
+    "hash": "7b4561ef68d7",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "projects/projecta/feed-03-maquina-disponivel.webp": {
+    "key": "projects/projecta/feed-03-maquina-disponivel.webp",
+    "size": 855266,
+    "hash": "51574e5919b4",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "projects/projecta/feed-04-reboco-projetado.webp": {
+    "key": "projects/projecta/feed-04-reboco-projetado.webp",
+    "size": 931150,
+    "hash": "66333171a49f",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "projects/projecta/logo-antigo.webp": {
+    "key": "projects/projecta/logo-antigo.webp",
+    "size": 1027280,
+    "hash": "a8230764e49b",
+    "contentType": "image/webp",
+    "width": 2294,
+    "height": 1530
+  },
+  "projects/projecta/logo-branco.svg": {
+    "key": "projects/projecta/logo-branco.svg",
+    "size": 3674,
+    "hash": "743ed16bd066",
+    "contentType": "image/svg+xml"
+  },
+  "projects/projecta/logo-cinza.svg": {
+    "key": "projects/projecta/logo-cinza.svg",
+    "size": 3023,
+    "hash": "6005ffff4e7b",
+    "contentType": "image/svg+xml"
+  },
+  "projects/projecta/logo-icone.webp": {
+    "key": "projects/projecta/logo-icone.webp",
+    "size": 3230,
+    "hash": "a9765cc7aff5",
+    "contentType": "image/webp",
+    "width": 834,
+    "height": 834
+  },
+  "projects/projecta/logo-principal.svg": {
+    "key": "projects/projecta/logo-principal.svg",
+    "size": 11778,
+    "hash": "150f545783fb",
+    "contentType": "image/svg+xml"
+  },
+  "projects/projecta/post-lancamento-01.webp": {
+    "key": "projects/projecta/post-lancamento-01.webp",
+    "size": 1230336,
+    "hash": "3a3d594e40c0",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "projects/sicredi-night-run/cover.webp": {
+    "key": "projects/sicredi-night-run/cover.webp",
+    "size": 175716,
+    "hash": "0e70dd283695",
+    "contentType": "image/webp",
+    "width": 495,
+    "height": 619
+  },
+  "projects/sicredi-night-run/thumb-2a-edicao.webp": {
+    "key": "projects/sicredi-night-run/thumb-2a-edicao.webp",
+    "size": 411552,
+    "hash": "cded7a18b72d",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/sicredi-night-run/thumb-joinville-volei.webp": {
+    "key": "projects/sicredi-night-run/thumb-joinville-volei.webp",
+    "size": 1183846,
+    "hash": "6d2eec270dcf",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/sicredi-night-run/thumb-lote-3a-edicao.webp": {
+    "key": "projects/sicredi-night-run/thumb-lote-3a-edicao.webp",
+    "size": 598746,
+    "hash": "8e4730be95a8",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "videos/assembleia-digital-sicredi.mp4": {
+    "key": "videos/assembleia-digital-sicredi.mp4",
+    "size": 7523849,
+    "hash": "a6c19799eff3",
+    "contentType": "video/mp4"
+  },
+  "videos/assinar-papelada-digital.mp4": {
+    "key": "videos/assinar-papelada-digital.mp4",
+    "size": 74449764,
+    "hash": "dffa0839ff9e",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-agencia.mp4": {
+    "key": "videos/campanha-sicredi-agencia.mp4",
+    "size": 16722702,
+    "hash": "ed7a1484f933",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-atendimento.mp4": {
+    "key": "videos/campanha-sicredi-atendimento.mp4",
+    "size": 19445264,
+    "hash": "b845e113c0a5",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-carro-classico.mp4": {
+    "key": "videos/campanha-sicredi-carro-classico.mp4",
+    "size": 5038738,
+    "hash": "966af5577182",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-chamada.mp4": {
+    "key": "videos/campanha-sicredi-chamada.mp4",
+    "size": 4690147,
+    "hash": "7c63733ddf95",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-entrega-premio.mp4": {
+    "key": "videos/campanha-sicredi-entrega-premio.mp4",
+    "size": 4288936,
+    "hash": "7df7e2a15458",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-equipe.mp4": {
+    "key": "videos/campanha-sicredi-equipe.mp4",
+    "size": 16390673,
+    "hash": "9661342993d5",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-escritorio.mp4": {
+    "key": "videos/campanha-sicredi-escritorio.mp4",
+    "size": 4709556,
+    "hash": "1582105c091c",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-esporte-infantil.mp4": {
+    "key": "videos/campanha-sicredi-esporte-infantil.mp4",
+    "size": 4192089,
+    "hash": "3422699b59f9",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-institucional.mp4": {
+    "key": "videos/campanha-sicredi-institucional.mp4",
+    "size": 35854947,
+    "hash": "acd7032118a1",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-juros.mp4": {
+    "key": "videos/campanha-sicredi-juros.mp4",
+    "size": 15231670,
+    "hash": "148ffd5b9924",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-mudanca.mp4": {
+    "key": "videos/campanha-sicredi-mudanca.mp4",
+    "size": 8904437,
+    "hash": "a2d5bdfe3843",
+    "contentType": "video/mp4"
+  },
+  "videos/campanha-sicredi-reuniao.mp4": {
+    "key": "videos/campanha-sicredi-reuniao.mp4",
+    "size": 3989164,
+    "hash": "2cfcae8672e2",
+    "contentType": "video/mp4"
+  },
+  "videos/cartao-empresarial-sicredi.mp4": {
+    "key": "videos/cartao-empresarial-sicredi.mp4",
+    "size": 33023298,
+    "hash": "b495eb7e055d",
+    "contentType": "video/mp4"
+  },
+  "videos/entrevista-fernanda-sicredi.mp4": {
+    "key": "videos/entrevista-fernanda-sicredi.mp4",
+    "size": 36728104,
+    "hash": "7294d412bd62",
+    "contentType": "video/mp4"
+  },
+  "videos/evento-seguranca-sc.mp4": {
+    "key": "videos/evento-seguranca-sc.mp4",
+    "size": 5098729,
+    "hash": "1ae281cb7e79",
+    "contentType": "video/mp4"
+  },
+  "videos/expogestao-2025-stand.mp4": {
+    "key": "videos/expogestao-2025-stand.mp4",
+    "size": 1126924,
+    "hash": "74b116112ac0",
+    "contentType": "video/mp4"
+  },
+  "videos/imposto-de-renda-2027.mp4": {
+    "key": "videos/imposto-de-renda-2027.mp4",
+    "size": 8660394,
+    "hash": "ef0e82331931",
+    "contentType": "video/mp4"
+  },
+  "videos/inauguracao-vila-nova.mp4": {
+    "key": "videos/inauguracao-vila-nova.mp4",
+    "size": 17843993,
+    "hash": "aec42a9a33d7",
+    "contentType": "video/mp4"
+  },
+  "videos/movimento-batalhao-getulio-vargas.mp4": {
+    "key": "videos/movimento-batalhao-getulio-vargas.mp4",
+    "size": 17936114,
+    "hash": "2ca27fac61cc",
+    "contentType": "video/mp4"
+  },
+  "videos/night-run-2-edicao.mp4": {
+    "key": "videos/night-run-2-edicao.mp4",
+    "size": 72468414,
+    "hash": "6e31b2c294c7",
+    "contentType": "video/mp4"
+  },
+  "videos/night-run-joinville-volei.mp4": {
+    "key": "videos/night-run-joinville-volei.mp4",
+    "size": 56390896,
+    "hash": "1ea1f307f52a",
+    "contentType": "video/mp4"
+  },
+  "videos/posters/assembleia-digital-sicredi.webp": {
+    "key": "videos/posters/assembleia-digital-sicredi.webp",
+    "size": 104972,
+    "hash": "85fee5c77e62",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/assinar-papelada-digital.webp": {
+    "key": "videos/posters/assinar-papelada-digital.webp",
+    "size": 80842,
+    "hash": "e7e187056d78",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-agencia.webp": {
+    "key": "videos/posters/campanha-sicredi-agencia.webp",
+    "size": 52956,
+    "hash": "73d61bd6ab2a",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-atendimento.webp": {
+    "key": "videos/posters/campanha-sicredi-atendimento.webp",
+    "size": 44592,
+    "hash": "71ae641e3186",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-carro-classico.webp": {
+    "key": "videos/posters/campanha-sicredi-carro-classico.webp",
+    "size": 21792,
+    "hash": "69cb34bfbae5",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/campanha-sicredi-chamada.webp": {
+    "key": "videos/posters/campanha-sicredi-chamada.webp",
+    "size": 19756,
+    "hash": "bbbb41cc08ce",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/campanha-sicredi-entrega-premio.webp": {
+    "key": "videos/posters/campanha-sicredi-entrega-premio.webp",
+    "size": 23706,
+    "hash": "443eeb20ca25",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/campanha-sicredi-equipe.webp": {
+    "key": "videos/posters/campanha-sicredi-equipe.webp",
+    "size": 57028,
+    "hash": "e9a2dd71bb4a",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-escritorio.webp": {
+    "key": "videos/posters/campanha-sicredi-escritorio.webp",
+    "size": 30096,
+    "hash": "81f82215849c",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/campanha-sicredi-esporte-infantil.webp": {
+    "key": "videos/posters/campanha-sicredi-esporte-infantil.webp",
+    "size": 68518,
+    "hash": "a7ced128aaba",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/campanha-sicredi-institucional.webp": {
+    "key": "videos/posters/campanha-sicredi-institucional.webp",
+    "size": 49098,
+    "hash": "cf1cff783857",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-juros.webp": {
+    "key": "videos/posters/campanha-sicredi-juros.webp",
+    "size": 47944,
+    "hash": "e533d74dfb74",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-mudanca.webp": {
+    "key": "videos/posters/campanha-sicredi-mudanca.webp",
+    "size": 49814,
+    "hash": "c8889c6b4647",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/campanha-sicredi-reuniao.webp": {
+    "key": "videos/posters/campanha-sicredi-reuniao.webp",
+    "size": 23086,
+    "hash": "d9f0e9cfc77d",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/cartao-empresarial-sicredi.webp": {
+    "key": "videos/posters/cartao-empresarial-sicredi.webp",
+    "size": 48356,
+    "hash": "9b837cd23b69",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/entrevista-fernanda-sicredi.webp": {
+    "key": "videos/posters/entrevista-fernanda-sicredi.webp",
+    "size": 49394,
+    "hash": "5622a15b4c32",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/evento-seguranca-sc.webp": {
+    "key": "videos/posters/evento-seguranca-sc.webp",
+    "size": 40178,
+    "hash": "bba1717bec6f",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/expogestao-2025-stand.webp": {
+    "key": "videos/posters/expogestao-2025-stand.webp",
+    "size": 23930,
+    "hash": "730e9da95d31",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/imposto-de-renda-2027.webp": {
+    "key": "videos/posters/imposto-de-renda-2027.webp",
+    "size": 54234,
+    "hash": "cdf40670339a",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/inauguracao-vila-nova.webp": {
+    "key": "videos/posters/inauguracao-vila-nova.webp",
+    "size": 62230,
+    "hash": "271cad70771e",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/movimento-batalhao-getulio-vargas.webp": {
+    "key": "videos/posters/movimento-batalhao-getulio-vargas.webp",
+    "size": 53338,
+    "hash": "8083d86568d1",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/night-run-2-edicao.webp": {
+    "key": "videos/posters/night-run-2-edicao.webp",
+    "size": 84140,
+    "hash": "648b71502922",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/night-run-joinville-volei.webp": {
+    "key": "videos/posters/night-run-joinville-volei.webp",
+    "size": 55396,
+    "hash": "25fd4dd05f43",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/poupanca-43-ganhadores.webp": {
+    "key": "videos/posters/poupanca-43-ganhadores.webp",
+    "size": 87474,
+    "hash": "e1920d21f0bb",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/poupanca-concorra-premios.webp": {
+    "key": "videos/posters/poupanca-concorra-premios.webp",
+    "size": 44764,
+    "hash": "959198689083",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/poupanca-programada.webp": {
+    "key": "videos/posters/poupanca-programada.webp",
+    "size": 40544,
+    "hash": "86223e7f44ed",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/premio-jeep-sicredi.webp": {
+    "key": "videos/posters/premio-jeep-sicredi.webp",
+    "size": 25008,
+    "hash": "b0b89469ef53",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/seguro-vida-contemplado.webp": {
+    "key": "videos/posters/seguro-vida-contemplado.webp",
+    "size": 43972,
+    "hash": "0e22049b2212",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/sicredi-dia-de-jogo.webp": {
+    "key": "videos/posters/sicredi-dia-de-jogo.webp",
+    "size": 85980,
+    "hash": "81d59456f920",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/poupanca-43-ganhadores.mp4": {
+    "key": "videos/poupanca-43-ganhadores.mp4",
+    "size": 21623537,
+    "hash": "c482318d66cf",
+    "contentType": "video/mp4"
+  },
+  "videos/poupanca-concorra-premios.mp4": {
+    "key": "videos/poupanca-concorra-premios.mp4",
+    "size": 10690941,
+    "hash": "9bff00e7a379",
+    "contentType": "video/mp4"
+  },
+  "videos/poupanca-programada.mp4": {
+    "key": "videos/poupanca-programada.mp4",
+    "size": 10825169,
+    "hash": "986887e47e8f",
+    "contentType": "video/mp4"
+  },
+  "videos/premio-jeep-sicredi.mp4": {
+    "key": "videos/premio-jeep-sicredi.mp4",
+    "size": 3997069,
+    "hash": "e1477c1dc51f",
+    "contentType": "video/mp4"
+  },
+  "videos/seguro-vida-contemplado.mp4": {
+    "key": "videos/seguro-vida-contemplado.mp4",
+    "size": 16151961,
+    "hash": "20593b808ddc",
+    "contentType": "video/mp4"
+  },
+  "videos/sicredi-dia-de-jogo.mp4": {
+    "key": "videos/sicredi-dia-de-jogo.mp4",
+    "size": 86409709,
+    "hash": "e3bdc5b06024",
+    "contentType": "video/mp4"
+  }
+}

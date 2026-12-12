@@ -200,3 +200,9 @@ dist
 
 ### Astro ###
 .astro/
+
+### Portfolio Raw & Optimized Media (stored in Cloudflare R2) ###
+_raw/
+media/
+media-inbox/
+!.env.example
