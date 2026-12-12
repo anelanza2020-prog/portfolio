@@ -11,6 +11,8 @@ O projeto local **Portfólio — Ane Beatriz** tem a entrada `index.html` e pode
 
 O arquivo `LEIA-ME.md` dentro do OpenDesign também explica esses passos. Se uma ficha não carregar, a página principal usa seu conteúdo inicial como alternativa; essa versão não inclui edições posteriores e não substitui um backup.
 
+A folha de estilos do OpenDesign tem regras adicionais no final para manter a prévia no modo escuro observado no Chrome da proprietária e para não ocultar cartões durante o carregamento. O site publicado continua seguindo a preferência de cores do navegador; não copie essas regras de prévia para o Astro.
+
 ## Relação com o site publicado
 
 O projeto do OpenDesign e o código Astro são cópias separadas: **não há sincronização nem publicação automática entre eles**. Após editar no OpenDesign, compare os arquivos alterados, aplique as mudanças correspondentes aos componentes e dados de `src/`, confira as mídias, teste e publique normalmente. Alterações feitas no site também precisam ser aplicadas ao OpenDesign. Não substitua uma cópia pela outra sem antes comparar as mudanças.
