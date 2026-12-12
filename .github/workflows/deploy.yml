@@ -34,6 +34,9 @@ jobs:
           status=$(curl -sS -o "$RUNNER_TEMP/portfolio-media-response" -w '%{http_code}' -H 'Range: bytes=0-3' http://127.0.0.1:8791/media/portfolio/perfil/ane-beatriz-retrato.webp)
           test "$status" = 206
           test "$(cat "$RUNNER_TEMP/portfolio-media-response")" = test
+          npx wrangler r2 object put portfolio-media/videos/expogestao-2025-estande.mp4 --local --file tests/fixtures/video-test.mp4 --content-type video/mp4
+          npx wrangler r2 object put portfolio-media/videos/posters/expogestao-2025-estande.webp --local --file tests/fixtures/video-test.webp --content-type image/webp
+          PORTFOLIO_TEST_URL=http://127.0.0.1:8791 node scripts/test-video-playback.mjs
       - name: Publicar no Cloudflare Workers
         run: npm run deploy
         env:

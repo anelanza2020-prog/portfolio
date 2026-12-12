@@ -439,8 +439,20 @@ html,body{overflow-x:hidden}
 .portfolio-video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem 1rem;margin-top:1.15rem;align-items:start}
 .case .portfolio-video-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 1.3rem}
 .portfolio-video{min-width:0;margin:0}
-.portfolio-video-frame{overflow:hidden;border-radius:14px;background:#1f0203;aspect-ratio:9/16}
+.portfolio-video-frame{position:relative;overflow:hidden;border-radius:14px;background:#1f0203;aspect-ratio:9/16}
 .portfolio-video video{display:block;width:100%;height:100%;object-fit:contain;background:#1f0203}
+.portfolio-video-start{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:#1f0203;color:#fff;cursor:pointer}
+.portfolio-video-start[hidden]{display:none}
+.portfolio-video-start img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.portfolio-video-start::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,2,3,.68),transparent 35%)}
+.portfolio-video-start-icon{position:relative;z-index:1;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--gold);box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .2s ease}
+.portfolio-video-start-icon::before{content:"";position:absolute;left:1.42rem;top:1.06rem;border-top:.7rem solid transparent;border-bottom:.7rem solid transparent;border-left:1rem solid var(--wine)}
+.portfolio-video-start:hover .portfolio-video-start-icon{transform:scale(1.08)}
+.portfolio-video-start:focus-visible{outline:4px solid var(--gold);outline-offset:-5px}
+.portfolio-video-start-label{position:absolute;z-index:1;bottom:1rem;left:1rem;right:1rem;font:600 .9rem var(--body);text-align:center;text-shadow:0 1px 4px #000}
+.portfolio-video-start:disabled{cursor:wait}
+.portfolio-video-error{margin:.5rem 0;color:var(--muted);font-size:.85rem;line-height:1.4}
+.portfolio-video-error[hidden]{display:none}
 .portfolio-video figcaption{padding:.55rem .1rem 0;font-family:var(--display);font-size:.95rem;line-height:1.3}
 .more-videos{margin-top:2rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .more-videos summary{font-family:var(--display);font-size:1.05rem;cursor:pointer}

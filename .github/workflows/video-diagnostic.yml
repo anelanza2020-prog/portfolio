@@ -16,11 +16,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --no-package-lock playwright-core
-      - run: node scripts/test-video-playback.mjs
+      - run: npm ci
+      - run: npm run build
+      - name: Testar reprodução no Chrome
+        shell: bash
+        run: |
+          npx wrangler r2 object put portfolio-media/videos/expogestao-2025-estande.mp4 --local --file tests/fixtures/video-test.mp4 --content-type video/mp4
+          npx wrangler r2 object put portfolio-media/videos/posters/expogestao-2025-estande.webp --local --file tests/fixtures/video-test.webp --content-type image/webp
+          npx wrangler dev --local --ip 127.0.0.1 --port 8791 > "$RUNNER_TEMP/portfolio-worker.log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8791/ >/dev/null; then break; fi
+            sleep 1
+          done
+          PORTFOLIO_TEST_ARTIFACTS="$RUNNER_TEMP" PORTFOLIO_TEST_URL=http://127.0.0.1:8791 node scripts/test-video-playback.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: video-diagnostic
-          path: video-*.png
+          path: ${{ runner.temp }}/video-*.png
           if-no-files-found: ignore

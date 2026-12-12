@@ -25,7 +25,13 @@ const selected = ids
           <source src={`/media/videos/${slug}.mp4`} type="video/mp4" />
           Seu navegador não suporta reprodução de vídeo.
         </video>
+        <button class="portfolio-video-start" type="button" aria-label={`Reproduzir: ${title}`} hidden>
+          <img src={`/media/videos/posters/${slug}.webp`} alt="" loading="lazy" width="720" height="1280" />
+          <span class="portfolio-video-start-icon" aria-hidden="true"></span>
+          <span class="portfolio-video-start-label">Assistir vídeo</span>
+        </button>
       </div>
+      <p class="portfolio-video-error" role="status" hidden>Não foi possível iniciar o vídeo. Tente novamente ou <a href={`/media/videos/${slug}.mp4`}>abra o arquivo de vídeo</a>.</p>
       <figcaption>{title}</figcaption>
     </figure>
   ))}

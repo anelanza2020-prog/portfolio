@@ -26,6 +26,8 @@ As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP
 
 O script também oferece `--from-raw` para reconstruir os arquivos da migração. Ele pode levar tempo para processar vídeos e substituir os arquivos gerados; os originais não são alterados. Confirme o resultado antes de sincronizar.
 
-O site serve somente mídias referenciadas nos componentes e os vídeos do catálogo, listados automaticamente em `public-media.json` antes do build, com suporte a solicitações parciais para navegação em vídeos. Os vídeos usam controles nativos, capa local e `preload="none"`; não começam automaticamente. Antes de adicionar uma mídia ao catálogo, confirme que seu conteúdo e título correspondem e que está pronta para publicação. Não inclua documentos privados na página.
+O site serve somente mídias referenciadas nos componentes e os vídeos do catálogo, listados automaticamente em `public-media.json` antes do build, com suporte a solicitações parciais para navegação em vídeos. Os vídeos têm botão de reprodução sobre a capa, controles nativos e `preload="none"`; não começam automaticamente. Se o JavaScript estiver desativado, os controles nativos continuam disponíveis. Antes de adicionar uma mídia ao catálogo, confirme que seu conteúdo e título correspondem e que está pronta para publicação. Não inclua documentos privados na página.
+
+A publicação também testa a reprodução no Google Chrome, tanto na página quanto dentro de um projeto, usando um vídeo sintético curto em `tests/fixtures/`. Esse arquivo é apenas para testes e não substitui nenhuma mídia do R2.
 
 Ao renomear um vídeo, renomeie também sua capa e ajuste o `slug` no catálogo e no script de migração quando o arquivo vier de `_raw/`. Rode a otimização para atualizar o manifesto e sincronize o R2 antes de publicar o código. As versões em maior resolução das artes são carregadas apenas quando a pessoa amplia uma imagem; os originais permanecem em `_raw/`.

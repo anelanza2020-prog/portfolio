@@ -8,6 +8,25 @@
   var imageCaption=imageViewer.querySelector('figcaption');
 
   function pauseVideos(root){root.querySelectorAll('video').forEach(function(video){video.pause()})}
+  function enableVideoStarts(root){
+    root.querySelectorAll('.portfolio-video-start').forEach(function(button){button.hidden=false});
+  }
+  enableVideoStarts(document);
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('.portfolio-video-start');if(!button)return;
+    var figure=button.closest('.portfolio-video');var video=figure.querySelector('video');
+    var label=button.querySelector('.portfolio-video-start-label');var error=figure.querySelector('.portfolio-video-error');
+    button.disabled=true;label.textContent='Carregando…';error.hidden=true;
+    video.removeAttribute('loading');
+    if(video.error)video.load();
+    function failed(){button.disabled=false;label.textContent='Tentar novamente';error.hidden=false}
+    try{
+      Promise.resolve(video.play()).then(function(){
+        button.hidden=true;button.disabled=false;label.textContent='Assistir vídeo';
+        video.focus();
+      }).catch(failed);
+    }catch(e){failed()}
+  });
   document.addEventListener('play',function(event){
     if(event.target.tagName!=='VIDEO') return;
     document.querySelectorAll('video').forEach(function(video){if(video!==event.target)video.pause()});
@@ -70,6 +89,7 @@
     var currentIndex=Array.prototype.indexOf.call(cards,c);var nextCard=cards[(currentIndex+1)%cards.length];
     if(nextCard){var nav=document.createElement('div');nav.className='next-case';nav.innerHTML='<span>Próximo projeto</span><button type="button">'+nextCard.getAttribute('data-title')+'</button>';nav.querySelector('button').addEventListener('click',function(){renderCase(nextCard,false);dlg.scrollTop=0});dbody.appendChild(nav)}
     enableImageZoom(dbody);
+    enableVideoStarts(dbody);
     if(open){if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}}
     initCityCarousels(dbody);
     dlg.scrollTop=0;
