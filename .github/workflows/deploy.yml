@@ -19,6 +19,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Testar entrega de mídia pelo Worker
+        shell: bash
+        run: |
+          printf 'test-data' > "$RUNNER_TEMP/portfolio-media-test.webp"
+          npx wrangler r2 object put portfolio-media/portfolio/perfil/ane-beatriz-retrato.webp --local --file "$RUNNER_TEMP/portfolio-media-test.webp" --content-type image/webp
+          npx wrangler dev --local --ip 127.0.0.1 --port 8791 > "$RUNNER_TEMP/portfolio-worker.log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8791/ >/dev/null; then break; fi
+            sleep 1
+          done
+          status=$(curl -sS -o "$RUNNER_TEMP/portfolio-media-response" -w '%{http_code}' -H 'Range: bytes=0-3' http://127.0.0.1:8791/media/portfolio/perfil/ane-beatriz-retrato.webp)
+          test "$status" = 206
+          test "$(cat "$RUNNER_TEMP/portfolio-media-response")" = test
       - name: Publicar no Cloudflare Workers
         run: npm run deploy
         env:
