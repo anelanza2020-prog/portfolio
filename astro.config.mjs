@@ -82,6 +82,7 @@ export default defineConfig({
   site: 'https://portfolio.ane-lanza2020.workers.dev',
   integrations: [mdx(), sitemap()],
   adapter: cloudflare({
+    imageService: 'compile',
     platformProxy: {
       enabled: true,
     },
