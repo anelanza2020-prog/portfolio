@@ -9,7 +9,7 @@ O projeto local **Portfólio — Ane Beatriz** tem a entrada `index.html` e pode
 - `portfolio.css` contém os estilos compartilhados. `projetos.css` apenas cria a moldura das fichas abertas separadamente.
 - As imagens e os vídeos são carregados do domínio publicado do próprio portfólio, então a prévia precisa de internet.
 
-O arquivo `LEIA-ME.md` dentro do OpenDesign também explica esses passos. A página principal mantém uma cópia de segurança do conteúdo das fichas para o caso de seus arquivos não carregarem.
+O arquivo `LEIA-ME.md` dentro do OpenDesign também explica esses passos. Se uma ficha não carregar, a página principal usa seu conteúdo inicial como alternativa; essa versão não inclui edições posteriores e não substitui um backup.
 
 ## Relação com o site publicado
 
