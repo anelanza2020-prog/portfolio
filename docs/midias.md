@@ -6,12 +6,16 @@
 - `media/`: arquivos organizados para a web. Não é enviado ao Git; o bucket R2 é o destino da publicação.
 - `src/data/media-manifest.json`: lista de arquivos, tipos e hashes usados na sincronização.
 - `src/data/public-media.json`: lista gerada das mídias referenciadas no site e autorizadas na rota pública.
+- `src/data/videos.json`: catálogo de vídeos, com um nome de arquivo (`slug`), título apresentado e grupo. Os arquivos usam esse mesmo nome em `media/videos/` e as capas em `media/videos/posters/`.
 - `scripts/optimize-media.mjs`: conversão e atualização da lista.
+- `scripts/render-project-pdfs.mjs`: renderiza as peças impressas selecionadas em prévias e versões ampliadas; os PDFs não são alterados.
 - `scripts/media-sync.mjs`: envio dos arquivos da lista para o bucket `portfolio-media`.
 
 As imagens já prontas para web extraídas do portfólio antigo foram preservadas com seus pixels originais. Novas imagens processadas pelo script usam WebP sem perda; imagens animadas são mantidas animadas. A conversão pode não diminuir todos os arquivos, pois preservar os detalhes tem prioridade. Os originais permanecem em `_raw/`.
 
 Vídeos H.264/AAC compatíveis podem ser reorganizados em MP4 sem recodificar. Quando um formato não for compatível, o script gera MP4/H.264 com qualidade alta, mas recodificação é uma operação com perda; conserve sempre o original. Parte dos vídeos foi convertida durante a migração anterior com uma configuração mais compressiva e pode ser refeita a partir de `_raw/` se a qualidade visual precisar melhorar.
+
+As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 
 ## Adicionar uma mídia
 
@@ -22,4 +26,6 @@ Vídeos H.264/AAC compatíveis podem ser reorganizados em MP4 sem recodificar. Q
 
 O script também oferece `--from-raw` para reconstruir os arquivos da migração. Ele pode levar tempo para processar vídeos e substituir os arquivos gerados; os originais não são alterados. Confirme o resultado antes de sincronizar.
 
-O site serve somente mídias referenciadas nos componentes, listadas automaticamente em `public-media.json` antes do build, com suporte a solicitações parciais para navegação em vídeos. Não inclua documentos privados na página.
+O site serve somente mídias referenciadas nos componentes e os vídeos do catálogo, listados automaticamente em `public-media.json` antes do build, com suporte a solicitações parciais para navegação em vídeos. Os vídeos usam controles nativos, capa local e `preload="none"`; não começam automaticamente. Antes de adicionar uma mídia ao catálogo, confirme que seu conteúdo e título correspondem e que está pronta para publicação. Não inclua documentos privados na página.
+
+Ao renomear um vídeo, renomeie também sua capa e ajuste o `slug` no catálogo e no script de migração quando o arquivo vier de `_raw/`. Rode a otimização para atualizar o manifesto e sincronize o R2 antes de publicar o código. As versões em maior resolução das artes são carregadas apenas quando a pessoa amplia uma imagem; os originais permanecem em `_raw/`.

@@ -261,6 +261,78 @@
     "width": 1080,
     "height": 1920
   },
+  "portfolio/projetos/jaragua-futsal/parceria-renovada.webp": {
+    "key": "portfolio/projetos/jaragua-futsal/parceria-renovada.webp",
+    "size": 939994,
+    "hash": "0cb3d2cb5b9c",
+    "contentType": "image/webp",
+    "width": 1200,
+    "height": 750
+  },
+  "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01-ampliada.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01-ampliada.webp",
+    "size": 726172,
+    "hash": "39247910ef3d",
+    "contentType": "image/webp",
+    "width": 2000,
+    "height": 790
+  },
+  "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01.webp",
+    "size": 226412,
+    "hash": "e68433c3c231",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 356
+  },
+  "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02-ampliada.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02-ampliada.webp",
+    "size": 643536,
+    "hash": "2a30946362ba",
+    "contentType": "image/webp",
+    "width": 2000,
+    "height": 790
+  },
+  "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02.webp",
+    "size": 195272,
+    "hash": "f8b11b24d902",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 356
+  },
+  "portfolio/projetos/materiais-institucionais/solucoes-financeiras-01-ampliada.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/solucoes-financeiras-01-ampliada.webp",
+    "size": 2564174,
+    "hash": "0105ad3dfbd9",
+    "contentType": "image/webp",
+    "width": 2000,
+    "height": 1750
+  },
+  "portfolio/projetos/materiais-institucionais/solucoes-financeiras-01.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/solucoes-financeiras-01.webp",
+    "size": 615664,
+    "hash": "aa76bd285c7b",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 788
+  },
+  "portfolio/projetos/materiais-institucionais/solucoes-financeiras-02-ampliada.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/solucoes-financeiras-02-ampliada.webp",
+    "size": 879490,
+    "hash": "dc62fb80b228",
+    "contentType": "image/webp",
+    "width": 2000,
+    "height": 1750
+  },
+  "portfolio/projetos/materiais-institucionais/solucoes-financeiras-02.webp": {
+    "key": "portfolio/projetos/materiais-institucionais/solucoes-financeiras-02.webp",
+    "size": 328854,
+    "hash": "bfebc378e94e",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 788
+  },
   "portfolio/projetos/podcast/capa-fala-sicredi.webp": {
     "key": "portfolio/projetos/podcast/capa-fala-sicredi.webp",
     "size": 11244,
@@ -298,6 +370,14 @@
     "contentType": "image/webp",
     "width": 900,
     "height": 900
+  },
+  "portfolio/projetos/projecta/feed-cronograma.webp": {
+    "key": "portfolio/projetos/projecta/feed-cronograma.webp",
+    "size": 255790,
+    "hash": "834ab9d1c402",
+    "contentType": "image/webp",
+    "width": 520,
+    "height": 520
   },
   "portfolio/projetos/projecta/feed-maquina-projetora.webp": {
     "key": "portfolio/projetos/projecta/feed-maquina-projetora.webp",
@@ -847,118 +927,76 @@
     "hash": "a6c19799eff3",
     "contentType": "video/mp4"
   },
-  "videos/assinar-papelada-digital.mp4": {
-    "key": "videos/assinar-papelada-digital.mp4",
-    "size": 74449764,
-    "hash": "dffa0839ff9e",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-agencia.mp4": {
-    "key": "videos/campanha-sicredi-agencia.mp4",
-    "size": 16722702,
-    "hash": "ed7a1484f933",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-atendimento.mp4": {
-    "key": "videos/campanha-sicredi-atendimento.mp4",
-    "size": 19445264,
-    "hash": "b845e113c0a5",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-carro-classico.mp4": {
-    "key": "videos/campanha-sicredi-carro-classico.mp4",
-    "size": 5038738,
-    "hash": "966af5577182",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-chamada.mp4": {
-    "key": "videos/campanha-sicredi-chamada.mp4",
-    "size": 4690147,
-    "hash": "7c63733ddf95",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-entrega-premio.mp4": {
-    "key": "videos/campanha-sicredi-entrega-premio.mp4",
-    "size": 4288936,
-    "hash": "7df7e2a15458",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-equipe.mp4": {
-    "key": "videos/campanha-sicredi-equipe.mp4",
-    "size": 16390673,
-    "hash": "9661342993d5",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-escritorio.mp4": {
-    "key": "videos/campanha-sicredi-escritorio.mp4",
-    "size": 4709556,
-    "hash": "1582105c091c",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-esporte-infantil.mp4": {
-    "key": "videos/campanha-sicredi-esporte-infantil.mp4",
-    "size": 4192089,
-    "hash": "3422699b59f9",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-institucional.mp4": {
-    "key": "videos/campanha-sicredi-institucional.mp4",
-    "size": 35854947,
-    "hash": "acd7032118a1",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-juros.mp4": {
-    "key": "videos/campanha-sicredi-juros.mp4",
-    "size": 15231670,
-    "hash": "148ffd5b9924",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-mudanca.mp4": {
-    "key": "videos/campanha-sicredi-mudanca.mp4",
-    "size": 8904437,
-    "hash": "a2d5bdfe3843",
-    "contentType": "video/mp4"
-  },
-  "videos/campanha-sicredi-reuniao.mp4": {
-    "key": "videos/campanha-sicredi-reuniao.mp4",
-    "size": 3989164,
-    "hash": "2cfcae8672e2",
-    "contentType": "video/mp4"
-  },
   "videos/cartao-empresarial-sicredi.mp4": {
     "key": "videos/cartao-empresarial-sicredi.mp4",
     "size": 33023298,
     "hash": "b495eb7e055d",
     "contentType": "video/mp4"
   },
-  "videos/entrevista-fernanda-sicredi.mp4": {
-    "key": "videos/entrevista-fernanda-sicredi.mp4",
-    "size": 36728104,
-    "hash": "7294d412bd62",
+  "videos/consorcio-depoimento-contemplada.mp4": {
+    "key": "videos/consorcio-depoimento-contemplada.mp4",
+    "size": 15231670,
+    "hash": "148ffd5b9924",
     "contentType": "video/mp4"
   },
-  "videos/evento-seguranca-sc.mp4": {
-    "key": "videos/evento-seguranca-sc.mp4",
-    "size": 5098729,
-    "hash": "1ae281cb7e79",
+  "videos/depoimento-clinica-veterinaria.mp4": {
+    "key": "videos/depoimento-clinica-veterinaria.mp4",
+    "size": 4690147,
+    "hash": "7c63733ddf95",
     "contentType": "video/mp4"
   },
-  "videos/expogestao-2025-stand.mp4": {
-    "key": "videos/expogestao-2025-stand.mp4",
+  "videos/distribuicao-resultados-sicredi.mp4": {
+    "key": "videos/distribuicao-resultados-sicredi.mp4",
+    "size": 35854947,
+    "hash": "acd7032118a1",
+    "contentType": "video/mp4"
+  },
+  "videos/encontro-cooperativismo.mp4": {
+    "key": "videos/encontro-cooperativismo.mp4",
+    "size": 16390673,
+    "hash": "9661342993d5",
+    "contentType": "video/mp4"
+  },
+  "videos/encontro-parceiros-mapfre.mp4": {
+    "key": "videos/encontro-parceiros-mapfre.mp4",
+    "size": 3989164,
+    "hash": "2cfcae8672e2",
+    "contentType": "video/mp4"
+  },
+  "videos/expogestao-2025-estande.mp4": {
+    "key": "videos/expogestao-2025-estande.mp4",
     "size": 1126924,
     "hash": "74b116112ac0",
     "contentType": "video/mp4"
   },
-  "videos/imposto-de-renda-2027.mp4": {
-    "key": "videos/imposto-de-renda-2027.mp4",
-    "size": 8660394,
-    "hash": "ef0e82331931",
+  "videos/expogestao-cobertura.mp4": {
+    "key": "videos/expogestao-cobertura.mp4",
+    "size": 5098729,
+    "hash": "1ae281cb7e79",
+    "contentType": "video/mp4"
+  },
+  "videos/historia-associada-sicredi.mp4": {
+    "key": "videos/historia-associada-sicredi.mp4",
+    "size": 5038738,
+    "hash": "966af5577182",
+    "contentType": "video/mp4"
+  },
+  "videos/historia-associado-veiculo.mp4": {
+    "key": "videos/historia-associado-veiculo.mp4",
+    "size": 16722702,
+    "hash": "ed7a1484f933",
     "contentType": "video/mp4"
   },
   "videos/inauguracao-vila-nova.mp4": {
     "key": "videos/inauguracao-vila-nova.mp4",
     "size": 17843993,
     "hash": "aec42a9a33d7",
+    "contentType": "video/mp4"
+  },
+  "videos/jaragua-futsal-dia-de-jogo.mp4": {
+    "key": "videos/jaragua-futsal-dia-de-jogo.mp4",
+    "size": 86409709,
+    "hash": "e3bdc5b06024",
     "contentType": "video/mp4"
   },
   "videos/movimento-batalhao-getulio-vargas.mp4": {
@@ -987,110 +1025,6 @@
     "width": 720,
     "height": 1280
   },
-  "videos/posters/assinar-papelada-digital.webp": {
-    "key": "videos/posters/assinar-papelada-digital.webp",
-    "size": 80842,
-    "hash": "e7e187056d78",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-agencia.webp": {
-    "key": "videos/posters/campanha-sicredi-agencia.webp",
-    "size": 52956,
-    "hash": "73d61bd6ab2a",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-atendimento.webp": {
-    "key": "videos/posters/campanha-sicredi-atendimento.webp",
-    "size": 44592,
-    "hash": "71ae641e3186",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-carro-classico.webp": {
-    "key": "videos/posters/campanha-sicredi-carro-classico.webp",
-    "size": 21792,
-    "hash": "69cb34bfbae5",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
-  "videos/posters/campanha-sicredi-chamada.webp": {
-    "key": "videos/posters/campanha-sicredi-chamada.webp",
-    "size": 19756,
-    "hash": "bbbb41cc08ce",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
-  "videos/posters/campanha-sicredi-entrega-premio.webp": {
-    "key": "videos/posters/campanha-sicredi-entrega-premio.webp",
-    "size": 23706,
-    "hash": "443eeb20ca25",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
-  "videos/posters/campanha-sicredi-equipe.webp": {
-    "key": "videos/posters/campanha-sicredi-equipe.webp",
-    "size": 57028,
-    "hash": "e9a2dd71bb4a",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-escritorio.webp": {
-    "key": "videos/posters/campanha-sicredi-escritorio.webp",
-    "size": 30096,
-    "hash": "81f82215849c",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
-  "videos/posters/campanha-sicredi-esporte-infantil.webp": {
-    "key": "videos/posters/campanha-sicredi-esporte-infantil.webp",
-    "size": 68518,
-    "hash": "a7ced128aaba",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
-  "videos/posters/campanha-sicredi-institucional.webp": {
-    "key": "videos/posters/campanha-sicredi-institucional.webp",
-    "size": 49098,
-    "hash": "cf1cff783857",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-juros.webp": {
-    "key": "videos/posters/campanha-sicredi-juros.webp",
-    "size": 47944,
-    "hash": "e533d74dfb74",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-mudanca.webp": {
-    "key": "videos/posters/campanha-sicredi-mudanca.webp",
-    "size": 49814,
-    "hash": "c8889c6b4647",
-    "contentType": "image/webp",
-    "width": 720,
-    "height": 1280
-  },
-  "videos/posters/campanha-sicredi-reuniao.webp": {
-    "key": "videos/posters/campanha-sicredi-reuniao.webp",
-    "size": 23086,
-    "hash": "d9f0e9cfc77d",
-    "contentType": "image/webp",
-    "width": 360,
-    "height": 640
-  },
   "videos/posters/cartao-empresarial-sicredi.webp": {
     "key": "videos/posters/cartao-empresarial-sicredi.webp",
     "size": 48356,
@@ -1099,34 +1033,74 @@
     "width": 720,
     "height": 1280
   },
-  "videos/posters/entrevista-fernanda-sicredi.webp": {
-    "key": "videos/posters/entrevista-fernanda-sicredi.webp",
-    "size": 49394,
-    "hash": "5622a15b4c32",
+  "videos/posters/consorcio-depoimento-contemplada.webp": {
+    "key": "videos/posters/consorcio-depoimento-contemplada.webp",
+    "size": 47944,
+    "hash": "e533d74dfb74",
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
   },
-  "videos/posters/evento-seguranca-sc.webp": {
-    "key": "videos/posters/evento-seguranca-sc.webp",
-    "size": 40178,
-    "hash": "bba1717bec6f",
+  "videos/posters/depoimento-clinica-veterinaria.webp": {
+    "key": "videos/posters/depoimento-clinica-veterinaria.webp",
+    "size": 19756,
+    "hash": "bbbb41cc08ce",
     "contentType": "image/webp",
     "width": 360,
     "height": 640
   },
-  "videos/posters/expogestao-2025-stand.webp": {
-    "key": "videos/posters/expogestao-2025-stand.webp",
+  "videos/posters/distribuicao-resultados-sicredi.webp": {
+    "key": "videos/posters/distribuicao-resultados-sicredi.webp",
+    "size": 49098,
+    "hash": "cf1cff783857",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/encontro-cooperativismo.webp": {
+    "key": "videos/posters/encontro-cooperativismo.webp",
+    "size": 57028,
+    "hash": "e9a2dd71bb4a",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/encontro-parceiros-mapfre.webp": {
+    "key": "videos/posters/encontro-parceiros-mapfre.webp",
+    "size": 23086,
+    "hash": "d9f0e9cfc77d",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/expogestao-2025-estande.webp": {
+    "key": "videos/posters/expogestao-2025-estande.webp",
     "size": 23930,
     "hash": "730e9da95d31",
     "contentType": "image/webp",
     "width": 360,
     "height": 640
   },
-  "videos/posters/imposto-de-renda-2027.webp": {
-    "key": "videos/posters/imposto-de-renda-2027.webp",
-    "size": 54234,
-    "hash": "cdf40670339a",
+  "videos/posters/expogestao-cobertura.webp": {
+    "key": "videos/posters/expogestao-cobertura.webp",
+    "size": 40178,
+    "hash": "bba1717bec6f",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/historia-associada-sicredi.webp": {
+    "key": "videos/posters/historia-associada-sicredi.webp",
+    "size": 21792,
+    "hash": "69cb34bfbae5",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/historia-associado-veiculo.webp": {
+    "key": "videos/posters/historia-associado-veiculo.webp",
+    "size": 52956,
+    "hash": "73d61bd6ab2a",
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
@@ -1135,6 +1109,14 @@
     "key": "videos/posters/inauguracao-vila-nova.webp",
     "size": 62230,
     "hash": "271cad70771e",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/jaragua-futsal-dia-de-jogo.webp": {
+    "key": "videos/posters/jaragua-futsal-dia-de-jogo.webp",
+    "size": 85980,
+    "hash": "81d59456f920",
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
@@ -1171,6 +1153,14 @@
     "width": 720,
     "height": 1280
   },
+  "videos/posters/poupanca-como-participar.webp": {
+    "key": "videos/posters/poupanca-como-participar.webp",
+    "size": 49394,
+    "hash": "5622a15b4c32",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
   "videos/posters/poupanca-concorra-premios.webp": {
     "key": "videos/posters/poupanca-concorra-premios.webp",
     "size": 44764,
@@ -1187,6 +1177,22 @@
     "width": 720,
     "height": 1280
   },
+  "videos/posters/premiacao-associada-surpresa.webp": {
+    "key": "videos/posters/premiacao-associada-surpresa.webp",
+    "size": 80842,
+    "hash": "e7e187056d78",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/premio-jeep-depoimento.webp": {
+    "key": "videos/posters/premio-jeep-depoimento.webp",
+    "size": 23706,
+    "hash": "443eeb20ca25",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
   "videos/posters/premio-jeep-sicredi.webp": {
     "key": "videos/posters/premio-jeep-sicredi.webp",
     "size": 25008,
@@ -1194,6 +1200,30 @@
     "contentType": "image/webp",
     "width": 360,
     "height": 640
+  },
+  "videos/posters/previdencia-privada-imposto-de-renda.webp": {
+    "key": "videos/posters/previdencia-privada-imposto-de-renda.webp",
+    "size": 54234,
+    "hash": "cdf40670339a",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/projeto-esporte-infantil.webp": {
+    "key": "videos/posters/projeto-esporte-infantil.webp",
+    "size": 68518,
+    "hash": "a7ced128aaba",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
+  "videos/posters/seguro-protecao.webp": {
+    "key": "videos/posters/seguro-protecao.webp",
+    "size": 49814,
+    "hash": "c8889c6b4647",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
   },
   "videos/posters/seguro-vida-contemplado.webp": {
     "key": "videos/posters/seguro-vida-contemplado.webp",
@@ -1203,18 +1233,32 @@
     "width": 720,
     "height": 1280
   },
-  "videos/posters/sicredi-dia-de-jogo.webp": {
-    "key": "videos/posters/sicredi-dia-de-jogo.webp",
-    "size": 85980,
-    "hash": "81d59456f920",
+  "videos/posters/seguro-vida-premiacao-100-mil.webp": {
+    "key": "videos/posters/seguro-vida-premiacao-100-mil.webp",
+    "size": 44592,
+    "hash": "71ae641e3186",
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
+  },
+  "videos/posters/seguro-vida-premiacao-50-mil.webp": {
+    "key": "videos/posters/seguro-vida-premiacao-50-mil.webp",
+    "size": 30096,
+    "hash": "81f82215849c",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
   },
   "videos/poupanca-43-ganhadores.mp4": {
     "key": "videos/poupanca-43-ganhadores.mp4",
     "size": 21623537,
     "hash": "c482318d66cf",
+    "contentType": "video/mp4"
+  },
+  "videos/poupanca-como-participar.mp4": {
+    "key": "videos/poupanca-como-participar.mp4",
+    "size": 36728104,
+    "hash": "7294d412bd62",
     "contentType": "video/mp4"
   },
   "videos/poupanca-concorra-premios.mp4": {
@@ -1229,10 +1273,40 @@
     "hash": "986887e47e8f",
     "contentType": "video/mp4"
   },
+  "videos/premiacao-associada-surpresa.mp4": {
+    "key": "videos/premiacao-associada-surpresa.mp4",
+    "size": 74449764,
+    "hash": "dffa0839ff9e",
+    "contentType": "video/mp4"
+  },
+  "videos/premio-jeep-depoimento.mp4": {
+    "key": "videos/premio-jeep-depoimento.mp4",
+    "size": 4288936,
+    "hash": "7df7e2a15458",
+    "contentType": "video/mp4"
+  },
   "videos/premio-jeep-sicredi.mp4": {
     "key": "videos/premio-jeep-sicredi.mp4",
     "size": 3997069,
     "hash": "e1477c1dc51f",
+    "contentType": "video/mp4"
+  },
+  "videos/previdencia-privada-imposto-de-renda.mp4": {
+    "key": "videos/previdencia-privada-imposto-de-renda.mp4",
+    "size": 8660394,
+    "hash": "ef0e82331931",
+    "contentType": "video/mp4"
+  },
+  "videos/projeto-esporte-infantil.mp4": {
+    "key": "videos/projeto-esporte-infantil.mp4",
+    "size": 4192089,
+    "hash": "3422699b59f9",
+    "contentType": "video/mp4"
+  },
+  "videos/seguro-protecao.mp4": {
+    "key": "videos/seguro-protecao.mp4",
+    "size": 8904437,
+    "hash": "a2d5bdfe3843",
     "contentType": "video/mp4"
   },
   "videos/seguro-vida-contemplado.mp4": {
@@ -1241,10 +1315,16 @@
     "hash": "20593b808ddc",
     "contentType": "video/mp4"
   },
-  "videos/sicredi-dia-de-jogo.mp4": {
-    "key": "videos/sicredi-dia-de-jogo.mp4",
-    "size": 86409709,
-    "hash": "e3bdc5b06024",
+  "videos/seguro-vida-premiacao-100-mil.mp4": {
+    "key": "videos/seguro-vida-premiacao-100-mil.mp4",
+    "size": 19445264,
+    "hash": "b845e113c0a5",
+    "contentType": "video/mp4"
+  },
+  "videos/seguro-vida-premiacao-50-mil.mp4": {
+    "key": "videos/seguro-vida-premiacao-50-mil.mp4",
+    "size": 4709556,
+    "hash": "1582105c091c",
     "contentType": "video/mp4"
   }
 }

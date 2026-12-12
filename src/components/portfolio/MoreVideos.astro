@@ -1,26 +1,21 @@
 ---
-const videos = [
-  { slug: 'poupanca-43-ganhadores', title: 'Os ganhadores das mini bikes elétricas' },
-  { slug: 'poupanca-concorra-premios', title: 'Poupe com o Sicredi e concorra a prêmios' },
-  { slug: 'poupanca-programada', title: 'Poupança programada no Sicredi' },
-  { slug: 'seguro-vida-contemplado', title: 'Associado contemplado no sorteio do Seguro de Vida' },
-  { slug: 'assembleia-digital-sicredi', title: 'Como participar da Assembleia Digital' },
-  { slug: 'inauguracao-vila-nova', title: 'Inauguração da agência Vila Nova' },
-  { slug: 'movimento-batalhao-getulio-vargas', title: 'Movimento nas agências Batalhão e Getúlio Vargas' },
-];
+import VideoGallery from './VideoGallery.astro';
 ---
 
 <details class="more-videos">
-  <summary>Ver mais produções audiovisuais</summary>
-  <div class="more-videos-grid">
-    {videos.map(({ slug, title }) => (
-      <figure>
-        <video controls preload="none" playsinline aria-label={title} poster={`/media/videos/posters/${slug}.webp`}>
-          <source src={`/media/videos/${slug}.mp4`} type="video/mp4" />
-          Seu navegador não suporta reprodução de vídeo.
-        </video>
-        <figcaption>{title}</figcaption>
-      </figure>
-    ))}
+  <summary>Explorar mais produções audiovisuais</summary>
+  <div class="video-collection">
+    <section aria-labelledby="videos-eventos">
+      <h4 id="videos-eventos">Eventos e comunidade</h4>
+      <VideoGallery group="eventos" label="Vídeos de eventos e comunidade" />
+    </section>
+    <section aria-labelledby="videos-historias">
+      <h4 id="videos-historias">Histórias e relacionamentos</h4>
+      <VideoGallery group="historias" label="Histórias de associados e premiações" />
+    </section>
+    <section aria-labelledby="videos-conteudos">
+      <h4 id="videos-conteudos">Conteúdo e informação</h4>
+      <VideoGallery group="conteudos" label="Vídeos informativos" />
+    </section>
   </div>
 </details>

@@ -20,11 +20,13 @@
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
+		"@napi-rs/canvas": "^1.2.1",
+		"pdfjs-dist": "^6.5.438",
 		"sharp": "^0.35.6",
 		"wrangler": "4.136.1"
 	},
 	"engines": {
-		"node": ">=22"
+		"node": ">=22.13.0"
 	},
 	"private": true,
 	"scripts": {
@@ -37,6 +39,7 @@
 		"predev": "node scripts/prepare-public-media.mjs",
 		"dev": "astro dev",
 		"media:optimize": "node scripts/optimize-media.mjs",
+		"media:render-pdf": "node scripts/render-project-pdfs.mjs",
 		"media:sync": "node scripts/media-sync.mjs",
 		"preview": "astro build && wrangler dev"
 	},

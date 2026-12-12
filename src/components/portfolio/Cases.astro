@@ -1,3 +1,7 @@
+---
+import VideoGallery from './VideoGallery.astro';
+---
+
 <template id="case-aniversarios">
     <div class="case-cover"><p class="eyebrow">CASE · COMUNICAÇÃO INSTITUCIONAL</p><h4>Celebrar a história de cada cidade</h4><p class="t">Sicredi Norte SC · Série de artes para aniversários municipais</p></div>
     <h4>Contexto</h4>
@@ -37,14 +41,7 @@
     <h4>Comunicação e produção de conteúdo</h4>
     <p class="t">Além da condução das entregas, produzi um vídeo e um story com foto para cada ganhador, totalizando 43 conteúdos publicados ao longo de um mês. Ao final da campanha, desenvolvi um Reel de encerramento, reunindo os registros e dando visibilidade à ação como um todo.</p>
     <h4>Entregas</h4>
-    <div class="video-grid case-videos">
-      <a class="video-preview" aria-label="Mini bike elétrica: como funciona" title="Mini bike elétrica: como funciona" href="https://www.youtube.com/shorts/a0I_7pHNktg?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url(/media/projects/poupanca-rende-mais/thumb-mini-bike.webp)" data-cover-key="mini-bike"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Poupança Rende Mais: como participar" title="Poupança Rende Mais: como participar" href="https://www.youtube.com/shorts/_vg3zqk_6Jg?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url(/media/projects/poupanca-rende-mais/thumb-como-participar.webp)" data-cover-key="participar"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Poupança programada no Sicredi" title="Poupança programada no Sicredi" href="https://www.youtube.com/shorts/7S6J2kwV0EA?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/poupanca-rende-mais/thumb-poupanca-programada.webp')"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Depoimentos da campanha Poupança no Sicredi Rende Mais" title="Depoimentos da campanha" href="https://www.youtube.com/shorts/2uZKEtb_F8Q?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/poupanca-rende-mais/thumb-mini-bike.webp')" data-cover-key="depoimentos"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Vídeo adicional da campanha Poupança no Sicredi Rende Mais" title="Vídeo adicional da campanha" href="https://drive.google.com/file/d/130Sfa4HWavf7Gf91mbcFD2fXgrHiT32Z/view?usp=drive_link" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/poupanca-rende-mais/thumb-mini-bike.webp')" data-cover-key="video-adicional"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Vídeo em parceria com o Joinville Vôlei" title="Vídeo em parceria com o Joinville Vôlei" href="https://drive.google.com/file/d/1Wz2r98cq686va6IWmb59nHxpGinQzkrY/view?usp=drive_link" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/sicredi-night-run/thumb-joinville-volei.webp')" data-cover-key="joinville-volei"><span class="play-badge" aria-hidden="true"></span></a>
-    </div><ul class="chips"><li>43 entregas conduzidas individualmente</li><li>43 stories com fotos e vídeos</li><li>1 Reel de encerramento</li><li>Experiências personalizadas</li></ul>
+    <VideoGallery ids={['poupanca-como-participar', 'poupanca-programada', 'poupanca-43-ganhadores', 'poupanca-concorra-premios']} label="Vídeos da campanha de poupança" /><ul class="chips"><li>43 entregas conduzidas individualmente</li><li>43 stories com fotos e vídeos</li><li>1 Reel de encerramento</li><li>Experiências personalizadas</li></ul>
     <h4>Resultados e impacto</h4>
     <p class="t">Foram 43 entregas conduzidas individualmente em 16 cidades, com 43 stories de fotos e vídeos publicados ao longo de um mês e 1 Reel de encerramento. A ação fortaleceu o relacionamento entre cooperativa, agências e associados.</p>
     <h4>O que essa experiência representou</h4>
@@ -77,11 +74,7 @@
     <h4>Competências envolvidas</h4>
     <ul class="chips"><li>Planejamento de Marketing</li><li>Comunicação</li><li>Produção de conteúdo audiovisual</li><li>Gestão de parcerias</li><li>Relacionamento com associados</li><li>Organização de eventos</li><li>Experiência do público</li><li>Execução de ações promocionais</li></ul>
     <h4>Materiais que produzi</h4>
-    <div class="video-grid case-videos">
-      <a class="video-preview" aria-label="Vídeo da 3ª edição em parceria com o Joinville Vôlei" title="Vídeo da 3ª edição em parceria com o Joinville Vôlei" href="https://drive.google.com/file/d/1Wz2r98cq686va6IWmb59nHxpGinQzkrY/view?usp=drive_link" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/sicredi-night-run/thumb-joinville-volei.webp')" data-cover-key="night-run-joinville"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Abertura do lote da 3ª edição" title="Abertura do lote da 3ª edição" href="https://www.youtube.com/shorts/tZMGn3PqQ0s?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/sicredi-night-run/thumb-lote-3a-edicao.webp')" data-cover-key="night-run-lote"><span class="play-badge" aria-hidden="true"></span></a>
-      <a class="video-preview" aria-label="Divulgação da 2ª edição" title="Divulgação da 2ª edição" href="https://www.youtube.com/shorts/lZ5M9Cvsqys?feature=share" target="_self" rel="noopener noreferrer" style="--thumb:url('/media/projects/sicredi-night-run/thumb-2a-edicao.webp')" data-cover-key="night-run-2-edicao"><span class="play-badge" aria-hidden="true"></span></a>
-    </div>
+    <VideoGallery ids={['night-run-joinville-volei', 'night-run-2-edicao']} label="Vídeos da Sicredi Night Run" />
   </template>
 <template id="case-calendario">
     <h4>Contexto</h4><p class="t">Os eventos e patrocínios da Sicredi Norte SC são uma forma de estar presente na comunidade e de se aproximar dos associados. Para transformar presença de marca em relacionamento, é preciso mobilizar a participação das pessoas.</p>
@@ -115,18 +108,18 @@
 <img src="/media/projects/projecta/logo-branco.svg" alt="Símbolo da Projecta com a letra P e capacete laranja, sobre fundo cinza-claro" loading="lazy" width="1080" height="1080">
 <img src="/media/projects/projecta/logo-cinza.svg" alt="Símbolo da Projecta com a letra P e capacete laranja, sobre fundo azul-marinho" loading="lazy" width="1080" height="1080">
 <img src="/media/portfolio/projetos/projecta/marca-capacete.webp" alt="Capacete laranja com contorno cinza, símbolo da Projecta, sobre fundo azul-marinho" loading="lazy" width="520" height="520"></div>
-    <h5>Post de lançamento</h5><div class="shots one"><img src="/media/portfolio/projetos/projecta/post-lancamento.webp" alt="Post de lançamento com a máquina projetora e o texto Menos gente, mais M²" loading="lazy" width="520" height="693"></div>
-    <h5>Carrossel: falta de mão de obra</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/mao-de-obra-01.webp" alt="Capa do carrossel: Onde estão os pedreiros?" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/mao-de-obra-02.webp" alt="Slide Cenário atual, com dados sobre o déficit de profissionais na construção" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/mao-de-obra-03.webp" alt="Slide: Modernizar é sobreviver" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/mao-de-obra-04.webp" alt="Slide final: Menos gente, mais entrega" loading="lazy" width="520" height="693"></div>
-    <h5>Carrossel: máquina projetora</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/maquina-projetora-01.webp" alt="Capa do carrossel: Chega de atrasos na sua obra" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/maquina-projetora-02.webp" alt="Slide: Chapisco, reboco e contrapiso" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/maquina-projetora-03.webp" alt="Slide: Máquina projetora, com foto de aplicação em parede" loading="lazy" width="520" height="693">
-<img src="/media/portfolio/projetos/projecta/maquina-projetora-04.webp" alt="Slide final: Quer acelerar seus projetos?" loading="lazy" width="520" height="693"></div>
-    <h5>Posts de feed</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/feed-maquina-projetora.webp" alt="Post de feed: Máquina projetora, não dependa de um exército de gente" loading="lazy" width="520" height="520">
-<img src="/media/portfolio/projetos/projecta/feed-reboco-projetado.webp" alt="Post de feed: Reboco projetado, com benefícios e contato" loading="lazy" width="520" height="520">
-<img src="/media/portfolio/projetos/projecta/feed-menos-gente.webp" alt="Post de feed: Menos gente, mais M²" loading="lazy" width="520" height="520"></div>
+    <h5>Post de lançamento</h5><div class="shots one"><img src="/media/portfolio/projetos/projecta/post-lancamento.webp" data-full="/media/projects/projecta/post-lancamento-01.webp" alt="Post de lançamento com a máquina projetora e o texto Menos gente, mais M²" loading="lazy" width="520" height="693"></div>
+    <h5>Carrossel: falta de mão de obra</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/mao-de-obra-01.webp" data-full="/media/projects/projecta/carrossel-mao-de-obra-01.webp" alt="Capa do carrossel: Onde estão os pedreiros?" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/mao-de-obra-02.webp" data-full="/media/projects/projecta/carrossel-mao-de-obra-02.webp" alt="Slide Cenário atual, com dados sobre o déficit de profissionais na construção" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/mao-de-obra-03.webp" data-full="/media/projects/projecta/carrossel-mao-de-obra-03.webp" alt="Slide: Modernizar é sobreviver" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/mao-de-obra-04.webp" data-full="/media/projects/projecta/carrossel-mao-de-obra-04.webp" alt="Slide final: Menos gente, mais entrega" loading="lazy" width="520" height="693"></div>
+    <h5>Carrossel: máquina projetora</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/maquina-projetora-01.webp" data-full="/media/projects/projecta/carrossel-maquina-01.webp" alt="Capa do carrossel: Chega de atrasos na sua obra" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/maquina-projetora-02.webp" data-full="/media/projects/projecta/carrossel-maquina-02.webp" alt="Slide: Chapisco, reboco e contrapiso" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/maquina-projetora-03.webp" data-full="/media/projects/projecta/carrossel-maquina-03.webp" alt="Slide: Máquina projetora, com foto de aplicação em parede" loading="lazy" width="520" height="693">
+<img src="/media/portfolio/projetos/projecta/maquina-projetora-04.webp" data-full="/media/projects/projecta/carrossel-maquina-04.webp" alt="Slide final: Quer acelerar seus projetos?" loading="lazy" width="520" height="693"></div>
+    <h5>Posts de feed</h5><div class="shots"><img src="/media/portfolio/projetos/projecta/feed-cronograma.webp" data-full="/media/projects/projecta/feed-01-cronograma.webp" alt="Post de feed: aluguel de máquina projetora" loading="lazy" width="520" height="520"><img src="/media/portfolio/projetos/projecta/feed-maquina-projetora.webp" data-full="/media/projects/projecta/feed-03-maquina-disponivel.webp" alt="Post de feed: Máquina projetora, não dependa de um exército de gente" loading="lazy" width="520" height="520">
+<img src="/media/portfolio/projetos/projecta/feed-reboco-projetado.webp" data-full="/media/projects/projecta/feed-04-reboco-projetado.webp" alt="Post de feed: Reboco projetado, com benefícios e contato" loading="lazy" width="520" height="520">
+<img src="/media/portfolio/projetos/projecta/feed-menos-gente.webp" data-full="/media/projects/projecta/feed-02-menos-gente.webp" alt="Post de feed: Menos gente, mais M²" loading="lazy" width="520" height="520"></div>
   </template>
 <template id="case-podcast">
     <div class="note"><b>Nota:</b> este é um projeto conceitual, criado como proposta. Não há pretensão de que ele seja executado.</div>
@@ -149,6 +142,39 @@
     <h4>Indicadores previstos</h4><p class="t">Visualizações e tempo médio assistido no YouTube e no Instagram, inscritos ganhos por episódio, comentários, compartilhamentos e cliques no Linktree, com mensuração inicial 7 dias após o lançamento e revisão estratégica a cada três meses.</p>
   </template>
 
+<template id="case-expogestao">
+    <div class="case-cover"><p class="eyebrow">COBERTURA · PRODUÇÃO AUDIOVISUAL</p><h4>ExpoGestão</h4><p class="t">Sicredi Norte SC · Conteúdo para redes sociais</p></div>
+    <h4>O projeto</h4>
+    <p class="t">Cobertura audiovisual da participação do Sicredi na ExpoGestão, com registros do evento e do estande para as redes sociais.</p>
+    <h4>Vídeos</h4>
+    <VideoGallery ids={['expogestao-cobertura', 'expogestao-2025-estande']} label="Vídeos da ExpoGestão" />
+  </template>
+
+<template id="case-jaragua">
+    <div class="case-cover"><p class="eyebrow">COMUNICAÇÃO VISUAL · AUDIOVISUAL</p><h4>Sicredi e Jaraguá Futsal</h4><p class="t">Peça de comunicação e conteúdo para redes sociais</p></div>
+    <h4>Peça de comunicação</h4>
+    <p class="t">Uma criação visual para comunicar a renovação da parceria entre Sicredi e Jaraguá Futsal.</p>
+    <div class="shots one shots-landscape"><img src="/media/portfolio/projetos/jaragua-futsal/parceria-renovada.webp" data-full="/media/illustrations/sicredi-jaragua-futsal.webp" alt="Peça sobre a parceria renovada entre Sicredi e Jaraguá Futsal, com fotografias da equipe" loading="lazy" width="1200" height="750"></div>
+    <h4>Em movimento</h4>
+    <VideoGallery ids={['jaragua-futsal-dia-de-jogo']} label="Vídeo do Jaraguá Futsal" />
+  </template>
+
+<template id="case-impressos">
+    <div class="case-cover"><p class="eyebrow">DESIGN GRÁFICO · COMUNICAÇÃO INSTITUCIONAL</p><h4>Materiais impressos</h4><p class="t">Sicredi Norte SC · Peças de comunicação</p></div>
+    <h4>Soluções financeiras</h4>
+    <p class="t">Material impresso que apresenta soluções financeiras para pessoas e negócios.</p>
+    <div class="shots one shots-landscape">
+      <img src="/media/portfolio/projetos/materiais-institucionais/solucoes-financeiras-01.webp" data-full="/media/portfolio/projetos/materiais-institucionais/solucoes-financeiras-01-ampliada.webp" alt="Frente do material impresso sobre soluções financeiras do Sicredi" loading="lazy" width="900" height="787">
+      <img src="/media/portfolio/projetos/materiais-institucionais/solucoes-financeiras-02.webp" data-full="/media/portfolio/projetos/materiais-institucionais/solucoes-financeiras-02-ampliada.webp" alt="Verso do material impresso com soluções para negócios, seguro de vida e tag de passagem" loading="lazy" width="900" height="787">
+    </div>
+    <h4>Relatório de resultados 2025</h4>
+    <p class="t">Peça impressa que apresenta resultados, informações da cooperativa e investimentos na comunidade.</p>
+    <div class="shots one shots-landscape">
+      <img src="/media/portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01.webp" data-full="/media/portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-01-ampliada.webp" alt="Primeiro lado do material impresso de resultados de 2025" loading="lazy" width="900" height="355">
+      <img src="/media/portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02.webp" data-full="/media/portfolio/projetos/materiais-institucionais/relatorio-resultados-2025-02-ampliada.webp" alt="Segundo lado do material impresso de resultados de 2025" loading="lazy" width="900" height="355">
+    </div>
+  </template>
+
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="case">
     <p class="cat" id="dcat"></p>
@@ -162,5 +188,12 @@
     <h4>Resultado</h4><p class="t">Alcance, engajamento, conversão ou outro impacto, se disponível.</p>
     </div>
     <button class="close" type="button" id="dclose">Fechar</button>
+  </div>
+</dialog>
+
+<dialog id="image-viewer" class="image-viewer" aria-label="Imagem ampliada">
+  <div class="image-viewer-inner">
+    <button type="button" class="image-viewer-close" aria-label="Fechar imagem ampliada">Fechar ×</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
   </div>
 </dialog>

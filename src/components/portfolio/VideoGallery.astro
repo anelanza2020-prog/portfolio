@@ -1,0 +1,32 @@
+---
+import videos from '../../data/videos.json';
+
+interface Props {
+  ids?: string[];
+  group?: string;
+  label: string;
+}
+
+const { ids, group, label } = Astro.props;
+const selected = ids
+  ? ids.map((id) => {
+      const video = videos.find((item) => item.slug === id);
+      if (!video) throw new Error(`Vídeo não encontrado: ${id}`);
+      return video;
+    })
+  : videos.filter((video) => video.group === group);
+---
+
+<div class="portfolio-video-grid" role="group" aria-label={label}>
+  {selected.map(({ slug, title }) => (
+    <figure class="portfolio-video">
+      <div class="portfolio-video-frame">
+        <video controls preload="none" playsinline loading="lazy" width="720" height="1280" aria-label={title} poster={`/media/videos/posters/${slug}.webp`}>
+          <source src={`/media/videos/${slug}.mp4`} type="video/mp4" />
+          Seu navegador não suporta reprodução de vídeo.
+        </video>
+      </div>
+      <figcaption>{title}</figcaption>
+    </figure>
+  ))}
+</div>
