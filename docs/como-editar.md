@@ -9,3 +9,5 @@
 - Título e descrição para buscadores: `src/consts.ts`.
 
 Depois de alterar uma mídia, siga [Mídias, formatos e R2](midias.md). Depois de alterar o site, siga [Publicação e recuperação](publicacao.md). Peça ao agente para fazer essas etapas caso prefira não usar o terminal.
+
+Também há uma cópia visualmente editável no OpenDesign; veja [como usar e sincronizar essa cópia](opendesign.md).

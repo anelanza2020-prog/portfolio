@@ -16,6 +16,7 @@ Abra o endereço mostrado no terminal. No Windows, se o PowerShell bloquear `npm
 ## Documentação
 
 - [Como editar o portfólio](docs/como-editar.md)
+- [Edição no OpenDesign](docs/opendesign.md)
 - [Mídias, formatos e R2](docs/midias.md)
 - [Publicação e recuperação](docs/publicacao.md)
 - [Orientações para agentes](AGENTS.md)
