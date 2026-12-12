@@ -1,0 +1,26 @@
+name: Diagnosticar reprodução de vídeo
+
+on:
+  push:
+    branches: [fix/video-playback]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright-core
+      - run: node scripts/test-video-playback.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-diagnostic
+          path: video-*.png
+          if-no-files-found: ignore
