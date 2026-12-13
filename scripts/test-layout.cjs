@@ -17,13 +17,14 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
     assert.equal(result.links, pages.length);
     assert.equal(result.clips, videos.length);
     assert(result.background.includes('girassol-estatico'));
+    assert.equal(await page.locator('.band .loop').evaluate(el => getComputedStyle(el).animationName), 'none', 'A faixa deve respeitar a preferência por movimento reduzido');
     if (await page.locator('#menu').isVisible()) {
       await page.locator('#menu').click();
       assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'true');
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
     }
-    if (width > 850) {
+    if (width > 760) {
       const tabs = page.locator('.resume-tabs [role="tab"]');
       await tabs.first().focus();
       await page.keyboard.press('ArrowRight');
@@ -86,6 +87,13 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
       assert(result.title, `${project.slug} sem título`);
       assert.deepEqual(result.broken, [], `${project.slug}: links antigos`);
     }
+    await page.goto(`${base}/projetos/theo-e-nps/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-city-next]').click();
+    assert.equal(await page.locator('[data-city-status]').innerText(), '2 / 4');
+    await page.locator('[data-city-prev]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('[data-city-status]').innerText(), '3 / 4');
+    assert.equal(await page.locator('.city-slide:visible').count(), 1);
     await page.goto(`${base}/projetos/projecta/`, { waitUntil: 'domcontentloaded' });
     const zoom = page.locator('.zoom').first();
     await zoom.click();
@@ -95,6 +103,32 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
     console.log(`${pages.length} projetos ${width}px e ampliação de imagem: OK`);
     await page.close();
   }
+  const touch = await browser.newPage({ viewport:{ width:390, height:844 }, hasTouch:true, isMobile:true, reducedMotion:'reduce' });
+  await touch.goto(`${base}/projetos/theo-e-nps/`, { waitUntil:'domcontentloaded' });
+  await touch.locator('.theo-carousel .city-carousel-viewport').evaluate(el => {
+    const point = x => new Touch({ identifier:1, target:el, clientX:x, clientY:200 });
+    el.dispatchEvent(new TouchEvent('touchstart', { bubbles:true, touches:[point(300)] }));
+    el.dispatchEvent(new TouchEvent('touchend', { bubbles:true, changedTouches:[point(180)] }));
+  });
+  assert.equal(await touch.locator('[data-city-status]').innerText(), '2 / 4');
+  console.log('Carrossel por toque: OK');
+  await touch.close();
+  const delayed = await browser.newPage({ viewport:{ width:1440, height:900 }, reducedMotion:'reduce' });
+  await delayed.route('**/media/projects/expogestao/**', async route => {
+    await new Promise(resolve => setTimeout(resolve, 700));
+    await route.continue();
+  });
+  await delayed.goto(`${base}/projetos/expogestao/`, { waitUntil:'domcontentloaded' });
+  await delayed.evaluate(() => document.fonts.ready);
+  await delayed.waitForFunction(() => document.querySelector('.shots.expo-duo .zoom'));
+  await delayed.evaluate(() => document.querySelectorAll('.story img').forEach(img => { img.loading = 'eager'; }));
+  const imageGridHeights = () => delayed.locator('.shots.expo-duo').evaluateAll(grids => grids.map(grid => Math.round(grid.getBoundingClientRect().height)));
+  const reserved = await imageGridHeights();
+  await delayed.evaluate(async () => Promise.all([...document.querySelectorAll('.story img')].map(img => img.decode())));
+  assert.deepEqual(await imageGridHeights(), reserved, 'O espaço das imagens mudou durante o carregamento');
+  assert(reserved.every(height => height > 0), 'O espaço das imagens não foi reservado');
+  console.log('Espaço das imagens durante o carregamento: OK');
+  await delayed.close();
   for (const viewport of [{ width:1440, height:900 }, { width:1366, height:625 }]) {
     const motion = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
     motion.on('pageerror', error => failures.push(`animação: ${error.message}`));
@@ -102,14 +136,22 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
     await motion.waitForFunction(() => document.querySelector('.sun.is-ready:not(:disabled)'), null, { timeout: 25000 });
     assert(await motion.locator('.sun canvas').evaluate(canvas => canvas.width > 300 && canvas.height > 150));
     await motion.locator('.sun').click();
+    assert.equal(await motion.locator('.band .loop').evaluate(el => getComputedStyle(el).animationName), 'ribbon-flow');
+    await motion.locator('#sobre').scrollIntoViewIfNeeded();
+    await motion.waitForFunction(() => document.querySelector('.band').classList.contains('is-away'));
+    assert.equal(await motion.locator('.band .loop').evaluate(el => getComputedStyle(el).animationPlayState), 'paused', 'A faixa deve pausar quando está fora da tela');
     await motion.close();
   }
-  console.log('Animação interativa do girassol: OK');
+  console.log('Animações e preferência por movimento reduzido: OK');
   for (const viewport of [{ width:390, height:844 }, { width:1366, height:625 }]) {
     const noJS = await browser.newPage({ viewport, javaScriptEnabled: false });
     await noJS.goto(base, { waitUntil: 'domcontentloaded' });
-    assert.equal(await noJS.locator('.monitor video').getAttribute('controls'), '');
+    const videos = noJS.locator('.monitor video');
+    assert.equal(await videos.count(), 2);
+    for (const video of await videos.all()) assert.equal(await video.getAttribute('controls'), '');
     assert((await noJS.locator('.sun').evaluate(el => getComputedStyle(el).backgroundImage)).includes('girassol-estatico'));
+    assert(await noJS.locator('.resume-tabs').isHidden());
+    assert(await noJS.locator('#formacao summary').isVisible());
     await noJS.close();
   }
   assert.deepEqual(failures, [], 'Erros de JavaScript');

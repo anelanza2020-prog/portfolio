@@ -1,15 +1,16 @@
+import clipReports from '../data/video-results.json';
 (() => {
   'use strict'
   const one=(s,root=document)=>root.querySelector(s)
   const all=(s,root=document)=>Array.from(root.querySelectorAll(s))
   const menu=one('#menu')
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  const compact=matchMedia('(max-width:760px)')
   const two=n=>String(n).padStart(2,'0')
-
   // A visible play button keeps the native controls usable when the browser
   // has not loaded video metadata yet. Without JS, native controls remain.
   const playButtons=new WeakMap()
-  all('.monitor video,.portfolio-video-frame video').forEach(video=>{
+  all('.monitor video,.portfolio-video-frame video,.jec-film video,.jec-film video').forEach(video=>{
     let frame=video.parentElement
     if(!frame.classList.contains('portfolio-video-frame')){
       frame=document.createElement('div')
@@ -65,26 +66,25 @@
       menu.setAttribute('aria-expanded',String(open))
       menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')
     }
-    menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true')
+    menu.onclick=e=>{
+      const open=menu.getAttribute('aria-expanded')!=='true'
+      toggle(open)
+      if(open&&e.detail===0)one('a',nav).focus({preventScroll:true})
+    }
+    matchMedia('(max-width:760px)').addEventListener('change',()=>toggle(false))
     document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
-    one('.top').addEventListener('focusout',e=>{if(!one('.top').contains(e.relatedTarget))toggle(false)})
+    document.addEventListener('focusin',e=>{if(nav.classList.contains('opened')&&!one('.top').contains(e.target))toggle(false)})
   }
 
+  const band=one('.band')
+  if(band&&'IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      band.classList.toggle('is-away',!entry.isIntersecting)
+    },{rootMargin:'96px 0px'}).observe(band)
+  }
   const name=one('.name')
   if(name){
-    const ribbon=one('.loop')
-    let queued=false
-    const slide=()=>{
-      queued=false
-      const distance=motion.matches?0:Math.min(window.scrollY,innerHeight*1.4)*.24
-      ribbon.style.transform='translateX('+(-distance-24)+'px)'
-    }
-    window.addEventListener('scroll',()=>{
-      if(!queued){queued=true;requestAnimationFrame(slide)}
-    },{passive:true})
-    motion.addEventListener('change',slide)
-    slide()
     const word=one('.last',name)
     const size=()=>{
       const width=name.clientWidth
@@ -133,30 +133,36 @@
     one('.city-carousel').addEventListener('keydown',e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}
     })
+    const swipe=one('.theo-carousel .city-carousel-viewport')
+    if(swipe){
+      let start=null,ignoreClick=false
+      swipe.addEventListener('touchstart',e=>{
+        start=e.touches.length===1?e.touches[0]:null
+        ignoreClick=false
+      },{passive:true})
+      swipe.addEventListener('touchcancel',()=>{start=null})
+      swipe.addEventListener('touchend',e=>{
+        if(!start||!e.changedTouches.length)return
+        const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+        start=null
+        if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5){
+          ignoreClick=true;go(dx<0?1:-1)
+          setTimeout(()=>{ignoreClick=false},350)
+        }
+      },{passive:true})
+      swipe.addEventListener('click',e=>{if(ignoreClick){e.stopPropagation();e.preventDefault()}},true)
+    }
     go(0)
-  }
-  const tools=one('.tools')
-  if(tools&&!motion.matches&&'IntersectionObserver' in window){
-    const rise=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting))return
-      tools.classList.add('enter')
-      rise.disconnect()
-    },{threshold:.18})
-    rise.observe(tools)
   }
   const resume=one('.resume')
   if(resume){
-    const wide=matchMedia('(min-width:851px)')
+    const wide=matchMedia('(width > 760px)')
     const rows=all('details',resume)
     const strip=one('.resume-tabs',resume)
     let active=Math.max(0,rows.findIndex(r=>'#'+r.id===location.hash))
-    const tabs=rows.map((row,i)=>{
-      const b=document.createElement('button')
-      b.type='button'
-      b.id='aba-'+row.id
-      b.textContent=one('summary',row).textContent
-      b.setAttribute('role','tab')
-      b.setAttribute('aria-controls','painel-'+row.id)
+    const tabs=all('[role="tab"]',strip)
+    tabs.forEach((b,i)=>{
+      const row=rows[i]
       b.addEventListener('click',()=>choose(i))
       b.addEventListener('keydown',e=>{
         const target={ArrowRight:(i+1)%rows.length,ArrowLeft:(i+rows.length-1)%rows.length,Home:0,End:rows.length-1}[e.key]
@@ -165,17 +171,13 @@
         choose(target)
         tabs[target].focus()
       })
-      strip.appendChild(b)
       row.addEventListener('toggle',()=>{if(!wide.matches&&row.open)active=i})
-      return b
     })
     function choose(i){
       active=i
       rows.forEach((row,j)=>{
         const current=i===j,tab=tabs[j],panel=one('.resume-panel',row)
-        row.hidden=wide.matches&&!current
         row.open=current
-        one('summary',row).hidden=wide.matches
         tab.setAttribute('aria-selected',String(current))
         tab.tabIndex=current?0:-1
         if(wide.matches){
@@ -188,7 +190,6 @@
           panel.removeAttribute('tabindex')
         }
       })
-      strip.hidden=!wide.matches
     }
     function goToPanel(){
       const index=rows.findIndex(r=>'#'+r.id===location.hash)
@@ -199,11 +200,90 @@
     wide.addEventListener('change',()=>choose(active))
     window.addEventListener('hashchange',goToPanel)
     choose(active)
+    strip.hidden=false
+    resume.classList.add('interactive')
     goToPanel()
   }
-  const video=one('.monitor video')
-  if(video){
-    const playlist=one('.playlist'),clips=all('[data-file]'),filters=all('[data-filter]'),error=one('.video-error')
+  // Os resultados vêm do catálogo compartilhado.
+  // A presença de métricas define a lista. Em Mais produções, as coberturas de eventos vêm depois de Poupança e Night Run.
+  const key=btn=>btn.dataset.file.split('/').pop()
+  const mainList=one('#videos-com-resultados .playlist')
+  const moreList=one('#mais-producoes .playlist')
+  if(mainList&&moreList){
+    const groupOrder=(row,list)=>list===moreList&&row.dataset.group==='2'?3:({0:1,1:2})[row.dataset.group]||0
+    const groups=new Map([[mainList,[]],[moreList,[]]])
+    for(const row of [...mainList.children,...moreList.children]){
+      const info=clipReports[key(one('[data-file]',row))]
+      const list=info?.metrics?.length?mainList:moreList
+      if(list===mainList)row.classList.remove('spotlight')
+      groups.get(list).push(row)
+    }
+    for(const [list,rows] of groups){
+      rows.sort((a,b)=>groupOrder(a,list)-groupOrder(b,list))
+      rows.forEach((row,i)=>{
+        if(list.children[i]!==row)list.insertBefore(row,list.children[i]||null)
+        if(!row.classList.contains('spotlight'))one('.mono',row).textContent=two(i+1)
+      })
+      list.closest('.film-group').hidden=!rows.length
+    }
+  }
+  for(const studio of all('#audiovisual .studio')){
+    const monitor=one('.monitor',studio),video=one('video',monitor)
+    const playlist=one('.playlist',studio),clips=all('[data-file]',playlist)
+    if(!clips.length)continue
+    const filters=all('[data-filter]',studio),error=one('.video-error',monitor)
+    for(const filter of filters){
+      const group=filter.dataset.filter
+      filter.hidden=group!=='-1'&&!clips.some(btn=>btn.parentElement.dataset.group===group)
+    }
+    const caption=one('figcaption',monitor),position=one('[data-position]',studio)
+    const byFile=new Map(clips.map(btn=>[key(btn),btn]))
+    const element=(name,cls,copy)=>{
+      const el=document.createElement(name)
+      el.className=cls
+      if(copy)el.textContent=copy
+      return el
+    }
+    const describe=(btn,title)=>{
+      const info=clipReports[key(btn)]
+      caption.classList.toggle('clip-report',!!info)
+      if(!info){
+        caption.textContent=title
+        return
+      }
+      const meta=element('div','clip-meta')
+      meta.append(element('strong','clip-title',title),element('span','clip-scope',info.scope))
+      const context=element('div','clip-context')
+      const brief=element('p','clip-brief',info.context)
+      if(info.emphasis&&info.context.endsWith(info.emphasis)){
+        brief.textContent=info.context.slice(0,-info.emphasis.length)
+        brief.append(element('strong','clip-emphasis',info.emphasis))
+      }
+      context.append(brief)
+      if(info.related){
+        const other=byFile.get(info.related)
+        const jump=element('button','clip-follow',info.action)
+        jump.type='button'
+        jump.onclick=()=>{
+          select(other,true)
+          if(!jump.isConnected)one('.clip-follow',caption)?.focus({preventScroll:true})
+        }
+        context.append(jump)
+      }
+      const results=element('div','clip-results')
+      const list=element('dl','clip-metrics')
+      results.append(element('p','clip-kicker',info.label||'Resultados'),list)
+      for(const [value,label,note] of info.metrics){
+        const pair=element('div','clip-metric')
+        const term=element('dt','clip-label',label)
+        const metric=element('dd','clip-value')
+        metric.append(element('span','clip-number',value))
+        if(note)metric.append(element('span','clip-note',note))
+        pair.append(term,metric)
+        list.append(pair)
+      }
+      caption.replaceChildren(meta,context,results)
+    }
     let set=clips,current=clips[0]
     const select=(btn,play,scrollList=true)=>{
       current=btn
@@ -216,20 +296,28 @@
       video.setAttribute('aria-label',title)
       const playButton=playButtons.get(video)
       if(playButton){playButton.hidden=false;playButton.setAttribute('aria-label','Reproduzir: '+title)}
-      one('.monitor figcaption').textContent=title
+      describe(btn,title)
       one('a',error).href=btn.dataset.file
-      one('#position').textContent=two(set.indexOf(btn)+1)+' / '+two(set.length)
+      position.textContent=two(set.indexOf(btn)+1)+' / '+two(set.length)
       if(scrollList){
         const rel=btn.getBoundingClientRect().top-playlist.getBoundingClientRect().top
         if(rel<0||rel+btn.offsetHeight>playlist.clientHeight)playlist.scrollTop+=rel
       }
       if(play){
-        if(innerWidth<=760)one('.monitor').scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'})
+        if(innerWidth<=760)monitor.scrollIntoView({block:clipReports[key(btn)]?'start':'nearest',behavior:motion.matches?'instant':'smooth'})
         video.play().catch(err=>{if(current===btn&&err.name!=='AbortError')error.hidden=false})
-        if(!motion.matches)video.animate([{opacity:.25},{opacity:1}],{duration:250,easing:'ease-out'})
+        if(!motion.matches&&!compact.matches)video.animate([{opacity:.25},{opacity:1}],{duration:250,easing:'ease-out'})
       }
     }
-    clips.forEach(c=>c.onclick=()=>select(c,true,false))
+    clips.forEach(c=>{
+      c.onclick=()=>select(c,true,false)
+    })
+    caption.setAttribute('aria-atomic','true')
+    if(video.getAttribute('src')!==current.dataset.file)select(current,false,false)
+    else{
+      position.textContent='01 / '+two(clips.length)
+      describe(current,one('.clipname',current).textContent)
+    }
     filters.forEach(btn=>btn.onclick=()=>{
       const id=btn.dataset.filter
       filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
@@ -241,21 +329,44 @@
       playlist.scrollTop=0
       if(set.length)select(set[0],false)
     })
-    all('[data-step]').forEach(b=>b.onclick=()=>select(set[(set.indexOf(current)+Number(b.dataset.step)+set.length)%set.length],true))
+    all('[data-step]',studio).forEach(b=>b.onclick=()=>select(set[(set.indexOf(current)+Number(b.dataset.step)+set.length)%set.length],true))
     video.onerror=()=>error.hidden=false
     video.onplaying=()=>error.hidden=true
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause()}).observe(one('.studio'))
-    }
+    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause()}).observe(studio)
   }
   document.addEventListener('play',e=>all('video').forEach(v=>{if(e.target!==v)v.pause()}),true)
   if(!motion.matches&&'IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-      if(!isIntersecting)return
-      target.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],
-        {duration:380,easing:'cubic-bezier(.18,.76,.24,1)'})
-      observer.unobserve(target)
-    }),{threshold:.04})
-    all('.featured,.project-pick,.index-row,.section h2,.story .shots,.profile').forEach(el=>observer.observe(el))
+    // Nunca reiniciar a entrada de um elemento que o visitante já está vendo.
+    const pending=new Set(all('.featured,.project-pick,.index-row,.section h2,.story .shots,.profile .portrait,.tools')
+      .filter(el=>el.getBoundingClientRect().top>innerHeight))
+    const show=(el,animate)=>{
+      if(!pending.delete(el))return
+      observer.unobserve(el)
+      el.classList.remove('reveal-pending')
+      if(!animate||motion.matches)return
+      el.classList.add(el.matches('.tools')?'enter':'reveal-once')
+    }
+    const observer=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting,boundingClientRect} of entries){
+        if(!isIntersecting)continue
+        const animate=boundingClientRect.top>0
+        const img=target.matches('.portrait')&&one('img',target)
+        if(animate&&img&&img.decode){
+          observer.unobserve(target)
+          img.decode().then(()=>show(target,true),()=>show(target,false))
+        }else show(target,animate)
+      }
+    },{rootMargin:'0px 0px 16px 0px'})
+    pending.forEach(el=>{
+      el.classList.add('reveal-pending')
+      observer.observe(el)
+    })
+    document.addEventListener('focusin',e=>{
+      const el=e.target.closest('.reveal-pending')
+      if(el)show(el,false)
+    })
+    motion.addEventListener('change',()=>{
+      if(motion.matches)pending.forEach(el=>show(el,false))
+    })
   }
 })()

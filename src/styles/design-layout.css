@@ -27,8 +27,8 @@
      attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
      AND add .od-media-cover together (per the core rule, only where a crop is
      deliberate — tile thumbs, decorative fills — never on full-frame content). */
-  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
-  .od-media-cover { object-fit: cover; }
+  .od-media { display: block; width: 100%; height: auto; }
+  .od-media-cover { object-fit: cover; aspect-ratio: var(--od-ratio, auto); }
 
   /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
   .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }

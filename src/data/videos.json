@@ -1,154 +1,192 @@
 [
   {
+    "slug": "seguro-protecao",
+    "title": "A importância de ter um seguro",
+    "group": "conteudos",
+    "section": "resultados"
+  },
+  {
+    "slug": "previdencia-privada-imposto-de-renda",
+    "title": "Previdência privada e planejamento",
+    "group": "conteudos",
+    "section": "resultados"
+  },
+  {
     "slug": "jec-futsal-poupamigos",
     "title": "JEC Futsal e os Poupamigos do Sicredi",
     "group": "eventos",
-    "spotlight": true
+    "section": "resultados"
+  },
+  {
+    "slug": "projeto-esporte-infantil",
+    "title": "Instituto Futebol de Rua: Parceria Sicredi e Visa",
+    "group": "eventos",
+    "section": "resultados",
+    "poster": "videos/posters/instituto-futebol-de-rua-uniforme.webp"
+  },
+  {
+    "slug": "encontro-parceiros-mapfre",
+    "title": "Uma premiação de R$ 50 mil · Parte 1 de 2",
+    "group": "historias",
+    "section": "resultados"
+  },
+  {
+    "slug": "seguro-vida-premiacao-50-mil",
+    "title": "Uma premiação de R$ 50 mil · Parte 2 de 2",
+    "group": "historias",
+    "section": "resultados"
+  },
+  {
+    "slug": "premio-jeep-sicredi",
+    "title": "Poupança Rende Mais 2025: A entrega de um Jeep · Parte 1 de 2",
+    "group": "historias",
+    "section": "resultados"
+  },
+  {
+    "slug": "premio-jeep-depoimento",
+    "title": "Poupança Rende Mais 2025: A história de um ganhador · Parte 2 de 2",
+    "group": "historias",
+    "section": "resultados"
+  },
+  {
+    "slug": "historia-associado-veiculo",
+    "title": "Surpresa em Itapoá: o 2º Polo da Poupança Premiada 2026",
+    "group": "poupanca",
+    "section": "resultados"
   },
   {
     "slug": "historia-associada-sicredi",
     "title": "Uma história de relacionamento",
     "group": "historias",
+    "section": "mais",
     "spotlight": true
   },
   {
-    "slug": "poupanca-como-participar",
-    "title": "Poupança Rende Mais: como participar",
-    "group": "poupanca"
-  },
-  {
-    "slug": "poupanca-programada",
-    "title": "Poupança programada e sorteios",
-    "group": "poupanca"
-  },
-  {
-    "slug": "poupanca-43-ganhadores",
-    "title": "Poupança Rende Mais 2024: as histórias dos 43 ganhadores",
-    "group": "poupanca"
-  },
-  {
-    "slug": "poupanca-concorra-premios",
-    "title": "Poupe com o Sicredi e concorra a prêmios",
-    "group": "poupanca"
-  },
-  {
-    "slug": "night-run-joinville-volei",
-    "title": "Sicredi Night Run e Joinville Vôlei",
-    "group": "night-run"
-  },
-  {
-    "slug": "night-run-2-edicao",
-    "title": "Sicredi Night Run: 2ª edição",
-    "group": "night-run"
-  },
-  {
-    "slug": "night-run-3-edicao-primeiro-lote",
-    "title": "Sicredi Night Run — 3ª edição, abertura do 1º lote",
-    "group": "night-run"
-  },
-  {
-    "slug": "expogestao-cobertura",
-    "title": "Cobertura da ExpoGestão",
-    "group": "eventos"
-  },
-  {
-    "slug": "expogestao-2025-estande",
-    "title": "O estande do Sicredi na ExpoGestão 2025",
-    "group": "eventos"
-  },
-  {
-    "slug": "inauguracao-vila-nova",
-    "title": "Inauguração da agência Vila Nova",
-    "group": "eventos"
-  },
-  {
-    "slug": "movimento-batalhao-getulio-vargas",
-    "title": "Movimento nas agências Batalhão e Getúlio Vargas",
-    "group": "eventos"
-  },
-  {
-    "slug": "encontro-cooperativismo",
-    "title": "Encontro sobre cooperativismo",
-    "group": "eventos"
-  },
-  {
-    "slug": "encontro-parceiros-mapfre",
-    "title": "Encontro com parceiros",
-    "group": "eventos"
-  },
-  {
-    "slug": "projeto-esporte-infantil",
-    "title": "Instituto Futebol de Rua: Parceria Sicredi e Visa",
-    "group": "eventos"
+    "slug": "sicredi-joinville-volei-de-ferias",
+    "title": "Sicredi apresenta: Joinville Vôlei de férias",
+    "group": "conteudos",
+    "section": "mais"
   },
   {
     "slug": "seguro-vida-contemplado",
     "title": "Associado contemplado no Seguro de Vida",
-    "group": "historias"
+    "group": "historias",
+    "section": "mais"
   },
   {
     "slug": "seguro-vida-premiacao-100-mil",
-    "title": "Uma surpresa de R$ 100 mil",
-    "group": "historias"
-  },
-  {
-    "slug": "seguro-vida-premiacao-50-mil",
-    "title": "Uma premiação de R$ 50 mil",
-    "group": "historias"
+    "title": "Uma surpresa de R$ 100 mil do Seguro de Vida",
+    "group": "historias",
+    "section": "mais"
   },
   {
     "slug": "premiacao-associada-surpresa",
-    "title": "A surpresa de uma associada",
-    "group": "historias"
-  },
-  {
-    "slug": "premio-jeep-sicredi",
-    "title": "A entrega de um Jeep",
-    "group": "historias"
-  },
-  {
-    "slug": "premio-jeep-depoimento",
-    "title": "A história de um ganhador",
-    "group": "historias"
-  },
-  {
-    "slug": "historia-associado-veiculo",
-    "title": "A história de um associado",
-    "group": "historias"
+    "title": "Poupança Rende Mais 2025: ganhadora de um iPhone",
+    "group": "historias",
+    "section": "mais"
   },
   {
     "slug": "depoimento-clinica-veterinaria",
     "title": "A história de uma clínica veterinária",
-    "group": "historias"
+    "group": "historias",
+    "section": "mais"
   },
   {
     "slug": "consorcio-depoimento-contemplada",
     "title": "Consórcio: depoimento de uma contemplada",
-    "group": "historias"
+    "group": "historias",
+    "section": "mais"
   },
   {
     "slug": "assembleia-digital-sicredi",
     "title": "Como participar da Assembleia Digital",
-    "group": "conteudos"
+    "group": "conteudos",
+    "section": "mais"
   },
   {
     "slug": "cartao-empresarial-sicredi",
     "title": "Cartão empresarial Sicredi",
-    "group": "conteudos"
+    "group": "conteudos",
+    "section": "mais"
   },
   {
     "slug": "distribuicao-resultados-sicredi",
     "title": "Distribuição de resultados",
-    "group": "conteudos"
+    "group": "conteudos",
+    "section": "mais"
   },
   {
-    "slug": "seguro-protecao",
-    "title": "A importância de ter um seguro",
-    "group": "conteudos"
+    "slug": "poupanca-como-participar",
+    "title": "Poupança Rende Mais: como participar",
+    "group": "poupanca",
+    "section": "mais"
   },
   {
-    "slug": "previdencia-privada-imposto-de-renda",
-    "title": "Previdência privada e planejamento",
-    "group": "conteudos"
+    "slug": "poupanca-programada",
+    "title": "Poupança programada e sorteios",
+    "group": "poupanca",
+    "section": "mais"
+  },
+  {
+    "slug": "poupanca-43-ganhadores",
+    "title": "Poupança Rende Mais 2024: as histórias dos 43 ganhadores",
+    "group": "poupanca",
+    "section": "mais"
+  },
+  {
+    "slug": "poupanca-concorra-premios",
+    "title": "Poupe com o Sicredi e concorra a prêmios",
+    "group": "poupanca",
+    "section": "mais"
+  },
+  {
+    "slug": "night-run-joinville-volei",
+    "title": "Sicredi Night Run e Joinville Vôlei",
+    "group": "night-run",
+    "section": "mais"
+  },
+  {
+    "slug": "night-run-2-edicao",
+    "title": "Sicredi Night Run: 2ª edição",
+    "group": "night-run",
+    "section": "mais"
+  },
+  {
+    "slug": "night-run-3-edicao-primeiro-lote",
+    "title": "Sicredi Night Run — 3ª edição, abertura do 1º lote",
+    "group": "night-run",
+    "section": "mais"
+  },
+  {
+    "slug": "expogestao-cobertura",
+    "title": "Cobertura da ExpoGestão",
+    "group": "eventos",
+    "section": "mais",
+    "poster": "projects/expogestao/pelucias.webp"
+  },
+  {
+    "slug": "expogestao-2025-estande",
+    "title": "O estande do Sicredi na ExpoGestão 2025",
+    "group": "eventos",
+    "section": "mais",
+    "poster": "projects/expogestao/roleta.webp"
+  },
+  {
+    "slug": "inauguracao-vila-nova",
+    "title": "Inauguração da agência Vila Nova",
+    "group": "eventos",
+    "section": "mais"
+  },
+  {
+    "slug": "movimento-batalhao-getulio-vargas",
+    "title": "Movimento nas agências Batalhão e Getúlio Vargas",
+    "group": "eventos",
+    "section": "mais"
+  },
+  {
+    "slug": "encontro-cooperativismo",
+    "title": "Encontro Anual de Colaboradores da Sicredi Norte SC (2025)",
+    "group": "eventos",
+    "section": "mais"
   }
 ]

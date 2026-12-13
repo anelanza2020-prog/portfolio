@@ -97,6 +97,26 @@
 .work-0 .stage-content .brand-shift{margin-block:20px 32px}
 .work-9{--block:#0d432e;--ink:var(--paper);--accent:var(--sun)}
 .report-link{margin-top:28px;white-space:normal}
+.report-story-final{position:relative;isolation:isolate;container-type:inline-size}
+.report-story-final .report-sticker{
+  position:absolute;z-index:1;left:4%;bottom:2%;width:92%;height:24%;min-height:44px;
+  display:grid;place-items:center;text-decoration:none;color:#075bbb;
+  font:700 clamp(.625rem,5.9cqw,1.25rem)/1.12 var(--sans);letter-spacing:-.025em;text-align:center
+}
+.report-sticker>span{
+  display:inline-flex;align-items:center;justify-content:center;gap:.44em;
+  padding:.52em .78em;background:white;border-radius:.58em;
+  box-shadow:0 .12em .38em #0d322326;transition:transform var(--speed)
+}
+.report-sticker .od-icon{--od-icon-size:1.32em;flex:none}
+.report-sticker-text{display:block;text-wrap:balance}
+.report-sticker:focus-visible{outline:0}
+.report-sticker:focus-visible>span{outline:3px solid var(--forest);outline-offset:3px}
+@media(hover:hover){.report-sticker:hover>span{transform:scale(1.035)}}
+@container (max-width:165px){
+  .report-sticker>span{gap:.3em;padding:.48em .6em}
+  .report-sticker-text{max-width:8em}
+}
 .work-9 .stage-content .shots.report-feed,.work-9 .stage-content .shots.report-stories{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
 .work-9 .stage-content .shots.print-photos{grid-template-columns:minmax(0,16fr) minmax(0,9fr);gap:clamp(8px,1vw,16px);margin-top:0}
 .work-9 .stage-content .shots.report-print{max-width:none;gap:24px}
@@ -134,3 +154,40 @@
 .jec-film video{display:block;width:100%;height:auto;background:var(--forest)}
 .jec-film figcaption{font-size:1rem;margin-top:12px;text-wrap:balance}
 @media(max-width:850px){.jec-film{width:min(100%,380px)}}
+
+.work-theo{--block:#0c4329;--accent:var(--sun);--ink:var(--paper)}
+.work-theo .cover .zoom{max-width:440px}
+.stage-content .theo-carousel{max-width:min(100%,520px)}
+.theo-carousel .city-carousel-viewport{touch-action:pan-y pinch-zoom}
+.theo-carousel figcaption{line-height:1.45;min-height:3.5em}
+.theo-carousel .city-carousel-controls{margin-top:8px}
+
+/* ExpoGestão 2025 */
+.work-6 .intro,.work-live .intro{align-items:center}
+.work-6 .stage-content .shots.expo-duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.work-6 .expo-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(20px,4vw,64px);margin:0}
+.expo-results>div{border-top:var(--rule);padding-top:16px}
+.expo-results dt{font:400 clamp(1.75rem,3vw,3.5rem)/1.1 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.expo-results dd{margin:12px 0 0;max-width:36ch;text-wrap:pretty}
+.work-6 .portfolio-video video{aspect-ratio:9/16;object-fit:contain}
+.work-6 .shots.cover img,.work-live .shots.cover img{border-radius:8px}
+@media(max-width:560px){
+ .work-6 .expo-results,.work-6 .stage-content .shots.expo-duo{grid-template-columns:1fr}
+ .work-6 .expo-results{gap:20px}
+ .work-6 .expo-results dd{max-width:none;margin-top:8px}
+}
+/* Live de educação financeira */
+.work-live{--block:var(--pale);--ink:var(--forest);--accent:var(--green)}
+.work-live .intro h1{font-size:clamp(2.1rem,4.4vw,5rem)}
+.work-live .live-link{margin-top:28px;background:var(--green);color:var(--paper);border-color:var(--green)}
+.work-live .live-link:is(:hover,:focus-visible){background:var(--sun);color:var(--forest)}
+.next[href="/projetos/live-emocoes/"] span:last-child{max-width:34ch;text-wrap:balance}
+
+/* Organização dos vídeos da campanha de Poupança. */
+.work-1 .stage-content .reels-divulgacao{grid-template-columns:repeat(3,minmax(0,1fr))}
+.work-1 .reels-divulgacao .portfolio-video,.work-1 .reel-depoimentos .portfolio-video{width:100%;min-width:0}
+.work-1 .stage-content .reel-depoimentos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc((100% - 32px)/3));align-items:center;gap:32px}
+.work-1 .reel-depoimentos p{max-width:42ch;text-wrap:pretty}
+@media(max-width:600px){
+ .work-1 .stage-content .reels-divulgacao,.work-1 .stage-content .reel-depoimentos{grid-template-columns:minmax(0,1fr);gap:24px}
+}

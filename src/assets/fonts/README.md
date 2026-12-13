@@ -8,3 +8,5 @@ As duas versões recebidas são de demonstração e informam uso pessoal, sem us
 - [Aviso da Gold Yard](licenca-gold-yard.txt)
 
 As fontes não foram aplicadas ao site. Quando houver autorização para o uso desejado, atualize as regras de inclusão no Git e configure as fontes nas áreas escolhidas do portfólio.
+
+A fonte Study Harder, de MJType, foi convertida para WOFF2 a partir do arquivo fornecido pela proprietária. Ela confirmou possuir licença para uso da fonte na web neste portfólio; a cópia original foi preservada em `_raw/`.

@@ -112,9 +112,10 @@ import * as T from 'three';
   let gl
   try{gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}catch{}
   const touch=matchMedia('(max-width:760px), (pointer:coarse)')
-  const target={x:0,y:0,spin:0,travel:0},now={x:0,y:0,spin:0,travel:0}
-  let visible=true,frame=0,scroll=0
+  const target={x:0,y:0,spin:0,travel:0,scroll:0},now={...target}
+  let visible=true,frame=0,lastFrame=0
   function pose(){
+    const scroll=now.scroll
     const progress=touch.matches?now.travel:0
     const sway=sin(progress*PI*2)
     head.rotation.set(.015-now.y*.18+scroll*.12+sway*.11,-.27+now.x*.34+.43*sin(progress*PI),.155+now.x*.09+scroll*.24-.32*progress)
@@ -131,7 +132,9 @@ import * as T from 'three';
     camera.updateProjectionMatrix()
     pose()
     if(gl){
-      gl.setPixelRatio(min(2,devicePixelRatio||1));gl.setSize(w,h,false);gl.render(scene,camera)
+      const ratio=min(touch.matches?1.65:2,devicePixelRatio||1)
+      if(gl.getPixelRatio()!==ratio)gl.setPixelRatio(ratio)
+      gl.setSize(w,h,false);gl.render(scene,camera)
     }else{software(w,h)}
   }
   // Depth-buffered projection when hardware acceleration is unavailable.
@@ -170,17 +173,22 @@ import * as T from 'three';
     })
     ctx.putImageData(pixels,0,0)
   }
-  function tick(){
+  function tick(time){
     frame=0
-    if(!visible||reduced.matches||!gl)return
+    if(!visible||reduced.matches||!gl){lastFrame=0;return}
+    const dt=lastFrame?min(40,time-lastFrame):1000/60
+    lastFrame=time
+    const follow=1-Math.exp(-dt/(touch.matches?145:86))
+    const turn=1-Math.exp(-dt/(touch.matches?185:115))
     let more=false
     for(let k in now){
-      now[k]+=(target[k]-now[k])*(k==='travel' ? .24 : .14)
+      now[k]+=(target[k]-now[k])*(k==='travel'||k==='scroll'?follow:turn)
       if(Math.abs(target[k]-now[k])>.0006)more=true
       else now[k]=target[k]
     }
     pose();gl.render(scene,camera)
     if(more)wake()
+    else lastFrame=0
   }
   function wake(){if(!frame&&visible&&gl&&!reduced.matches)frame=requestAnimationFrame(tick)}
   function track(){
@@ -188,7 +196,7 @@ import * as T from 'three';
     visible=r.bottom>0&&r.top<innerHeight
     if(!r.height)return
     const mobile=touch.matches&&!reduced.matches
-    scroll=mobile||reduced.matches?0:clamp(-r.top/r.height)
+    target.scroll=mobile||reduced.matches?0:clamp(-r.top/r.height)
     // Use the entire visible journey, starting as soon as the page moves.
     const start=min(innerHeight,r.top+window.scrollY)
     target.travel=mobile?clamp((start-r.top)/max(1,start+r.height*.36)):0
@@ -197,7 +205,7 @@ import * as T from 'three';
       canvas.style.rotate=mobile?bend+'deg':''
       return
     }
-    if(!visible)now.travel=target.travel
+    if(!visible){now.travel=target.travel;now.scroll=target.scroll;return}
     wake()
   }
   window.addEventListener('pointermove',e=>{
@@ -212,7 +220,7 @@ import * as T from 'three';
   })
   window.addEventListener('scroll',track,{passive:true})
   touch.addEventListener('change',track)
-  reduced.addEventListener('change',()=>{target.x=target.y=now.x=now.y=now.travel=scroll=0;track();fit()})
+  reduced.addEventListener('change',()=>{target.x=target.y=now.x=now.y=now.travel=now.scroll=0;track();fit()})
   new ResizeObserver(()=>{track();fit()}).observe(button)
   fit();track()
 })()

@@ -1,0 +1,186 @@
+{
+  "projeto-esporte-infantil.mp4": {
+    "scope": "Cobertura de ação social · Captação · Edição",
+    "context": "Mais do que registrar a entrega de chuteiras e uniformes para 80 crianças e adolescentes, o objetivo foi traduzir o que o esporte representa na prática: pertencimento, autoestima e oportunidades reais de futuro.",
+    "emphasis": "pertencimento, autoestima e oportunidades reais de futuro.",
+    "metrics": [
+      [
+        "9,24%",
+        "taxa de engajamento",
+        "342 interações"
+      ],
+      [
+        "1,68x",
+        "índice de reexibição",
+        "6,2 mil views"
+      ],
+      [
+        "12 s",
+        "retenção média"
+      ]
+    ]
+  },
+  "previdencia-privada-imposto-de-renda.mp4": {
+    "scope": "Roteiro · Captação · Edição",
+    "context": "Usei o Imposto de Renda para explicar a previdência privada.",
+    "metrics": [
+      [
+        "53,7 mil",
+        "visualizações"
+      ],
+      [
+        "15 s",
+        "tempo médio",
+        "65 h acumuladas"
+      ],
+      [
+        "8,95×",
+        "índice de reexibição"
+      ]
+    ]
+  },
+  "seguro-protecao.mp4": {
+    "scope": "Roteiro · Captação · Edição de retenção",
+    "context": "Tradução de um tema técnico e preventivo para linguagem cotidiana e acessível no feed.",
+    "metrics": [
+      [
+        "81,2 mil",
+        "views orgânicas"
+      ],
+      [
+        "76,2 mil",
+        "alcance",
+        "~58% do quadro social"
+      ],
+      [
+        "1,07x",
+        "índice de reexibição"
+      ]
+    ]
+  },
+  "jec-futsal-poupamigos.mp4": {
+    "scope": "Cobertura esportiva · Captação · Edição",
+    "context": "Para aproximar o Sicredi da torcida, mostrei os Poupamigos no jogo.",
+    "metrics": [
+      [
+        "18,5 mil",
+        "visualizações"
+      ],
+      [
+        "12,3 mil",
+        "contas alcançadas"
+      ],
+      [
+        "1,88%",
+        "engajamento ativo",
+        "233 interações"
+      ]
+    ]
+  },
+  "encontro-parceiros-mapfre.mp4": {
+    "scope": "Captação · Edição · Série em duas partes",
+    "metrics": [
+      [
+        "16,2 mil",
+        "visualizações acumuladas"
+      ],
+      [
+        "52,2%",
+        "continuidade entre episódios"
+      ],
+      [
+        "16 s",
+        "tempo médio no desfecho",
+        "+23%"
+      ]
+    ],
+    "label": "Resultados da série",
+    "context": "A surpresa do sorteio do Seguro de Vida Sicredi com a MAPFRE abre a série.",
+    "related": "seguro-vida-premiacao-50-mil.mp4",
+    "action": "Assistir à parte 2"
+  },
+  "seguro-vida-premiacao-50-mil.mp4": {
+    "scope": "Captação · Edição · Série em duas partes",
+    "metrics": [
+      [
+        "16,2 mil",
+        "visualizações acumuladas"
+      ],
+      [
+        "52,2%",
+        "continuidade entre episódios"
+      ],
+      [
+        "16 s",
+        "tempo médio no desfecho",
+        "+23%"
+      ]
+    ],
+    "label": "Resultados da série",
+    "context": "A mesma entrega do Seguro de Vida Sicredi com a MAPFRE continua até o desfecho.",
+    "related": "encontro-parceiros-mapfre.mp4",
+    "action": "Assistir à parte 1"
+  },
+  "premio-jeep-sicredi.mp4": {
+    "scope": "Planejamento com agência · Captação surpresa · Edição de impacto",
+    "context": "Primeiro ato da entrega do prêmio máximo da Poupança Rende Mais 2025, focado no clímax da surpresa para maximizar prova social e alcance orgânico.",
+    "related": "premio-jeep-depoimento.mp4",
+    "action": "Assistir à parte 2",
+    "metrics": [
+      [
+        "46,9 mil",
+        "views orgânicas"
+      ],
+      [
+        "1.175",
+        "interações",
+        "4,18% de engajamento"
+      ],
+      [
+        "13 s",
+        "retenção média",
+        "122 h assistidas"
+      ]
+    ]
+  },
+  "premio-jeep-depoimento.mp4": {
+    "scope": "Direção de entrevista · Storytelling documental · Edição narrativa",
+    "context": "Segundo episódio da série do ganhador do Jeep, aprofundando a trajetória do associado e convertendo o alcance em engajamento qualificado.",
+    "related": "premio-jeep-sicredi.mp4",
+    "action": "Assistir à parte 1",
+    "metrics": [
+      [
+        "5,21%",
+        "taxa de engajamento"
+      ],
+      [
+        "1,63x",
+        "índice de reexibição",
+        "6,2 mil views"
+      ],
+      [
+        "53,1 mil",
+        "views somadas na série"
+      ]
+    ]
+  },
+  "historia-associado-veiculo.mp4": {
+    "scope": "Captação · Edição · Entrega de prêmio",
+    "context": "Em Itapoá, registrei a reação do associado ao receber o segundo Polo da Poupança Premiada 2026 da Sicredi Norte SC.",
+    "metrics": [
+      [
+        "19,2 mil",
+        "visualizações"
+      ],
+      [
+        "5,33%",
+        "engajamento",
+        "639 interações"
+      ],
+      [
+        "13 s",
+        "retenção média"
+      ]
+    ]
+  }
+}

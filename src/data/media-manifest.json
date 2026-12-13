@@ -699,6 +699,94 @@
     "width": 1081,
     "height": 1920
   },
+  "projects/expogestao/ane.webp": {
+    "key": "projects/expogestao/ane.webp",
+    "size": 115564,
+    "hash": "def56536b982",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1620
+  },
+  "projects/expogestao/cadastro.jpg": {
+    "key": "projects/expogestao/cadastro.jpg",
+    "size": 91446,
+    "hash": "194dacfbd622",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/entrada.jpg": {
+    "key": "projects/expogestao/entrada.jpg",
+    "size": 102334,
+    "hash": "a72818cec528",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/entrega.jpg": {
+    "key": "projects/expogestao/entrega.jpg",
+    "size": 133076,
+    "hash": "3af79bc15623",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/ganhadora.jpg": {
+    "key": "projects/expogestao/ganhadora.jpg",
+    "size": 118489,
+    "hash": "f3e47fdd57b5",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/jogos.jpg": {
+    "key": "projects/expogestao/jogos.jpg",
+    "size": 109671,
+    "hash": "66cc47611d59",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/maquina.jpg": {
+    "key": "projects/expogestao/maquina.jpg",
+    "size": 158541,
+    "hash": "119623a933e4",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/pelucias.webp": {
+    "key": "projects/expogestao/pelucias.webp",
+    "size": 121416,
+    "hash": "324ff936e574",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1620
+  },
+  "projects/expogestao/premio.jpg": {
+    "key": "projects/expogestao/premio.jpg",
+    "size": 112195,
+    "hash": "5e39113c513c",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
+  "projects/expogestao/roleta.webp": {
+    "key": "projects/expogestao/roleta.webp",
+    "size": 75154,
+    "hash": "ca1bba948773",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1620
+  },
+  "projects/expogestao/telas.jpg": {
+    "key": "projects/expogestao/telas.jpg",
+    "size": 110504,
+    "hash": "a09133710bd7",
+    "contentType": "image/jpeg",
+    "width": 1080,
+    "height": 720
+  },
   "projects/fala-sicredi-podcast/cover.webp": {
     "key": "projects/fala-sicredi-podcast/cover.webp",
     "size": 44410,
@@ -734,6 +822,14 @@
     "contentType": "image/webp",
     "width": 834,
     "height": 834
+  },
+  "projects/live-emocoes/convite.webp": {
+    "key": "projects/live-emocoes/convite.webp",
+    "size": 48668,
+    "hash": "300fdddd71ed",
+    "contentType": "image/webp",
+    "width": 1366,
+    "height": 578
   },
   "projects/poupanca-rende-mais/cover.webp": {
     "key": "projects/poupanca-rende-mais/cover.webp",
@@ -1041,6 +1137,38 @@
     "width": 1080,
     "height": 1350
   },
+  "projects/theo-e-nps/theo-01.webp": {
+    "key": "projects/theo-e-nps/theo-01.webp",
+    "size": 70364,
+    "hash": "4744aec00e59",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/theo-e-nps/theo-02.webp": {
+    "key": "projects/theo-e-nps/theo-02.webp",
+    "size": 60160,
+    "hash": "396cb7a42424",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/theo-e-nps/theo-03.webp": {
+    "key": "projects/theo-e-nps/theo-03.webp",
+    "size": 191098,
+    "hash": "23e44796f25b",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/theo-e-nps/theo-04.webp": {
+    "key": "projects/theo-e-nps/theo-04.webp",
+    "size": 46052,
+    "hash": "5885cef0df82",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
   "videos/assembleia-digital-sicredi.mp4": {
     "key": "videos/assembleia-digital-sicredi.mp4",
     "size": 7523849,
@@ -1245,6 +1373,14 @@
     "width": 720,
     "height": 1280
   },
+  "videos/posters/instituto-futebol-de-rua-uniforme.webp": {
+    "key": "videos/posters/instituto-futebol-de-rua-uniforme.webp",
+    "size": 48574,
+    "hash": "eb57c9c3fe4d",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
+  },
   "videos/posters/jaragua-futsal-dia-de-jogo.webp": {
     "key": "videos/posters/jaragua-futsal-dia-de-jogo.webp",
     "size": 85980,
@@ -1397,6 +1533,14 @@
     "width": 360,
     "height": 640
   },
+  "videos/posters/sicredi-joinville-volei-de-ferias.webp": {
+    "key": "videos/posters/sicredi-joinville-volei-de-ferias.webp",
+    "size": 119684,
+    "hash": "8d6cb8df16a6",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
   "videos/poupanca-43-ganhadores.mp4": {
     "key": "videos/poupanca-43-ganhadores.mp4",
     "size": 21623537,
@@ -1473,6 +1617,12 @@
     "key": "videos/seguro-vida-premiacao-50-mil.mp4",
     "size": 4709556,
     "hash": "1582105c091c",
+    "contentType": "video/mp4"
+  },
+  "videos/sicredi-joinville-volei-de-ferias.mp4": {
+    "key": "videos/sicredi-joinville-volei-de-ferias.mp4",
+    "size": 31247325,
+    "hash": "8380d170d695",
     "contentType": "video/mp4"
   }
 }

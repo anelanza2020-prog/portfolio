@@ -48,24 +48,44 @@ async function startVideo(video, name, keyboard = false) {
 
 try {
   await page.goto(base, { waitUntil: 'domcontentloaded' });
-  const mainVideo = page.locator('.monitor video');
-  await startVideo(mainVideo, 'página inicial');
+  const results = page.locator('#videos-com-resultados');
+  const more = page.locator('#mais-producoes');
+  const resultsVideo = results.locator('.monitor video');
+  const moreVideo = more.locator('.monitor video');
+  await startVideo(resultsVideo, 'vídeo com resultados');
+  assert((await results.locator('.monitor figcaption').innerText()).includes('81,2 mil'), 'Os resultados do vídeo não apareceram');
 
-  const eventsFilter = page.locator('[data-filter="2"]');
+  await results.locator('[data-file$="/jec-futsal-poupamigos.mp4"]').click();
+  await playing(resultsVideo, 'vídeo escolhido nos resultados');
+  assert((await results.locator('.monitor figcaption').innerText()).includes('18,5 mil'), 'Os resultados não acompanharam o vídeo');
+
+  await startVideo(moreVideo, 'mais produções', true);
+  assert(await resultsVideo.evaluate(element => element.paused), 'O outro vídeo continuou reproduzindo');
+
+  const eventsFilter = more.locator('[data-filter="2"]');
   await eventsFilter.click();
   assert.equal(await eventsFilter.getAttribute('aria-pressed'), 'true', 'O filtro não foi selecionado');
-  const expo = page.locator('[data-file$="/expogestao-cobertura.mp4"]');
+  const expo = more.locator('[data-file$="/expogestao-cobertura.mp4"]');
   await expo.click();
-  await playing(mainVideo, 'vídeo escolhido na lista');
-  await page.locator('[data-step="1"]').click();
-  await page.waitForFunction(() => document.querySelector('.monitor video').currentSrc.endsWith('/expogestao-2025-estande.mp4'));
-  await playing(mainVideo, 'próximo vídeo');
-  await page.locator('[data-step="-1"]').click();
-  await page.waitForFunction(() => document.querySelector('.monitor video').currentSrc.endsWith('/expogestao-cobertura.mp4'));
+  await playing(moreVideo, 'vídeo escolhido na lista');
+  await more.locator('[data-step="1"]').click();
+  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/expogestao-2025-estande.mp4'));
+  await playing(moreVideo, 'próximo vídeo');
+  await more.locator('[data-step="-1"]').click();
+  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/expogestao-cobertura.mp4'));
+
+  await results.locator('[data-file$="/encontro-parceiros-mapfre.mp4"]').click();
+  await playing(resultsVideo, 'primeira parte da série');
+  await results.locator('.clip-follow').click();
+  await page.waitForFunction(() => document.querySelector('#videos-com-resultados .monitor video').currentSrc.endsWith('/seguro-vida-premiacao-50-mil.mp4'));
+  await playing(resultsVideo, 'segunda parte da série');
 
   await page.goto(`${base}/projetos/expogestao/`, { waitUntil: 'domcontentloaded' });
   const caseVideo = page.locator('.portfolio-video').filter({ has: page.locator('source[src$="/expogestao-2025-estande.mp4"]') }).locator('video');
   await startVideo(caseVideo, 'página do projeto', true);
+
+  await page.goto(`${base}/projetos/sicredi-e-jec-futsal/`, { waitUntil: 'domcontentloaded' });
+  await startVideo(page.locator('.jec-film video'), 'vídeo do JEC');
 } finally {
   await browser.close();
 }

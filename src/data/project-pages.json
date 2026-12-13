@@ -13,7 +13,7 @@
   },
   {
     "slug": "expogestao",
-    "title": "ExpoGestão — Ane Beatriz",
+    "title": "ExpoGestão 2025 — Ane Beatriz",
     "anchor": "expogestao",
     "bodyClass": "detail work-6"
   },
@@ -22,6 +22,12 @@
     "title": "Fala, Sicredi! — Ane Beatriz",
     "anchor": "fala-sicredi-podcast",
     "bodyClass": "detail work-4"
+  },
+  {
+    "slug": "live-emocoes",
+    "title": "Suas emoções ajudam ou atrapalham seu bolso? — Ane Beatriz",
+    "anchor": "live-emocoes",
+    "bodyClass": "detail work-live"
   },
   {
     "slug": "materiais-impressos",
@@ -64,5 +70,11 @@
     "title": "Sicredi Night Run — Ane Beatriz",
     "anchor": "sicredi-night-run",
     "bodyClass": "detail work-2"
+  },
+  {
+    "slug": "theo-e-nps",
+    "title": "Theo e a pesquisa de NPS — Ane Beatriz",
+    "anchor": "theo-e-nps",
+    "bodyClass": "detail work-theo"
   }
 ]

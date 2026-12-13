@@ -1,16 +1,53 @@
 ---
 import videos from '../../data/videos.json';
+import manifest from '../../data/media-manifest.json';
 const groups: Record<string, string> = { poupanca: '0', 'night-run': '1', eventos: '2', historias: '3', conteudos: '4' };
+const media = manifest as Record<string, { width?: number; height?: number }>;
+const posterKey = (video: { slug: string; poster?: string }) => video.poster ?? `videos/posters/${video.slug}.webp`;
 ---
-<section id="audiovisual" class="section"><div class="wrap"><div class="titleline"><h2>Audiovisual</h2><span class="mono">{videos.length} vídeos</span></div><div class="studio"><figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/jec-futsal-poupamigos.mp4" poster="/media/videos/posters/jec-futsal-poupamigos.webp" aria-label="JEC Futsal e os Poupamigos do Sicredi"></video><figcaption aria-live="polite">JEC Futsal e os Poupamigos do Sicredi</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/jec-futsal-poupamigos.mp4">Abrir vídeo</a></p></figure><div class="browser"><div class="filters" role="group" aria-label="Filtrar vídeos"><button data-filter="-1" aria-pressed="true">Todos</button><button data-filter="0" aria-pressed="false">Poupança</button><button data-filter="1" aria-pressed="false">Sicredi Night Run</button><button data-filter="2" aria-pressed="false">Eventos</button><button data-filter="3" aria-pressed="false">Histórias</button><button data-filter="4" aria-pressed="false">Informativos</button></div><ol class="playlist" aria-label="Escolha um vídeo">
-  {videos.map((video, index) => (
+<section id="audiovisual" class="section"><div class="wrap"><div class="titleline"><h2>Audiovisual</h2><span class="mono">{videos.length} vídeos</span></div>
+<div class="organic-summary" role="group" aria-label="Resultados orgânicos do audiovisual">
+  <p class="organic-seal"><span class="stat-wide">100% Alcance Orgânico · R$ 0 em mídia paga</span><span class="stat-phone">100% orgânico</span><span class="stat-phone">R$ 0 em mídia paga</span></p>
+  <ul class="organic-stats">
+    <li><strong>+248 mil</strong><span>visualizações<span class="stat-wide"> orgânicas</span> <small>nos principais destaques</small></span></li>
+    <li><strong>+358<span class="stat-phone"> h</span></strong><span class="stat-wide">horas assistidas<small>de atenção acumulada</small></span><span class="stat-phone">Tempo total assistido</span></li>
+    <li><strong>30<span class="stat-phone"> vídeos</span></strong><span class="stat-wide">produções ponta a ponta<small>roteiro, captação e edição</small></span><span class="stat-phone">Roteiro, captação e edição</span></li>
+  </ul>
+</div>
+<section class="film-group" id="videos-com-resultados" aria-labelledby="videos-com-resultados-title">
+<h3 id="videos-com-resultados-title">Principais resultados</h3>
+<div class="studio">
+<figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/seguro-protecao.mp4" poster="/media/videos/posters/seguro-protecao.webp" aria-label="A importância de ter um seguro"></video><figcaption aria-live="polite">A importância de ter um seguro</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/seguro-protecao.mp4">Abrir vídeo</a></p></figure>
+<div class="browser"><ol class="playlist" aria-labelledby="videos-com-resultados-title">
+  {videos.filter(video => video.section === 'resultados').map((video, index) => (
     <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]}>
       <button type="button" data-file={`/media/videos/${video.slug}.mp4`} aria-pressed={index === 0 ? 'true' : 'false'}>
         <span class="mono">{video.spotlight ? 'Destaque' : String(index + 1).padStart(2, '0')}</span>
-        <img class="od-media" loading="lazy" width="360" height="640" src={`/media/videos/posters/${video.slug}.webp`} alt="" />
+        <img class="od-media" loading="lazy" width={media[posterKey(video)]?.width ?? 360} height={media[posterKey(video)]?.height ?? 640} src={`/media/${posterKey(video)}`} alt="" />
         <span class="clipname">{video.title}</span>
         <svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 20 12 7 20Z"></path></svg>
       </button>
     </li>
   ))}
-</ol><div class="transport"><button class="circle" data-step="-1" aria-label="Vídeo anterior"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg></button><span class="mono" id="position">01 / 30</span><button class="circle" data-step="1" aria-label="Próximo vídeo"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"></path></svg></button></div></div></div></div></section>
+</ol><div class="transport"><button class="circle" data-step="-1" aria-label="Vídeo anterior"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg></button><span class="mono" data-position="" aria-live="polite">01 / 09</span><button class="circle" data-step="1" aria-label="Próximo vídeo"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"></path></svg></button></div></div>
+</div>
+</section>
+<section class="film-group" id="mais-producoes" aria-labelledby="mais-producoes-title">
+<h3 id="mais-producoes-title">Mais produções</h3>
+<div class="studio">
+<figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/historia-associada-sicredi.mp4" poster="/media/videos/posters/historia-associada-sicredi.webp" aria-label="Uma história de relacionamento"></video><figcaption aria-live="polite">Uma história de relacionamento</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/historia-associada-sicredi.mp4">Abrir vídeo</a></p></figure>
+<div class="browser"><div class="filters" role="group" aria-label="Filtrar vídeos"><button data-filter="-1" aria-pressed="true">Todos</button><button data-filter="0" aria-pressed="false">Poupança</button><button data-filter="1" aria-pressed="false">Sicredi Night Run</button><button data-filter="2" aria-pressed="false">Eventos</button><button data-filter="3" aria-pressed="false">Histórias</button><button data-filter="4" aria-pressed="false">Informativos</button></div><ol class="playlist" aria-labelledby="mais-producoes-title">
+  {videos.filter(video => video.section === 'mais').map((video, index) => (
+    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]}>
+      <button type="button" data-file={`/media/videos/${video.slug}.mp4`} aria-pressed={index === 0 ? 'true' : 'false'}>
+        <span class="mono">{video.spotlight ? 'Destaque' : String(index + 1).padStart(2, '0')}</span>
+        <img class="od-media" loading="lazy" width={media[posterKey(video)]?.width ?? 360} height={media[posterKey(video)]?.height ?? 640} src={`/media/${posterKey(video)}`} alt="" />
+        <span class="clipname">{video.title}</span>
+        <svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 20 12 7 20Z"></path></svg>
+      </button>
+    </li>
+  ))}
+</ol><div class="transport"><button class="circle" data-step="-1" aria-label="Vídeo anterior"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg></button><span class="mono" data-position="" aria-live="polite">01 / 22</span><button class="circle" data-step="1" aria-label="Próximo vídeo"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"></path></svg></button></div></div>
+</div>
+</section>
+</div></section>
