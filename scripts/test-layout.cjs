@@ -35,6 +35,45 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
     console.log(`Página inicial ${width}px: OK`);
     await page.close();
   }
+  for (const [width, height] of [[1024,600], [1280,600], [1280,720], [1366,625], [1366,768], [1440,760], [1536,864], [1600,900], [1920,900]]) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    page.on('pageerror', error => failures.push(`${width}x${height}: ${error.message}`));
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const result = await page.evaluate(() => {
+      const rect = selector => {
+        const { top, bottom, left, right } = document.querySelector(selector).getBoundingClientRect();
+        return { top, bottom, left, right };
+      };
+      return {
+        width: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+        name: rect('.name'), byline: rect('.byline'), button: rect('.introduction .pill'),
+        flower: rect('.sun'), hero: rect('.hero'), band: rect('.band'),
+      };
+    });
+    assert(result.scroll <= result.width, `Entrada com rolagem lateral em ${width}x${height}`);
+    assert(result.name.bottom <= result.byline.top + 1, `Título e apresentação sobrepostos em ${width}x${height}`);
+    assert(result.byline.bottom <= result.button.top + 1, `Apresentação e botão sobrepostos em ${width}x${height}`);
+    assert(result.button.bottom <= result.band.top + 1, `Botão fora da entrada em ${width}x${height}`);
+    assert(result.band.bottom <= height + 1, `Entrada não cabe na tela em ${width}x${height}`);
+    assert(result.flower.left >= result.name.right - 1 && result.flower.bottom <= result.hero.bottom + 1, `Girassol fora da coluna em ${width}x${height}`);
+    console.log(`Entrada em ${width}x${height}: OK`);
+    await page.close();
+  }
+  const resized = await browser.newPage({ viewport: { width:1366, height:625 }, reducedMotion:'reduce' });
+  await resized.goto(base, { waitUntil:'domcontentloaded' });
+  await resized.evaluate(() => document.fonts.ready);
+  const fontSize = () => resized.locator('.name').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  const originalSize = await fontSize();
+  await resized.setViewportSize({ width:1440, height:900 });
+  await resized.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert(await fontSize() > originalSize, 'O título não se adaptou à janela maior');
+  await resized.setViewportSize({ width:1366, height:625 });
+  await resized.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert(Math.abs(await fontSize() - originalSize) < 1, 'O título não voltou ao tamanho da janela menor');
+  console.log('Redimensionamento da janela: OK');
+  await resized.close();
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(`${width}: ${error.message}`));
@@ -56,18 +95,23 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
     console.log(`${pages.length} projetos ${width}px e ampliação de imagem: OK`);
     await page.close();
   }
-  const motion = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  motion.on('pageerror', error => failures.push(`animação: ${error.message}`));
-  await motion.goto(base, { waitUntil: 'domcontentloaded' });
-  await motion.waitForFunction(() => document.querySelector('.sun.is-ready:not(:disabled)'), null, { timeout: 25000 });
-  assert(await motion.locator('.sun canvas').evaluate(canvas => canvas.width > 300 && canvas.height > 150));
-  await motion.locator('.sun').click();
+  for (const viewport of [{ width:1440, height:900 }, { width:1366, height:625 }]) {
+    const motion = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
+    motion.on('pageerror', error => failures.push(`animação: ${error.message}`));
+    await motion.goto(base, { waitUntil: 'domcontentloaded' });
+    await motion.waitForFunction(() => document.querySelector('.sun.is-ready:not(:disabled)'), null, { timeout: 25000 });
+    assert(await motion.locator('.sun canvas').evaluate(canvas => canvas.width > 300 && canvas.height > 150));
+    await motion.locator('.sun').click();
+    await motion.close();
+  }
   console.log('Animação interativa do girassol: OK');
-  await motion.close();
-  const noJS = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-  await noJS.goto(base, { waitUntil: 'domcontentloaded' });
-  assert.equal(await noJS.locator('.monitor video').getAttribute('controls'), '');
-  await noJS.close();
+  for (const viewport of [{ width:390, height:844 }, { width:1366, height:625 }]) {
+    const noJS = await browser.newPage({ viewport, javaScriptEnabled: false });
+    await noJS.goto(base, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('.monitor video').getAttribute('controls'), '');
+    assert((await noJS.locator('.sun').evaluate(el => getComputedStyle(el).backgroundImage)).includes('girassol-estatico'));
+    await noJS.close();
+  }
   assert.deepEqual(failures, [], 'Erros de JavaScript');
   let index = 0;
   const missing = [];
