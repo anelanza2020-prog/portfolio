@@ -31,7 +31,7 @@ async function verify(key) {
       // receiving headers so large videos do not need to be downloaded.
       const response = await fetch(url, {
         method: remoteStorage ? 'GET' : 'HEAD',
-        headers: remoteStorage ? { Authorization: `Bearer ${token}`, 'Accept-Encoding': 'identity' } : {},
+        headers: remoteStorage ? { Authorization: `Bearer ${token}`, 'Accept-Encoding': 'identity' } : { 'Accept-Encoding': 'identity' },
         signal: AbortSignal.timeout(20000),
       });
       const length = response.headers.get('content-length');
