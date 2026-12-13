@@ -1,0 +1,90 @@
+---
+import '../styles/design-layout.css';
+import '../styles/portfolio.css';
+import '../styles/site-accessibility.css';
+import HeaderHome from '../components/portfolio-v2/HeaderHome.astro';
+import HeaderCase from '../components/portfolio-v2/HeaderCase.astro';
+import Footer from '../components/portfolio-v2/Footer.astro';
+import ImageViewer from '../components/portfolio-v2/ImageViewer.astro';
+
+interface Props {
+  title?: string;
+  bodyClass?: string;
+  caseAnchor?: string;
+}
+
+const {
+  title = 'Portfólio de design e marketing — Ane Beatriz',
+  bodyClass,
+  caseAnchor,
+} = Astro.props;
+const description = 'Portfólio de Ane Beatriz. Design gráfico, campanhas, marketing de experiência e produção audiovisual.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const image = new URL('/media/portfolio/perfil/ane-beatriz-retrato.webp', Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f8f1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/flor.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="inicio" class={bodyClass} style="--sun-static:url('/media/portfolio/girassol/girassol-estatico-desktop.webp');--sun-static-mobile:url('/media/portfolio/girassol/girassol-estatico-celular.webp')">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    {caseAnchor ? <HeaderCase anchor={caseAnchor} /> : <HeaderHome />}
+    <slot />
+    <Footer isCase={Boolean(caseAnchor)} />
+    <ImageViewer />
+    <script>
+      import '../scripts/portfolio.js';
+
+      const flower = document.querySelector<HTMLButtonElement>('.sun');
+      if (flower) {
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let loading = false;
+        let ready = false;
+        const loadFlower = async () => {
+          if (motion.matches || loading || ready) return;
+          loading = true;
+          try {
+            await import('../scripts/girassol.js');
+            ready = true;
+            flower.classList.add('is-ready');
+            flower.disabled = motion.matches;
+          } catch {
+            // The static image remains available if 3D cannot be loaded.
+          } finally {
+            loading = false;
+          }
+        };
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              observer.disconnect();
+              void loadFlower();
+            }
+          }, { rootMargin: '200px' });
+          observer.observe(flower);
+        } else {
+          void loadFlower();
+        }
+        motion.addEventListener('change', () => {
+          flower.disabled = motion.matches || !ready;
+          if (!motion.matches) void loadFlower();
+        });
+      }
+    </script>
+  </body>
+</html>

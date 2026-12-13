@@ -1,0 +1,7 @@
+---
+const angles = Array.from({ length: 12 }, (_, index) => index * 30);
+---
+<svg class="floret" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+  {angles.map((angle) => <ellipse cx="32" cy="15" rx="7.2" ry="14.8" fill="currentColor" transform={`rotate(${angle} 32 32)`} />)}
+  <circle cx="32" cy="32" r="13" fill="var(--core,#153e2c)" />
+</svg>

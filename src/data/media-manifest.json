@@ -45,6 +45,22 @@
     "width": 1080,
     "height": 1350
   },
+  "portfolio/girassol/girassol-estatico-celular.webp": {
+    "key": "portfolio/girassol/girassol-estatico-celular.webp",
+    "size": 35456,
+    "hash": "3750be57f278",
+    "contentType": "image/webp",
+    "width": 686,
+    "height": 672
+  },
+  "portfolio/girassol/girassol-estatico-desktop.webp": {
+    "key": "portfolio/girassol/girassol-estatico-desktop.webp",
+    "size": 94222,
+    "hash": "1d966895e381",
+    "contentType": "image/webp",
+    "width": 1268,
+    "height": 1430
+  },
   "portfolio/ilustracoes/caveira.webp": {
     "key": "portfolio/ilustracoes/caveira.webp",
     "size": 29488,
@@ -260,6 +276,14 @@
     "contentType": "image/webp",
     "width": 1080,
     "height": 1920
+  },
+  "portfolio/projetos/jaragua-futsal/brasao.webp": {
+    "key": "portfolio/projetos/jaragua-futsal/brasao.webp",
+    "size": 94648,
+    "hash": "dcddfa6515f2",
+    "contentType": "image/webp",
+    "width": 1000,
+    "height": 1000
   },
   "portfolio/projetos/jaragua-futsal/parceria-renovada.webp": {
     "key": "portfolio/projetos/jaragua-futsal/parceria-renovada.webp",
@@ -889,6 +913,102 @@
     "width": 1080,
     "height": 1440
   },
+  "projects/relatorio-anual/card.webp": {
+    "key": "projects/relatorio-anual/card.webp",
+    "size": 130006,
+    "hash": "94678581b18a",
+    "contentType": "image/webp",
+    "width": 1234,
+    "height": 1600
+  },
+  "projects/relatorio-anual/impresso-aberto.webp": {
+    "key": "projects/relatorio-anual/impresso-aberto.webp",
+    "size": 189544,
+    "hash": "2168859c6d9e",
+    "contentType": "image/webp",
+    "width": 1600,
+    "height": 1200
+  },
+  "projects/relatorio-anual/impresso-capa.webp": {
+    "key": "projects/relatorio-anual/impresso-capa.webp",
+    "size": 169532,
+    "hash": "1af3363593d0",
+    "contentType": "image/webp",
+    "width": 1200,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-01.webp": {
+    "key": "projects/relatorio-anual/instagram-01.webp",
+    "size": 155036,
+    "hash": "e39d5340159a",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-02.webp": {
+    "key": "projects/relatorio-anual/instagram-02.webp",
+    "size": 172320,
+    "hash": "84c1490758b1",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-03.webp": {
+    "key": "projects/relatorio-anual/instagram-03.webp",
+    "size": 96904,
+    "hash": "2e4d35e56349",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-04.webp": {
+    "key": "projects/relatorio-anual/instagram-04.webp",
+    "size": 209670,
+    "hash": "ce37a21555ec",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-05.webp": {
+    "key": "projects/relatorio-anual/instagram-05.webp",
+    "size": 110118,
+    "hash": "ce2c5ce9bae0",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/instagram-06.webp": {
+    "key": "projects/relatorio-anual/instagram-06.webp",
+    "size": 137724,
+    "hash": "a4c3240e6ddd",
+    "contentType": "image/webp",
+    "width": 1280,
+    "height": 1600
+  },
+  "projects/relatorio-anual/story-01.webp": {
+    "key": "projects/relatorio-anual/story-01.webp",
+    "size": 110084,
+    "hash": "a8f30d7bd9db",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 1600
+  },
+  "projects/relatorio-anual/story-02.webp": {
+    "key": "projects/relatorio-anual/story-02.webp",
+    "size": 120514,
+    "hash": "15f749a4528e",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 1600
+  },
+  "projects/relatorio-anual/story-03.webp": {
+    "key": "projects/relatorio-anual/story-03.webp",
+    "size": 82050,
+    "hash": "08a3379d6cc8",
+    "contentType": "image/webp",
+    "width": 900,
+    "height": 1600
+  },
   "projects/sicredi-night-run/cover.webp": {
     "key": "projects/sicredi-night-run/cover.webp",
     "size": 175716,
@@ -999,6 +1119,12 @@
     "hash": "e3bdc5b06024",
     "contentType": "video/mp4"
   },
+  "videos/jec-futsal-poupamigos.mp4": {
+    "key": "videos/jec-futsal-poupamigos.mp4",
+    "size": 35957504,
+    "hash": "1b70e9ced8a4",
+    "contentType": "video/mp4"
+  },
   "videos/movimento-batalhao-getulio-vargas.mp4": {
     "key": "videos/movimento-batalhao-getulio-vargas.mp4",
     "size": 17936114,
@@ -1009,6 +1135,12 @@
     "key": "videos/night-run-2-edicao.mp4",
     "size": 72468414,
     "hash": "6e31b2c294c7",
+    "contentType": "video/mp4"
+  },
+  "videos/night-run-3-edicao-primeiro-lote.mp4": {
+    "key": "videos/night-run-3-edicao-primeiro-lote.mp4",
+    "size": 3013386,
+    "hash": "45eed4d85148",
     "contentType": "video/mp4"
   },
   "videos/night-run-joinville-volei.mp4": {
@@ -1121,6 +1253,14 @@
     "width": 720,
     "height": 1280
   },
+  "videos/posters/jec-futsal-poupamigos.webp": {
+    "key": "videos/posters/jec-futsal-poupamigos.webp",
+    "size": 85980,
+    "hash": "81d59456f920",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
   "videos/posters/movimento-batalhao-getulio-vargas.webp": {
     "key": "videos/posters/movimento-batalhao-getulio-vargas.webp",
     "size": 53338,
@@ -1136,6 +1276,14 @@
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
+  },
+  "videos/posters/night-run-3-edicao-primeiro-lote.webp": {
+    "key": "videos/posters/night-run-3-edicao-primeiro-lote.webp",
+    "size": 28670,
+    "hash": "c3e6601eb957",
+    "contentType": "image/webp",
+    "width": 360,
+    "height": 640
   },
   "videos/posters/night-run-joinville-volei.webp": {
     "key": "videos/posters/night-run-joinville-volei.webp",

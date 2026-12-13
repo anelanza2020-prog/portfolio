@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "aniversarios-das-cidades",
+    "title": "Aniversários das cidades — Ane Beatriz",
+    "anchor": "aniversarios-das-cidades",
+    "bodyClass": "detail work-5"
+  },
+  {
+    "slug": "calendario-de-eventos",
+    "title": "Calendário de eventos — Ane Beatriz",
+    "anchor": "calendario-de-eventos",
+    "bodyClass": "detail work-3"
+  },
+  {
+    "slug": "expogestao",
+    "title": "ExpoGestão — Ane Beatriz",
+    "anchor": "expogestao",
+    "bodyClass": "detail work-6"
+  },
+  {
+    "slug": "fala-sicredi-podcast",
+    "title": "Fala, Sicredi! — Ane Beatriz",
+    "anchor": "fala-sicredi-podcast",
+    "bodyClass": "detail work-4"
+  },
+  {
+    "slug": "materiais-impressos",
+    "title": "Soluções financeiras para o seu negócio — Ane Beatriz",
+    "anchor": "materiais-impressos",
+    "bodyClass": "detail work-8"
+  },
+  {
+    "slug": "poupanca-sicredi-2024",
+    "title": "Poupança no Sicredi Rende Mais — Ane Beatriz",
+    "anchor": "poupanca-sicredi-2024",
+    "bodyClass": "detail work-1"
+  },
+  {
+    "slug": "projecta",
+    "title": "Projecta — Ane Beatriz",
+    "anchor": "projecta",
+    "bodyClass": "detail work-0"
+  },
+  {
+    "slug": "relatorio-anual",
+    "title": "Relatório Anual 2025 da Sicredi Norte SC — Ane Beatriz",
+    "anchor": "relatorio-anual",
+    "bodyClass": "detail work-9"
+  },
+  {
+    "slug": "sicredi-e-jaragua-futsal",
+    "title": "Jaraguá Futsal — Ane Beatriz",
+    "anchor": "sicredi-e-jaragua-futsal",
+    "bodyClass": "detail work-7"
+  },
+  {
+    "slug": "sicredi-e-jec-futsal",
+    "title": "JEC Futsal — Ane Beatriz",
+    "anchor": "sicredi-e-jec-futsal",
+    "bodyClass": "detail work-jec"
+  },
+  {
+    "slug": "sicredi-night-run",
+    "title": "Sicredi Night Run — Ane Beatriz",
+    "anchor": "sicredi-night-run",
+    "bodyClass": "detail work-2"
+  }
+]

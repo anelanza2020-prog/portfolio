@@ -1,0 +1,5 @@
+---
+import FlowerIcon from './FlowerIcon.astro';
+const items = ["Design gráfico","Marketing","Audiovisual","Identidade visual","Social media","Ilustração","Campanhas"];
+---
+<div class="band" aria-hidden="true"><div class="loop">{[0, 1, 2].map(() => <div class="ribbon">{items.map((item) => <><FlowerIcon />{item}</>)}</div>)}</div></div>

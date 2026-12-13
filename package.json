@@ -17,6 +17,7 @@
 		"@astrojs/rss": "4.0.14",
 		"@astrojs/sitemap": "3.6.1",
 		"astro": "5.16.9",
+		"three": "0.160.0",
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
@@ -36,12 +37,15 @@
 		"build": "astro build",
 		"cf-typegen": "wrangler types",
 		"check": "npm run build && tsc && wrangler deploy --dry-run",
+		"test:layout": "node scripts/test-layout.cjs",
 		"deploy": "node scripts/deploy.mjs",
 		"predev": "node scripts/prepare-public-media.mjs",
 		"dev": "astro dev",
 		"media:optimize": "node scripts/optimize-media.mjs",
 		"media:render-pdf": "node scripts/render-project-pdfs.mjs",
 		"media:sync": "node scripts/media-sync.mjs",
+		"media:verify": "node scripts/verify-media.mjs --r2",
+		"media:verify-public": "node scripts/verify-media.mjs",
 		"preview": "astro build && wrangler dev"
 	},
 	"type": "module"

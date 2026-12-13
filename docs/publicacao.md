@@ -4,7 +4,7 @@
 
 O site usa Astro e Cloudflare Workers. O Worker acessa o bucket R2 `portfolio-media` pela ligação `MEDIA_BUCKET`. A rota `/media/` entrega imagens, documentos e vídeos. O endereço configurado fica em `astro.config.mjs` e `src/consts.ts` e deve ser conferido se o domínio mudar.
 
-Para publicar uma alteração, primeiro sincronize as mídias localmente com `npm run media:sync`, depois execute `npm run check`. Com o GitHub autenticado, faça commit e push para `main`; o workflow de deploy publica o Worker. Para publicação manual, execute `npm run deploy` com credenciais Cloudflare válidas. Nunca publique antes de enviar as mídias: o workflow não possui a pasta `media/`.
+Para publicar uma alteração, primeiro sincronize as mídias localmente com `npm run media:sync`, confira-as no R2 com `npm run media:verify` e execute `npm run check`. Com o GitHub autenticado, faça commit e push para `main`; o workflow de deploy publica o Worker e confere as mídias e os vídeos no site. Para publicação manual, execute `npm run deploy` com credenciais Cloudflare válidas e confira as URLs com `npm run media:verify-public`. Nunca publique antes de enviar as mídias: o workflow não possui a pasta `media/`.
 
 ## Acessos
 

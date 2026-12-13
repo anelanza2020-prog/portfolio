@@ -89,5 +89,8 @@ export default defineConfig({
   }),
   vite: {
     plugins: [localR2DevMiddleware()],
+    server: {
+      watch: { ignored: ['**/_raw/**', '**/media/**', '**/media-inbox/**', '**/.wrangler/**'] },
+    },
   },
 });

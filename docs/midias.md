@@ -6,7 +6,7 @@
 - `media/`: arquivos organizados para a web. Não é enviado ao Git; o bucket R2 é o destino da publicação.
 - `src/data/media-manifest.json`: lista de arquivos, tipos e hashes usados na sincronização.
 - `src/data/public-media.json`: lista gerada das mídias referenciadas no site e autorizadas na rota pública.
-- `src/data/videos.json`: catálogo de vídeos, com um nome de arquivo (`slug`), título apresentado e grupo. Os arquivos usam esse mesmo nome em `media/videos/` e as capas em `media/videos/posters/`.
+- `src/data/videos.json`: catálogo de vídeos, com nome de arquivo (`slug`), título, grupo e indicação opcional de destaque. Os arquivos usam esse mesmo nome em `media/videos/` e as capas em `media/videos/posters/`.
 - `scripts/optimize-media.mjs`: conversão e atualização da lista.
 - `scripts/render-project-pdfs.mjs`: renderiza as peças impressas selecionadas em prévias e versões ampliadas; os PDFs não são alterados.
 - `scripts/media-sync.mjs`: envio dos arquivos da lista para o bucket `portfolio-media`.
@@ -14,6 +14,8 @@
 As imagens já prontas para web extraídas do portfólio antigo foram preservadas com seus pixels originais. Novas imagens processadas pelo script usam WebP sem perda; imagens animadas são mantidas animadas. A conversão pode não diminuir todos os arquivos, pois preservar os detalhes tem prioridade. Os originais permanecem em `_raw/`.
 
 Vídeos H.264/AAC compatíveis podem ser reorganizados em MP4 sem recodificar. Quando um formato não for compatível, o script gera MP4/H.264 com qualidade alta, mas recodificação é uma operação com perda; conserve sempre o original. Parte dos vídeos foi convertida durante a migração anterior com uma configuração mais compressiva e pode ser refeita a partir de `_raw/` se a qualidade visual precisar melhorar.
+
+O vídeo em destaque do JEC foi reduzido de 1080 para 720 pixels de largura e comprimido para carregar melhor na web. O original está em `_raw/design-2026-12-13/videos/`, e a versão publicada mantém áudio AAC e vídeo H.264 em MP4.
 
 As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 

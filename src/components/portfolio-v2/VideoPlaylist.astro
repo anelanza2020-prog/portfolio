@@ -1,0 +1,16 @@
+---
+import videos from '../../data/videos.json';
+const groups: Record<string, string> = { poupanca: '0', 'night-run': '1', eventos: '2', historias: '3', conteudos: '4' };
+---
+<section id="audiovisual" class="section"><div class="wrap"><div class="titleline"><h2>Audiovisual</h2><span class="mono">{videos.length} vídeos</span></div><div class="studio"><figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/jec-futsal-poupamigos.mp4" poster="/media/videos/posters/jec-futsal-poupamigos.webp" aria-label="JEC Futsal e os Poupamigos do Sicredi"></video><figcaption aria-live="polite">JEC Futsal e os Poupamigos do Sicredi</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/jec-futsal-poupamigos.mp4">Abrir vídeo</a></p></figure><div class="browser"><div class="filters" role="group" aria-label="Filtrar vídeos"><button data-filter="-1" aria-pressed="true">Todos</button><button data-filter="0" aria-pressed="false">Poupança</button><button data-filter="1" aria-pressed="false">Sicredi Night Run</button><button data-filter="2" aria-pressed="false">Eventos</button><button data-filter="3" aria-pressed="false">Histórias</button><button data-filter="4" aria-pressed="false">Informativos</button></div><ol class="playlist" aria-label="Escolha um vídeo">
+  {videos.map((video, index) => (
+    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]}>
+      <button type="button" data-file={`/media/videos/${video.slug}.mp4`} aria-pressed={index === 0 ? 'true' : 'false'}>
+        <span class="mono">{video.spotlight ? 'Destaque' : String(index + 1).padStart(2, '0')}</span>
+        <img class="od-media" loading="lazy" width="360" height="640" src={`/media/videos/posters/${video.slug}.webp`} alt="" />
+        <span class="clipname">{video.title}</span>
+        <svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 20 12 7 20Z"></path></svg>
+      </button>
+    </li>
+  ))}
+</ol><div class="transport"><button class="circle" data-step="-1" aria-label="Vídeo anterior"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg></button><span class="mono" id="position">01 / 30</span><button class="circle" data-step="1" aria-label="Próximo vídeo"><svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"></path></svg></button></div></div></div></div></section>

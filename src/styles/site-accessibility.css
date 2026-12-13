@@ -1,0 +1,14 @@
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:.65rem 1rem;background:#123f2c;color:#fff;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+
+/* A imagem mantém o girassol visível antes de o 3D carregar e quando há menos movimento. */
+.sun{background:var(--sun-static) center/100% 100% no-repeat}
+.sun.is-ready{background-image:none}
+.sun:disabled+.hint{display:none}
+@media(max-width:760px){.sun:not(.is-ready){background-image:var(--sun-static-mobile)}}
+
+.video-controls-frame,.portfolio-video-frame{position:relative}
+.video-start{position:absolute;top:50%;left:50%;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--sun);color:var(--green);box-shadow:0 5px 20px #0005;transform:translate(-50%,-50%);cursor:pointer}
+.video-start[hidden]{display:none}
+.video-start:disabled{opacity:.7;cursor:wait}
+.video-start span{width:0;height:0;margin-left:4px;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:15px solid currentColor}

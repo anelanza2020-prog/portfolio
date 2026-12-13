@@ -1,19 +1,22 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Intro from '../components/portfolio/Intro.astro';
-import Content from '../components/portfolio/Content.astro';
-import Cases from '../components/portfolio/Cases.astro';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Hero from '../components/portfolio-v2/Hero.astro';
+import Ribbon from '../components/portfolio-v2/Ribbon.astro';
+import Projects from '../components/portfolio-v2/Projects.astro';
+import VideoPlaylist from '../components/portfolio-v2/VideoPlaylist.astro';
+import Illustrations from '../components/portfolio-v2/Illustrations.astro';
+import About from '../components/portfolio-v2/About.astro';
+import Tools from '../components/portfolio-v2/Tools.astro';
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <BaseHead />
-  </head>
-  <body>
-    <Intro />
-    <Content />
-    <Cases />
-    <script>import '../scripts/portfolio.js';</script>
-  </body>
-</html>
+<PortfolioLayout>
+  <main id="conteudo">
+    <Hero />
+    <Ribbon />
+    <Projects />
+    <VideoPlaylist />
+    <Illustrations />
+    <About />
+    <Tools />
+  </main>
+</PortfolioLayout>
