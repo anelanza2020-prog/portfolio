@@ -55,6 +55,12 @@
     "section": "resultados"
   },
   {
+    "slug": "poupanca-43-ganhadores",
+    "title": "Poupança Rende Mais 2024: as histórias dos 43 ganhadores",
+    "group": "poupanca",
+    "section": "resultados"
+  },
+  {
     "slug": "historia-associada-sicredi",
     "title": "Uma história de relacionamento",
     "group": "historias",
@@ -124,12 +130,6 @@
   {
     "slug": "poupanca-programada",
     "title": "Poupança programada e sorteios",
-    "group": "poupanca",
-    "section": "mais"
-  },
-  {
-    "slug": "poupanca-43-ganhadores",
-    "title": "Poupança Rende Mais 2024: as histórias dos 43 ganhadores",
     "group": "poupanca",
     "section": "mais"
   },

@@ -863,6 +863,30 @@
     "width": 1080,
     "height": 1350
   },
+  "projects/projecta/aplicacao-capacete.webp": {
+    "key": "projects/projecta/aplicacao-capacete.webp",
+    "size": 152544,
+    "hash": "9641a0982252",
+    "contentType": "image/webp",
+    "width": 1402,
+    "height": 1122
+  },
+  "projects/projecta/aplicacao-maquina.webp": {
+    "key": "projects/projecta/aplicacao-maquina.webp",
+    "size": 513760,
+    "hash": "2e98676a135e",
+    "contentType": "image/webp",
+    "width": 1402,
+    "height": 1122
+  },
+  "projects/projecta/aplicacao-outdoor.webp": {
+    "key": "projects/projecta/aplicacao-outdoor.webp",
+    "size": 371600,
+    "hash": "9ca89444c5ed",
+    "contentType": "image/webp",
+    "width": 1859,
+    "height": 846
+  },
   "projects/projecta/carrossel-mao-de-obra-01.webp": {
     "key": "projects/projecta/carrossel-mao-de-obra-01.webp",
     "size": 1226086,

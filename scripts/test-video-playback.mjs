@@ -59,6 +59,11 @@ try {
   await playing(resultsVideo, 'vídeo escolhido nos resultados');
   assert((await results.locator('.monitor figcaption').innerText()).includes('18,5 mil'), 'Os resultados não acompanharam o vídeo');
 
+  await results.locator('[data-file$="/poupanca-43-ganhadores.mp4"]').click();
+  await playing(resultsVideo, 'histórias dos 43 ganhadores');
+  const campaignResults = await results.locator('.monitor figcaption').innerText();
+  assert(campaignResults.includes('10,4 mil') && campaignResults.includes('7,1 mil'), 'Os resultados da campanha não apareceram');
+
   await startVideo(moreVideo, 'mais produções', true);
   assert(await resultsVideo.evaluate(element => element.paused), 'O outro vídeo continuou reproduzindo');
 
@@ -83,6 +88,10 @@ try {
   await page.goto(`${base}/projetos/expogestao/`, { waitUntil: 'domcontentloaded' });
   const caseVideo = page.locator('.portfolio-video').filter({ has: page.locator('source[src$="/expogestao-2025-estande.mp4"]') }).locator('video');
   await startVideo(caseVideo, 'página do projeto', true);
+
+  await page.goto(`${base}/projetos/poupanca-sicredi-2024/`, { waitUntil: 'domcontentloaded' });
+  const campaignVideo = page.locator('.portfolio-video').filter({ has: page.locator('source[src$="/poupanca-43-ganhadores.mp4"]') }).locator('video');
+  await startVideo(campaignVideo, 'vídeo da campanha de Poupança');
 
   await page.goto(`${base}/projetos/sicredi-e-jec-futsal/`, { waitUntil: 'domcontentloaded' });
   await startVideo(page.locator('.jec-film video'), 'vídeo do JEC');

@@ -2,8 +2,10 @@
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Project from '../../components/project-cases/sicredi-night-run.astro';
 import '../../styles/projetos.css';
+import '../../styles/sicredi-night-run.css';
 ---
 
-<PortfolioLayout title={"Sicredi Night Run — Ane Beatriz"} bodyClass={"detail work-2"} caseAnchor={"sicredi-night-run"}>
+<PortfolioLayout title="Sicredi Night Run — Ane Beatriz" description="Sicredi Night Run da Sicredi Norte SC. Da produção de vídeos na 2ª edição à coordenação da comunicação e das parcerias para mais de 1.200 corredores na 3ª edição." bodyClass="detail work-2" caseAnchor="sicredi-night-run">
   <main id="conteudo"><Project /></main>
+  <script>import '../../scripts/case-night-run.js';</script>
 </PortfolioLayout>

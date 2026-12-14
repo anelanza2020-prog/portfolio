@@ -1,0 +1,85 @@
+/* Estudos de caso • comunicação financeira e experiência regional */
+.work-9 .report-lens,.work-1 .campaign-map,.work-1 .reel-data{
+  --inset:clamp(16px,2.5vw,40px);
+  margin:32px 0 0;padding:var(--inset);background:var(--pale);color:var(--forest);border-radius:8px
+}
+.work-9 .report-lens dl,.work-1 .reel-data dl{margin:24px 0 0}
+.work-9 .report-lens dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 24px;padding-block:16px;border-top:var(--rule)}
+.work-9 .report-lens dl>div:last-child{padding-bottom:0}
+.work-9 .report-lens dt{font-weight:700}
+.work-9 .report-lens dd,.work-1 .reel-data dd{margin:0;text-wrap:pretty}
+.work-9 .stage-content p+.shots.print-photos{margin-top:24px}
+.work-1 .campaign-map{container-type:inline-size;--map-speed:280ms ease-out}
+.work-1 .campaign-map figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:0 0 16px;border-bottom:var(--rule);font:700 1.15em/1.35 var(--sans)}
+.work-1 .campaign-map figcaption span,.work-1 .campaign-map small{font:500 .9rem/1.45 var(--sans)}
+.work-1 .campaign-map small{display:block;margin-top:20px}
+.work-1 .campaign-map a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.work-1 .region-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+.work-1 .region-view{width:100%;max-width:600px;min-width:0;justify-self:center}
+.work-1 .town-map{display:block;width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round}
+.work-1 .region-land{fill:var(--green);stroke:var(--pale);stroke-width:2}
+.work-1 .region-land path,.work-1 .pin-fill,.work-1 .town-pin text{transition:fill var(--map-speed),stroke var(--map-speed)}
+.work-1 .town-map [data-town]{cursor:pointer;touch-action:manipulation}
+.work-1 .town-pin{transition:transform var(--map-speed)}
+.work-1 .pin-fill{fill:var(--sun);stroke:var(--forest);stroke-width:2}
+.work-1 .pin-hit{fill:transparent}
+.work-1 .town-pin text{fill:var(--forest);font:700 22px var(--sans);user-select:none}
+.work-1 .region-land .is-town{fill:var(--sun);stroke:var(--forest)}
+.work-1 .is-town .town-pin{transform:scale(1.15)}
+.work-1 .is-town .pin-fill{fill:var(--forest);stroke:var(--paper);stroke-width:3}
+.work-1 .is-town text{fill:var(--paper)}
+.work-1 .sc-inset{fill:var(--paper);stroke:var(--green);stroke-width:8}
+.work-1 .sc-north{fill:var(--green);stroke:var(--green);stroke-width:4}
+.work-1 .north-ring{fill:none;stroke:var(--green);stroke-width:10}
+.work-1 .sc-key{fill:var(--green);font:700 23px var(--sans)}
+.work-1 .town-controls,.work-1 .map-ready .town-list{display:none}
+.work-1 .map-ready .town-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:16px;border-top:var(--rule)}
+.work-1 .town-arrow{border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none;width:44px;height:44px;cursor:pointer;transition:background-color var(--map-speed)}
+.work-1 .town-arrow:hover{background:var(--sun)}
+.work-1 .town-choice{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;flex:1;min-width:0;min-height:44px;font:700 1rem/1.3 var(--sans);text-align:center}
+.work-1 .town-choice:after{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.work-1 .town-value{overflow-wrap:anywhere;text-wrap:balance}
+.work-1 .town-choice select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+.work-1 .town-choice:focus-within,.work-1 .campaign-map button:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.work-1 .town-list{list-style:none;margin:0;padding:0;display:grid;gap:2px;font:500 1rem/1.25 var(--sans)}
+.work-1 .town-list li{padding:0}
+.work-1 .town-list li:before{content:none}
+.work-1 .town-list button{display:flex;align-items:center;gap:10px;min-height:36px;width:100%;padding:4px 8px;border-radius:8px;cursor:pointer;transition:background-color var(--map-speed)}
+.work-1 .town-list button span{display:grid;place-items:center;flex:none;width:26px;height:26px;background:var(--sun);border-radius:50%;font:700 .875rem/1 var(--sans)}
+.work-1 .town-list button.is-town{background:var(--paper);font-weight:700}
+.work-1 .town-list .is-town span{color:var(--paper);background:var(--forest)}
+.work-1 .town-list button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green)}
+@container (min-width:680px){
+  .work-1 .region-grid{grid-template-columns:minmax(0,1fr) minmax(248px,33%)}
+  .work-1 .map-ready .town-list{display:grid}
+  .work-1 .town-choice select,.work-1 .town-choice:after{display:none}
+}
+@keyframes town-arrival{from{translate:0 6px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .work-1 .map-enter .region-markers .town-pin{animation:town-arrival 380ms ease-out calc(var(--seq) * 36ms) backwards}
+}
+@media(prefers-reduced-motion:reduce){
+  .work-1 .campaign-map{--map-speed:0ms}
+}
+.work-1 .stage-content .delivery-steps{list-style:none;margin:0;padding:0}
+.work-1 .delivery-steps li:before{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--forest);font:700 .875rem/1 var(--sans);box-shadow:none}
+.work-1 .delivery-steps{counter-reset:delivery;display:grid;gap:24px}
+.work-1 .delivery-steps li{padding-left:48px;counter-increment:delivery}
+.work-1 .delivery-steps li:before{content:counter(delivery);top:0;width:32px;height:32px;font-size:1rem}
+.work-1 .delivery-steps strong{display:block;margin-bottom:4px}
+.work-1 .reel-data{background:var(--green);color:var(--paper)}
+.work-1 .reel-data p{margin:4px 0 0;font-size:.95em;font-weight:700;color:var(--sun)}
+.work-1 .reel-data dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--inset)}
+.work-1 .reel-data dl>div{display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--paper) 36%,transparent);padding-top:20px}
+.work-1 .reel-data dt{font-weight:700;line-height:1.35}
+.work-1 .reel-data dt+dd{order:-1;color:var(--sun);font:400 clamp(1.8rem,3.3vw,3.75rem)/1.1 var(--display);letter-spacing:-.04em;white-space:nowrap;margin-bottom:8px}
+.work-1 .reel-data dd+dd{font-size:.9em;line-height:1.4;margin-top:4px}
+
+@media(max-width:860px){
+  .work-9 .report-lens dl>div{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:600px){
+  .work-1 .reel-data dl{grid-template-columns:minmax(0,1fr);gap:20px}
+  .work-1 .reel-data dt+dd{font-size:clamp(1.65rem,8.5vw,2.5rem)}
+  .work-1 .delivery-steps li{padding-left:40px}
+}

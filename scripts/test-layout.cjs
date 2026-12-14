@@ -38,7 +38,9 @@ async function homeGrid(page) {
 async function checkProjectGrid(page, expected, label) {
   await waitForStyles(page);
   const containers = await page.evaluate(() => {
-    const selectors = ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
+    const selectors = document.querySelector('.pj')
+      ? ['.pj-hero .pj-intro.wrap', '.pj-body.wrap', '.next.wrap']
+      : ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
     return selectors.map(selector => {
       const element = document.querySelector(selector);
       if (!element) return { selector, missing: true };
@@ -159,12 +161,67 @@ async function checkProjectGrid(page, expected, label) {
   for (const width of [320, 768, 850, 851, 1024, 1366, 1920, 2560]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const grid = await homeGrid(page);
-    for (const slug of ['expogestao', 'sicredi-e-jec-futsal', 'sicredi-e-jaragua-futsal']) {
+    for (const slug of ['expogestao', 'projecta', 'sicredi-e-jec-futsal', 'sicredi-e-jaragua-futsal']) {
       await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
       await checkProjectGrid(page, grid, `${slug} ${width}px`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${slug} com rolagem lateral em ${width}px`);
     }
     console.log(`Margens dos projetos ${width}px: OK`);
+    await page.close();
+  }
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport:{ width, height:900 }, reducedMotion:'reduce' });
+    page.on('pageerror', error => failures.push(`projetos interativos ${width}px: ${error.message}`));
+    await page.goto(`${base}/projetos/poupanca-sicredi-2024/`, { waitUntil:'domcontentloaded' });
+    await page.waitForSelector('#mapa-campanha.map-ready');
+    if (width < 700) {
+      await page.locator('#mapa-campanha select').selectOption('9');
+      assert((await page.locator('.town-value').innerText()).includes('Joinville'));
+      await page.locator('[data-move="1"]').click();
+      assert((await page.locator('.town-value').innerText()).includes('Massaranduba'));
+    } else {
+      const towns = page.locator('.town-list button');
+      await towns.nth(9).click();
+      assert.equal(await towns.nth(9).getAttribute('aria-pressed'), 'true');
+      assert((await page.locator('.town-value').innerText()).includes('Joinville'));
+      await page.keyboard.press('Escape');
+      assert.equal(await towns.nth(9).getAttribute('aria-pressed'), 'false');
+    }
+    await page.locator('.reel-resultados summary').click();
+    assert.equal(await page.locator('.reel-resultados').evaluate(element => element.open), true);
+
+    await page.goto(`${base}/projetos/sicredi-night-run/`, { waitUntil:'domcontentloaded' });
+    await page.locator('.run-track').waitFor({ state:'visible' });
+    const runTabs = page.locator('.run-stops [role=tab]');
+    await runTabs.nth(1).click();
+    assert(await page.locator('#run-design').isVisible());
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await runTabs.nth(2).getAttribute('aria-selected'), 'true');
+    assert(await page.locator('#run-parcerias').isVisible());
+
+    await page.goto(`${base}/projetos/projecta/`, { waitUntil:'domcontentloaded' });
+    await page.locator('.pj-tabs').waitFor({ state:'visible' });
+    await page.locator('[data-part="letra"]').click();
+    assert.equal(await page.locator('.pj-demo').getAttribute('data-step'), 'letra');
+    await page.locator('.pj-demo [data-zone="capacete"]').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#pj-pop').isVisible());
+    assert.equal(await page.locator('.pj-demo').getAttribute('data-step'), 'capacete');
+    await page.keyboard.press('Escape');
+    assert(await page.locator('#pj-pop').isHidden());
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:{ writeText:async value => { window.__copiedColor = value; } }, configurable:true }));
+    await page.locator('[data-hex="#0F2A44"]').click();
+    assert.equal(await page.evaluate(() => window.__copiedColor), '#0F2A44');
+    const projectTabs = page.locator('.pj-tabs [role=tab]');
+    await projectTabs.first().focus();
+    await page.keyboard.press('End');
+    assert.equal(await projectTabs.last().getAttribute('aria-selected'), 'true');
+    assert(await page.locator('#marketplace').isVisible());
+    await page.locator('#marketplace .zoom').first().click();
+    assert.equal(await page.locator('#viewer').evaluate(element => element.open), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#viewer').evaluate(element => element.open), false);
+    console.log(`Mapa, percurso e manual interativos ${width}px: OK`);
     await page.close();
   }
   const touch = await browser.newPage({ viewport:{ width:390, height:844 }, hasTouch:true, isMobile:true, reducedMotion:'reduce' });
@@ -216,6 +273,18 @@ async function checkProjectGrid(page, expected, label) {
     assert((await noJS.locator('.sun').evaluate(el => getComputedStyle(el).backgroundImage)).includes('girassol-estatico'));
     assert(await noJS.locator('.resume-tabs').isHidden());
     assert(await noJS.locator('#formacao summary').isVisible());
+    await noJS.goto(`${base}/projetos/projecta/`, { waitUntil:'domcontentloaded' });
+    await waitForStyles(noJS);
+    assert(await noJS.locator('.pj-tabs').isHidden());
+    assert.equal(await noJS.locator('.pj-set:visible').count(), 4);
+    await noJS.goto(`${base}/projetos/sicredi-night-run/`, { waitUntil:'domcontentloaded' });
+    await waitForStyles(noJS);
+    assert(await noJS.locator('.run-track').isHidden());
+    assert.equal(await noJS.locator('.run-leg:visible').count(), 4);
+    await noJS.goto(`${base}/projetos/poupanca-sicredi-2024/`, { waitUntil:'domcontentloaded' });
+    await waitForStyles(noJS);
+    assert(await noJS.locator('.town-list').isVisible());
+    assert.equal(await noJS.locator('.town-list button').count(), 16);
     await noJS.close();
   }
   assert.deepEqual(failures, [], 'Erros de JavaScript');

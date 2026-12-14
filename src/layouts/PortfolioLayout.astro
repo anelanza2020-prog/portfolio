@@ -9,16 +9,17 @@ import ImageViewer from '../components/portfolio-v2/ImageViewer.astro';
 
 interface Props {
   title?: string;
+  description?: string;
   bodyClass?: string;
   caseAnchor?: string;
 }
 
 const {
   title = 'Portfólio de design e marketing — Ane Beatriz',
+  description = 'Portfólio de Ane Beatriz. Design gráfico, campanhas, marketing de experiência e produção audiovisual.',
   bodyClass,
   caseAnchor,
 } = Astro.props;
-const description = 'Portfólio de Ane Beatriz. Design gráfico, campanhas, marketing de experiência e produção audiovisual.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const image = new URL('/media/portfolio/perfil/ane-beatriz-retrato.webp', Astro.site ?? Astro.url);
 ---

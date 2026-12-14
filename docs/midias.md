@@ -18,6 +18,8 @@ Vídeos H.264/AAC compatíveis podem ser reorganizados em MP4 sem recodificar. Q
 
 Os vídeos do JEC e do Joinville Vôlei de Férias foram reduzidos de 1080 para 720 pixels de largura e comprimidos para carregar melhor na web. Os originais estão nas pastas de backup em `_raw/`, e as versões publicadas mantêm áudio AAC e vídeo H.264 em MP4.
 
+As três simulações da marca Projecta (outdoor, capacete e máquina) foram recebidas no OpenDesign e publicadas em WebP com compressão com perdas de alta qualidade, sem reduzir suas dimensões. Os PNGs originais estão em `_raw/design-2026-12-14-projecta/`.
+
 As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 
 ## Adicionar uma mídia
