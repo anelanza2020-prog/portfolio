@@ -4,6 +4,23 @@ const pages = require('../src/data/project-pages.json');
 const videos = require('../src/data/videos.json');
 const media = require('../src/data/public-media.json');
 const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
+async function checkHeader(page, label) {
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  const header = await page.evaluate(() => {
+    const element = document.querySelector('.top');
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    const texture = getComputedStyle(document.body, '::before');
+    return { top:rect.top, left:rect.left, right:rect.right, height:rect.height,
+      width:document.documentElement.clientWidth, background:style.backgroundColor,
+      rootBackground:getComputedStyle(document.documentElement).backgroundColor,
+      headerLayer:Number(style.zIndex), textureLayer:Number(texture.zIndex), textureTop:parseFloat(texture.top) };
+  });
+  assert(Math.abs(header.top) < 1 && Math.abs(header.left) < 1 && Math.abs(header.right - header.width) < 1, `${label}: o cabeçalho não cobre o topo da tela`);
+  assert.equal(header.background, 'rgb(248, 248, 241)', `${label}: o fundo do cabeçalho deve ser opaco`);
+  assert.equal(header.rootBackground, header.background, `${label}: a cor de fundo deve alcançar as bordas da tela`);
+  assert(header.headerLayer > header.textureLayer && header.textureTop >= header.height - 1, `${label}: a textura não deve cobrir o cabeçalho`);
+}
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--mute-audio','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
   const failures = [];
@@ -24,6 +41,7 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
     }
+    await checkHeader(page, `Página inicial ${width}px`);
     if (width > 760) {
       const tabs = page.locator('.resume-tabs [role="tab"]');
       await tabs.first().focus();
@@ -86,6 +104,7 @@ const base = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321';
       assert(result.scroll <= result.width, `${project.slug} com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
       assert(result.title, `${project.slug} sem título`);
       assert.deepEqual(result.broken, [], `${project.slug}: links antigos`);
+      if (project === pages[0]) await checkHeader(page, `Ficha de projeto ${width}px`);
     }
     await page.goto(`${base}/projetos/theo-e-nps/`, { waitUntil: 'domcontentloaded' });
     await page.locator('[data-city-next]').click();
