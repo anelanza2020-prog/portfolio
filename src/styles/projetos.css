@@ -16,7 +16,6 @@
 .intro.intro-text{grid-template-columns:minmax(0,1fr)}
 .intro-text .lead{max-width:62ch}
 @media(min-width:851px){
- .wrap.intro{width:min(96%,var(--wrap))}
  .intro>div:first-child{padding-top:8px}
  .intro .lead{font-size:clamp(1.125rem,1.76vw,1.75rem);max-width:52ch}
  .intro .credit,.intro .signal span{font-size:clamp(1rem,1.5vw,1.35rem)}

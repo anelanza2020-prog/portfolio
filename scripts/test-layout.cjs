@@ -21,6 +21,30 @@ async function checkHeader(page, label) {
   assert.equal(header.rootBackground, header.background, `${label}: a cor de fundo deve alcançar as bordas da tela`);
   assert(header.headerLayer > header.textureLayer && header.textureTop >= header.height - 1, `${label}: a textura não deve cobrir o cabeçalho`);
 }
+async function homeGrid(page) {
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
+  return page.locator('.hero.wrap').evaluate(element => {
+    const { left, right } = element.getBoundingClientRect();
+    return { left, right };
+  });
+}
+async function checkProjectGrid(page, expected, label) {
+  const containers = await page.evaluate(() => {
+    const selectors = ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
+    return selectors.map(selector => {
+      const element = document.querySelector(selector);
+      if (!element) return { selector, missing: true };
+      const { left, right } = element.getBoundingClientRect();
+      return { selector, left, right };
+    });
+  });
+  for (const container of containers) {
+    if (container.missing && container.selector === '.story.wrap') continue;
+    assert(!container.missing, `${label}: não encontrou ${container.selector}`);
+    assert(Math.abs(container.left - expected.left) < 1 && Math.abs(container.right - expected.right) < 1,
+      `${label}: ${container.selector} desalinhado em relação à página inicial: ${JSON.stringify({ expected, container })}`);
+  }
+}
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--mute-audio','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
   const failures = [];
@@ -96,6 +120,7 @@ async function checkHeader(page, label) {
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(`${width}: ${error.message}`));
+    const grid = await homeGrid(page);
     for (const project of pages) {
       const response = await page.goto(`${base}/projetos/${project.slug}/`, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200, project.slug);
@@ -104,6 +129,7 @@ async function checkHeader(page, label) {
       assert(result.scroll <= result.width, `${project.slug} com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
       assert(result.title, `${project.slug} sem título`);
       assert.deepEqual(result.broken, [], `${project.slug}: links antigos`);
+      await checkProjectGrid(page, grid, `${project.slug} ${width}px`);
       if (project === pages[0]) await checkHeader(page, `Ficha de projeto ${width}px`);
     }
     await page.goto(`${base}/projetos/theo-e-nps/`, { waitUntil: 'domcontentloaded' });
@@ -120,6 +146,17 @@ async function checkHeader(page, label) {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#viewer').evaluate(el => el.open), false);
     console.log(`${pages.length} projetos ${width}px e ampliação de imagem: OK`);
+    await page.close();
+  }
+  for (const width of [320, 768, 850, 851, 1024, 1366, 1920, 2560]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const grid = await homeGrid(page);
+    for (const slug of ['expogestao', 'sicredi-e-jec-futsal', 'sicredi-e-jaragua-futsal']) {
+      await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
+      await checkProjectGrid(page, grid, `${slug} ${width}px`);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${slug} com rolagem lateral em ${width}px`);
+    }
+    console.log(`Margens dos projetos ${width}px: OK`);
     await page.close();
   }
   const touch = await browser.newPage({ viewport:{ width:390, height:844 }, hasTouch:true, isMobile:true, reducedMotion:'reduce' });
