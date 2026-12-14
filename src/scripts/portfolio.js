@@ -94,9 +94,20 @@ import clipReports from '../data/video-results.json';
       const sizePx=Math.min(width*.99*px/word.offsetWidth,limit,width*.375)
       if(Math.abs(sizePx-px)>.4)name.style.setProperty('--type',sizePx+'px')
     }
-    document.fonts.ready.then(size)
-    if('ResizeObserver' in window)new ResizeObserver(size).observe(name.parentElement)
-    window.addEventListener('resize',size,{passive:true})
+    let scheduled=false,observedWidth=0
+    const scheduleSize=()=>{
+      if(scheduled)return
+      scheduled=true
+      requestAnimationFrame(()=>{scheduled=false;size()})
+    }
+    document.fonts.ready.then(scheduleSize)
+    if('ResizeObserver' in window)new ResizeObserver(([entry])=>{
+      const width=entry.contentRect.width
+      if(Math.abs(width-observedWidth)<.5)return
+      observedWidth=width
+      scheduleSize()
+    }).observe(name.parentElement)
+    window.addEventListener('resize',scheduleSize,{passive:true})
   }
 
   const viewer=one('#viewer')
