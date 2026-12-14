@@ -21,14 +21,22 @@ async function checkHeader(page, label) {
   assert.equal(header.rootBackground, header.background, `${label}: a cor de fundo deve alcançar as bordas da tela`);
   assert(header.headerLayer > header.textureLayer && header.textureTop >= header.height - 1, `${label}: a textura não deve cobrir o cabeçalho`);
 }
+async function waitForStyles(page) {
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('link[rel="stylesheet"]')].every(link => link.sheet) &&
+    getComputedStyle(document.documentElement).getPropertyValue('--wrap').trim()
+  );
+}
 async function homeGrid(page) {
   await page.goto(base, { waitUntil: 'domcontentloaded' });
+  await waitForStyles(page);
   return page.locator('.hero.wrap').evaluate(element => {
     const { left, right } = element.getBoundingClientRect();
     return { left, right };
   });
 }
 async function checkProjectGrid(page, expected, label) {
+  await waitForStyles(page);
   const containers = await page.evaluate(() => {
     const selectors = ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
     return selectors.map(selector => {
