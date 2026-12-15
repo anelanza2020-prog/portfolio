@@ -1,6 +1,6 @@
 # Design e site publicado
 
-O projeto **Portfólio — Ane Beatriz** contém a versão visual editável: a página inicial está em `index.html`, as fichas ficam em `projetos/` e os estilos e animações em `portfolio.css`, `projetos.css`, `portfolio.js` e `girassol.js`.
+O projeto **Portfólio — Ane Beatriz** contém a versão visual editável: a página inicial está em `index.html`, as fichas ficam em `projetos/` e os estilos e animações em `portfolio.css`, `projetos.css`, `portfolio.js`, `girassol.js` e nos arquivos específicos de `assets/`.
 
 O site publicado usa Astro, com componentes e páginas em `src/`. O catálogo de vídeos fica em `src/data/videos.json`; as mídias publicadas ficam no R2. Os arquivos e caminhos do design foram adaptados para essa estrutura, preservando a aparência e o comportamento.
 

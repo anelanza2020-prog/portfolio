@@ -1,0 +1,452 @@
+{
+  "aniversarios-das-cidades": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "02",
+      "label": "Contexto",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Desafio",
+      "child": false
+    },
+    {
+      "href": "#secao-04",
+      "number": "04",
+      "label": "Minha atuação",
+      "child": false
+    },
+    {
+      "href": "#secao-05",
+      "number": "05",
+      "label": "Processo",
+      "child": false
+    },
+    {
+      "href": "#secao-06",
+      "number": "06",
+      "label": "Entregas",
+      "child": false
+    }
+  ],
+  "calendario-de-eventos": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#secao-06",
+      "number": "03",
+      "label": "Execução",
+      "child": false
+    },
+    {
+      "href": "#secao-07",
+      "number": "04",
+      "label": "O que medir",
+      "child": false
+    }
+  ],
+  "expogestao": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#escolha-feira",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Execução",
+      "child": false
+    },
+    {
+      "href": "#secao-05",
+      "number": "·",
+      "label": "Audiovisual",
+      "child": true
+    },
+    {
+      "href": "#secao-04",
+      "number": "04",
+      "label": "Resultados medidos",
+      "child": false
+    }
+  ],
+  "fala-sicredi-podcast": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#diagnostico",
+      "number": "02",
+      "label": "Diagnóstico",
+      "child": false
+    },
+    {
+      "href": "#formato",
+      "number": "03",
+      "label": "Formato",
+      "child": false
+    },
+    {
+      "href": "#identidade",
+      "number": "04",
+      "label": "Direção de arte",
+      "child": false
+    },
+    {
+      "href": "#temporada",
+      "number": "05",
+      "label": "Episódios e roteiros",
+      "child": false
+    },
+    {
+      "href": "#producao",
+      "number": "06",
+      "label": "Produção",
+      "child": false
+    },
+    {
+      "href": "#validacao",
+      "number": "07",
+      "label": "Validação",
+      "child": false
+    }
+  ],
+  "live-emocoes": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "02",
+      "label": "Contexto",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Minha atuação",
+      "child": false
+    }
+  ],
+  "materiais-impressos": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "02",
+      "label": "Contexto",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Arquitetura da informação",
+      "child": false
+    },
+    {
+      "href": "#secao-04",
+      "number": "04",
+      "label": "Design editorial",
+      "child": false
+    },
+    {
+      "href": "#secao-05",
+      "number": "05",
+      "label": "Guia impresso",
+      "child": false
+    }
+  ],
+  "poupanca-sicredi-2024": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#secao-04",
+      "number": "03",
+      "label": "Execução",
+      "child": false
+    },
+    {
+      "href": "#secao-05",
+      "number": "·",
+      "label": "Experiência de marca",
+      "child": true
+    },
+    {
+      "href": "#secao-07",
+      "number": "·",
+      "label": "Reel de encerramento",
+      "child": true
+    },
+    {
+      "href": "#secao-09",
+      "number": "·",
+      "label": "Divulgação digital",
+      "child": true
+    },
+    {
+      "href": "#secao-08",
+      "number": "04",
+      "label": "Resultados medidos",
+      "child": false
+    }
+  ],
+  "projecta": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#origem",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#estrategia",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#simbolo",
+      "number": "03",
+      "label": "Execução e símbolo",
+      "child": false
+    },
+    {
+      "href": "#sistema",
+      "number": "·",
+      "label": "Identidade visual",
+      "child": true
+    },
+    {
+      "href": "#aplicacoes",
+      "number": "·",
+      "label": "Aplicações",
+      "child": true
+    },
+    {
+      "href": "#redes",
+      "number": "·",
+      "label": "Divulgação",
+      "child": true
+    },
+    {
+      "href": "#balanco-marca",
+      "number": "04",
+      "label": "Entregas mensuráveis",
+      "child": false
+    }
+  ],
+  "relatorio-anual": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#escolha-editorial",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Execução e entregas",
+      "child": false
+    },
+    {
+      "href": "#secao-04",
+      "number": "·",
+      "label": "Resumo impresso",
+      "child": true
+    },
+    {
+      "href": "#secao-05",
+      "number": "·",
+      "label": "Carrossel no Instagram",
+      "child": true
+    },
+    {
+      "href": "#secao-06",
+      "number": "·",
+      "label": "Stories",
+      "child": true
+    },
+    {
+      "href": "#secao-07",
+      "number": "·",
+      "label": "Card único",
+      "child": true
+    },
+    {
+      "href": "#balanco-editorial",
+      "number": "04",
+      "label": "Entregas mensuráveis",
+      "child": false
+    }
+  ],
+  "patrocinios-esportivos": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#jec",
+      "number": "02",
+      "label": "JEC Futsal",
+      "child": false
+    },
+    {
+      "href": "#jaragua",
+      "number": "03",
+      "label": "Jaraguá Futsal",
+      "child": false
+    },
+    {
+      "href": "#volei",
+      "number": "04",
+      "label": "Joinville Vôlei",
+      "child": false
+    }
+  ],
+  "sicredi-night-run": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#escolha-corrida",
+      "number": "02",
+      "label": "Decisão estratégica",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Execução da 3ª edição",
+      "child": false
+    },
+    {
+      "href": "#secao-06",
+      "number": "·",
+      "label": "Vídeos da campanha",
+      "child": true
+    },
+    {
+      "href": "#secao-04",
+      "number": "04",
+      "label": "Resultados medidos",
+      "child": false
+    }
+  ],
+  "theo-e-nps": [
+    {
+      "href": "#inicio",
+      "number": "01",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#secao-02",
+      "number": "02",
+      "label": "Objetivo",
+      "child": false
+    },
+    {
+      "href": "#secao-03",
+      "number": "03",
+      "label": "Processo",
+      "child": false
+    },
+    {
+      "href": "#secao-04",
+      "number": "04",
+      "label": "Entrega",
+      "child": false
+    }
+  ]
+}

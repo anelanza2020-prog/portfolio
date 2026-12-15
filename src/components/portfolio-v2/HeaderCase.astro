@@ -1,15 +1,25 @@
 ---
 import FlowerIcon from './FlowerIcon.astro';
+import caseSections from '../../data/case-sections.json';
 
 interface Props {
   anchor: string;
 }
 
 const { anchor } = Astro.props;
+const sections = (caseSections as Record<string, { href: string; number: string; label: string; child: boolean }[]>)[anchor] ?? [];
 ---
 
 <header class="top">
   <a class="brand" href="/" aria-label="Ane Beatriz"><FlowerIcon />ab.</a>
+  {sections.length > 0 && (
+    <details class="case-jump">
+      <summary>Seções<svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 9l7 7 7-7"></path></svg></summary>
+      <div class="case-jump-list" role="navigation" aria-label="Seções deste projeto">
+        {sections.map(({ href, number, label, child }) => <a href={href} class:list={[{ 'case-child': child }]}><span aria-hidden="true">{number}</span>{label}</a>)}
+      </div>
+    </details>
+  )}
   <a class="pill outline" href={`/#${anchor}`}>
     <svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg>
     Projetos

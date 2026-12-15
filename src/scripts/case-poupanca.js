@@ -1,4 +1,3 @@
-
 (() => {
   const region = document.getElementById('mapa-campanha');
   if (!region) return;

@@ -1,0 +1,84 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+const pages = require('../src/data/project-pages.json');
+
+const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--mute-audio'] });
+  const errors = [];
+  try {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      page.on('pageerror', error => errors.push(`${width}px: ${error.message}`));
+      if (process.env.PORTFOLIO_TEST_FIXTURES === '1') {
+        await page.route('**/media/projects/fala-sicredi-podcast/vinheta.m4a', route => route.fulfill({
+          path: 'tests/fixtures/video-test.mp4',
+          contentType: 'audio/mp4',
+        }));
+      }
+
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
+      const gallery = page.locator('#projetos-visuais');
+      const groups = gallery.locator('.art-series');
+      await groups.nth(1).click();
+      assert.equal(await groups.nth(1).getAttribute('aria-pressed'), 'true');
+      assert.match(await gallery.locator('.art-stage img').getAttribute('src'), /theo-01\.webp$/);
+      await gallery.locator('figure:not(dialog figure) [data-step="1"]').click();
+      assert.equal(await gallery.locator('figure:not(dialog figure) .art-position').innerText(), '02 / 04');
+      await gallery.locator('.art-stage').click();
+      assert.equal(await gallery.locator('.art-modal').evaluate(dialog => dialog.open), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await gallery.locator('.art-modal').evaluate(dialog => dialog.open), false);
+
+      await page.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
+      const sectionMenu = page.locator('.case-jump');
+      await sectionMenu.locator('summary').click();
+      assert.equal(await sectionMenu.evaluate(details => details.open), true);
+      await sectionMenu.locator('a[href="#formato"]').click();
+      assert.equal(new URL(page.url()).hash, '#formato');
+      assert.equal(await sectionMenu.evaluate(details => details.open), false);
+      const intro = page.locator('.fa-player .fa-play');
+      await intro.click();
+      await page.waitForFunction(() => {
+        const audio = document.querySelector('#fa-vinheta');
+        return audio && !audio.paused && audio.currentTime > 0;
+      }, null, { timeout: 15000 });
+      await intro.click();
+      assert.equal(await page.locator('#fa-vinheta').evaluate(audio => audio.paused), true);
+      const podcastTabs = page.locator('.fa-tabs [role="tab"]');
+      await podcastTabs.first().focus();
+      await page.keyboard.press('End');
+      assert.equal(await podcastTabs.last().getAttribute('aria-selected'), 'true');
+
+      await page.goto(`${base}/projetos/materiais-impressos/`, { waitUntil: 'domcontentloaded' });
+      const guideTabs = page.locator('.pj-explore [role="tab"]');
+      await guideTabs.first().focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await guideTabs.nth(1).getAttribute('aria-selected'), 'true');
+      assert(await page.locator('#pj-product-1').isVisible());
+
+      for (const { slug } of pages.filter(project => project.slug !== 'sicredi-e-jaragua-futsal')) {
+        await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
+        const missing = await page.locator('.case-jump-list a').evaluateAll(links => links
+          .filter(link => link.hash && !document.getElementById(decodeURIComponent(link.hash.slice(1))))
+          .map(link => link.hash));
+        assert.deepEqual(missing, [], `${slug}: seções inexistentes`);
+      }
+      console.log(`Galeria, menus, áudio e guias em ${width}px: OK`);
+      await page.close();
+    }
+
+    const noJS = await browser.newPage({ javaScriptEnabled: false });
+    await noJS.goto(base, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('.art-no-script a').count(), 25, 'As artes devem ter links acessíveis sem JavaScript');
+    assert.equal(await noJS.locator('.art-stage').isDisabled(), true);
+    await noJS.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('#fa-vinheta').getAttribute('controls'), '', 'Áudio deve ter controles sem JavaScript');
+    assert(await noJS.locator('#fa-vinheta').isVisible());
+    await noJS.close();
+    assert.deepEqual(errors, [], 'Erros de JavaScript nas novas interações');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

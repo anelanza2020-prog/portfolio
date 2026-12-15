@@ -328,7 +328,7 @@ async function runFromInbox() {
       const posterRel = path.posix.join('videos', 'posters', cleanDir, `${cleanName}.webp`);
       await optimizeVideo(src, path.join(MEDIA_DIR, destRel), path.join(MEDIA_DIR, posterRel));
       console.log(`Vídeo otimizado: media/${destRel}`);
-    } else if (ext === '.svg' || ext === '.pdf') {
+    } else if (ext === '.svg' || ext === '.pdf' || ext === '.m4a') {
       const destRel = path.posix.join(cleanDir || 'docs', `${cleanName}${ext}`);
       copyFile(src, path.join(MEDIA_DIR, destRel));
       console.log(`Arquivo copiado: media/${destRel}`);
@@ -366,6 +366,7 @@ async function buildManifest() {
         ext === '.gif' ? 'image/gif' :
         ext === '.svg' ? 'image/svg+xml' :
         ext === '.mp4' ? 'video/mp4' :
+        ext === '.m4a' ? 'audio/mp4' :
         ext === '.pdf' ? 'application/pdf' :
         'application/octet-stream',
     };

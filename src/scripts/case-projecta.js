@@ -2,56 +2,73 @@
  const main = document.querySelector('.pj');
  if (!main) return;
  const find = s => main.querySelector(s), list = s => Array.from(main.querySelectorAll(s));
- const explain = {
-   letra:'A haste e a curva da letra P mantêm o vínculo com o nome Projecta.',
-   capacete:'A aba e os relevos do capacete remetem ao profissional que está no canteiro.',
-   inteiro:'A inicial e o capacete formam um sinal compacto que identifica a Projecta mesmo sem o nome.'
- };
-  const demo=find('.pj-demo'), pop=find('#pj-pop'), closeBtn=pop.querySelector('button');
- const parts=list('[data-part]'), zones=list('.pj-demo [data-zone]');
- const notes={
-   letra:['Letra P','A haste reta e a curva larga ajudam a reconhecer a inicial até em um avatar pequeno.'],
-   capacete:['Capacete','A aba acompanha a curva do P. O espaço entre as formas mantém a letra legível.']
- };
- let openZone=null;
- function choose(part) {
-   demo.dataset.step=part;
-   parts.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.part===part)));
-   find('.pj-insight').textContent=explain[part];
+ const demo=find('.pj-demo');
+ const rows=list('.pj-parts details[data-part]');
+ const zones=list('.pj-zone');
+ const rowFor=key=>rows.find(row=>row.dataset.part===key);
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const behavior=()=>motion.matches?'instant':'smooth';
+ function syncDiagram(){
+   const current=rows.find(row=>row.open);
+   demo.dataset.step=current?current.dataset.part:'inteiro';
+   zones.forEach(zone=>zone.setAttribute('aria-expanded',String(zone.dataset.zone===demo.dataset.step)));
  }
- function closeNote(restore=false) {
-   const old=openZone;
-   openZone=null;
-   pop.hidden=true;
-   zones.forEach(z=>z.setAttribute('aria-expanded','false'));
-   if(restore && old)old.focus({preventScroll:true});
+ function activate(row,open){
+   rows.forEach(other=>{other.open=other===row && open});
+   syncDiagram();
  }
- function showNote(zone) {
-   const same=openZone===zone;
-   closeNote();
-   if(same){choose('inteiro');return}
-   openZone=zone;
-   const key=zone.dataset.zone;
-   choose(key);
-   pop.querySelector('strong').textContent=notes[key][0];
-   pop.querySelector('p').textContent=notes[key][1];
-   zone.setAttribute('aria-expanded','true');
-   pop.hidden=false;
+ function keepInView(row){
+   requestAnimationFrame(()=>{
+     if(!row.open)return;
+     const rect=row.getBoundingClientRect();
+     const edge=window.innerHeight-20;
+     if(rect.bottom>edge && rect.top>100){
+       window.scrollBy({top:Math.min(rect.bottom-edge,rect.top-100),behavior:behavior()});
+     }
+   });
  }
- parts.forEach(btn=>btn.addEventListener('click',()=>{closeNote();choose(btn.dataset.part)}));
- zones.forEach(zone=>{
-   zone.addEventListener('click',()=>showNote(zone));
-   zone.addEventListener('keydown',e=>{
-     if(e.key==='Enter'||e.key===' '){e.preventDefault();showNote(zone)}
+ rows.forEach(row=>{
+   row.addEventListener('toggle',()=>{
+     if(row.open)rows.forEach(other=>{if(row!==other)other.open=false});
+     syncDiagram();
+   });
+   row.querySelector('summary').addEventListener('click',event=>{
+     event.preventDefault();
+     activate(row,!row.open);
+     keepInView(row);
    });
  });
- closeBtn.addEventListener('click',()=>{closeNote(true);choose('inteiro')});
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape' && openZone){closeNote(true);choose('inteiro')}
+ zones.forEach(zone=>{
+   const select=()=>{
+     const row=rowFor(zone.dataset.zone);
+     activate(row,!row.open);
+     keepInView(row);
+   };
+   zone.addEventListener('click',select);
+   zone.addEventListener('keydown',event=>{
+     if(event.key==='Enter'||event.key===' '){
+       event.preventDefault();
+       if(!event.repeat)select();
+     }
+   });
  });
- document.addEventListener('click',e=>{
-   if(openZone && !pop.contains(e.target) && !zones.includes(e.target)){closeNote();choose('inteiro')}
+ list('[data-explore]').forEach(link=>link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+   event.preventDefault();
+   const row=rowFor(link.dataset.explore);
+   activate(row,true);
+   row.querySelector('summary').focus({preventScroll:true});
+   const block=find('#pj-explore');
+   if(block.offsetHeight+100<=window.innerHeight){
+     block.scrollIntoView({block:'center',behavior:behavior()});
+   }else{
+     row.scrollIntoView({block:'center',behavior:behavior()});
+   }
+ }));
+ find('#pj-explore').addEventListener('keydown',event=>{
+   if(event.key==='Escape')activate(null,false);
  });
+ syncDiagram();
  list('[data-hex]').forEach(btn=>btn.addEventListener('click',async()=>{
    const hex=btn.dataset.hex;
    const feed=find('.pj-feedback');

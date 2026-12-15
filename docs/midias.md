@@ -20,12 +20,14 @@ Os vídeos do JEC e do Joinville Vôlei de Férias foram reduzidos de 1080 para 
 
 As três simulações da marca Projecta (outdoor, capacete e máquina) foram recebidas no OpenDesign e publicadas em WebP com compressão com perdas de alta qualidade, sem reduzir suas dimensões. Os PNGs originais estão em `_raw/design-2026-12-14-projecta/`.
 
+As artes da galeria de projetos visuais e a imagem da persona da Projecta foram recebidas já em WebP; cópias dos arquivos recebidos estão em `_raw/design-2026-12-14-ajustes/`. A vinheta do projeto Fala, Sicredi! foi convertida de WAV para áudio AAC em M4A, com 5 segundos de duração; o WAV original e a capa SVG também foram preservados nessa pasta. O manifesto identifica o M4A como `audio/mp4`, e a rota pública aceita reprodução parcial quando solicitada pelo navegador.
+
 As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 
 ## Adicionar uma mídia
 
 1. Coloque cópias dos novos arquivos em `media-inbox/`; use subpastas e nomes descritivos. O script não apaga os originais.
-2. Rode `npm run media:optimize`. Para vídeos é necessário ter FFmpeg e FFprobe instalados.
+2. Rode `npm run media:optimize`. Para vídeos é necessário ter FFmpeg e FFprobe instalados. Arquivos M4A já preparados para a web são copiados sem nova conversão.
 3. Atualize o componente correspondente para usar `/media/...`, confira o resultado localmente e rode `npm run media:sync` para enviar as mídias ao R2.
 4. Rode `npm run check` e publique conforme `publicacao.md`.
 

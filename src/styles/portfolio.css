@@ -103,9 +103,9 @@ footer .script{font:var(--mono);letter-spacing:.13em;text-transform:uppercase;co
 .art img{width:100%;height:auto;box-shadow:0 12px 28px #07180833;transition:transform var(--in)}
 .a0{grid-template-columns:minmax(0,1fr);background:#0f2842}
 .a0 img{width:76%;box-shadow:none}
-.a1{background:#dceccc;grid-template-columns:1.45fr .82fr;gap:5%;padding:10%}
-.a1 img:first-child{transform:rotate(-6deg)}
-.a1 img+img{transform:rotate(5deg)}
+.art.a1{background:#dceccc;grid-template-columns:minmax(0,16fr) minmax(0,9fr);column-gap:3.2%;padding-inline:9.15%}
+.art.a1 img{display:block;min-width:0;width:100%;height:auto}
+.featured:hover .art.a1 img{transform:scale(1.015)}
 .a2{background:#092d20;grid-template-columns:1fr .65fr;gap:12px;padding:6% 12%}
 .a2 img{max-height:100%;object-fit:contain}
 .featured h3,.more h3{font-size:clamp(2.35rem,4.25vw,5.2rem);line-height:1.02;text-wrap:balance}
@@ -125,16 +125,14 @@ footer .script{font:var(--mono);letter-spacing:.13em;text-transform:uppercase;co
 .pick-art.expo,.pick-art.guide{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;padding-inline:6%}
 .pick-art.expo{background:var(--pale)}
 .pick-art.guide{background:#d9ebce}
-.pick-art.jec{background:#102c23}
-.pick-art.jec img{width:49%}
-:is(.expo,.guide,.jec).pick-art img{box-shadow:0 8px 22px #061b122b}
+:is(.expo,.guide,.sports-art).pick-art img{box-shadow:0 8px 22px #061b122b}
 .pick-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
 .pick-heading .mono{letter-spacing:.075em;font-size:.76rem}
 .pick-heading strong{font:400 clamp(1.6rem,2.45vw,3rem)/1.08 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .pick-heading small{font-size:1rem}
 .pick-heading .circle{grid-column:2;grid-row:1/4;width:44px;height:44px;align-self:center}
 .project-pick:is(:hover,:focus-visible) .circle{background:var(--sun);transform:rotate(12deg)}
-.project-pick:hover :is(.expo,.guide,.jec) img{transform:scale(1.04)}
+.project-pick:hover :is(.expo,.guide,.sports-art) img{transform:scale(1.04)}
 @media(min-width:761px) and (max-width:1023px){
  .pick-heading{grid-template-columns:1fr;gap:8px}
  .pick-heading .circle{grid-column:1;grid-row:4}
@@ -669,3 +667,10 @@ footer h2{font-size:clamp(3rem,8.7vw,10rem);margin:20px 0}
 @media (min-width:1024px) and (max-height:900px) and (min-aspect-ratio:3/2){
  .botanical .sun{background-size:contain}
 }
+
+.wide .pick-art.podcast{background:#146e37;overflow:hidden}
+.wide .pick-art.podcast img{width:62.5%}
+.pick-art.sports-art{grid-template-columns:minmax(0,128fr) minmax(0,45fr);gap:3%;padding-inline:7%;background:var(--forest)}
+.pick-art.sports-art img{border-radius:4px}
+#patrocinios-esportivos .pick-heading strong{text-wrap:balance;font-size:clamp(1.45rem,2.3vw,2.75rem);overflow-wrap:break-word}
+@media(max-width:760px){#patrocinios-esportivos .pick-heading strong{font-size:clamp(1.35rem,6vw,2.125rem)}}

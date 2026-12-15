@@ -1,0 +1,7 @@
+@media (min-width:761px){
+ .work-6 .case-lead .intro{grid-template-columns:minmax(0,1fr) minmax(0,40.5%);align-items:start;gap:4%}
+ .work-6 .case-lead .intro .shots.cover{grid-column:2;grid-row:1;align-self:start;justify-self:center;max-width:min(84%,33rem)}
+}
+@media (min-width:761px) and (max-width:850px){
+ .work-6 .case-lead .intro h1{font-size:clamp(2.35rem,5vw,2.7rem)}
+}

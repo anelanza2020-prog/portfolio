@@ -1,9 +1,4 @@
 ---
-import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
-import Project from '../../components/project-cases/sicredi-e-jaragua-futsal.astro';
-import '../../styles/projetos.css';
+export const prerender = false;
+return Astro.redirect('/projetos/sicredi-e-jec-futsal/#jaragua', 301);
 ---
-
-<PortfolioLayout title={"Jaraguá Futsal — Ane Beatriz"} bodyClass={"detail work-7"} caseAnchor={"sicredi-e-jaragua-futsal"}>
-  <main id="conteudo"><Project /></main>
-</PortfolioLayout>

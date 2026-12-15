@@ -3,6 +3,63 @@ import clipReports from '../data/video-results.json';
   'use strict'
   const one=(s,root=document)=>root.querySelector(s)
   const all=(s,root=document)=>Array.from(root.querySelectorAll(s))
+  // Os links continuam sendo âncoras nativas mesmo sem o realce da seção atual.
+  const jump=one('.detail .case-jump')
+  if(jump){
+    const trigger=one('summary',jump)
+    const panel=one('.case-jump-list',jump)
+    const header=jump.closest('header')
+    const entries=all('a',panel).map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section)
+    function markCurrent(reveal=false){
+      const line=header.getBoundingClientRect().bottom+Math.min(innerHeight*.18,128)
+      const current=entries.filter(({section})=>section.getBoundingClientRect().top<=line).pop()||entries[0]
+      for(const item of entries){
+        if(item===current)item.link.setAttribute('aria-current','location')
+        else item.link.removeAttribute('aria-current')
+      }
+      if(reveal && current && panel.scrollHeight>panel.clientHeight){
+        const box=current.link.getBoundingClientRect()
+        panel.scrollTop+=box.top-panel.getBoundingClientRect().top-(panel.clientHeight-box.height)/2
+      }
+    }
+    function update(){markCurrent()}
+    jump.addEventListener('toggle',()=>{
+      if(jump.open){
+        markCurrent(true)
+        window.addEventListener('scroll',update,{passive:true})
+        window.addEventListener('resize',update)
+      }else{
+        window.removeEventListener('scroll',update)
+        window.removeEventListener('resize',update)
+      }
+    })
+    document.addEventListener('click',e=>{
+      if(jump.open && !jump.contains(e.target))jump.open=false
+    })
+    document.addEventListener('focusin',e=>{
+      if(jump.open && !jump.contains(e.target))jump.open=false
+    })
+    document.addEventListener('keydown',e=>{
+      if(jump.open && e.key==='Escape'){
+        e.preventDefault()
+        jump.open=false
+        trigger.focus({preventScroll:true})
+      }
+    })
+    panel.addEventListener('click',e=>{
+      const link=e.target.closest('a')
+      if(!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return
+      const dest=document.getElementById(link.hash.slice(1))
+      if(!dest)return
+      jump.open=false
+      const heading=one('h1,h2',dest)
+      if(heading)requestAnimationFrame(()=>{
+        heading.setAttribute('tabindex','-1')
+        heading.focus({preventScroll:true})
+        heading.addEventListener('blur',()=>heading.removeAttribute('tabindex'),{once:true})
+      })
+    })
+  }
   const menu=one('#menu')
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   const compact=matchMedia('(max-width:760px)')
@@ -10,7 +67,7 @@ import clipReports from '../data/video-results.json';
   // A visible play button keeps the native controls usable when the browser
   // has not loaded video metadata yet. Without JS, native controls remain.
   const playButtons=new WeakMap()
-  all('.monitor video,.portfolio-video-frame video,.jec-film video,.jec-film video').forEach(video=>{
+  all('.monitor video,.portfolio-video-frame video,.jec-film video').forEach(video=>{
     let frame=video.parentElement
     if(!frame.classList.contains('portfolio-video-frame')){
       frame=document.createElement('div')
@@ -324,7 +381,10 @@ import clipReports from '../data/video-results.json';
       c.onclick=()=>select(c,true,false)
     })
     caption.setAttribute('aria-atomic','true')
-    if(video.getAttribute('src')!==current.dataset.file)select(current,false,false)
+    const requested=new URLSearchParams(location.search).get('video')
+    const target=requested && byFile.get(requested+'.mp4')
+    if(target)select(target,false)
+    else if(video.getAttribute('src')!==current.dataset.file)select(current,false,false)
     else{
       position.textContent='01 / '+two(clips.length)
       describe(current,one('.clipname',current).textContent)

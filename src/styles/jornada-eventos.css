@@ -1,0 +1,17 @@
+﻿.work-3 .intro{align-items:center}
+.work-3 .intro h1{font-size:clamp(2.4rem,5.15vw,5.75rem);text-wrap:balance}
+.work-3 .intro .cover{max-width:min(100%,38vw,55svh);justify-self:center}
+.work-3 .cover img{border-radius:10px}
+.work-3 .signal b{font-size:clamp(2.2rem,3.7vw,4.3rem)}
+.work-3 .stage-content>p{max-width:68ch}
+.work-3 .stage-content h3+p{margin-top:8px}
+.work-3 .stage-content .shots{align-items:start}
+@media(max-width:850px){
+  .work-3 .intro .cover{max-width:min(100%,360px)}
+  .work-3 .intro h1{font-size:clamp(2.1rem,9vw,4.4rem)}
+}
+@media(max-width:570px){
+  .work-3 .stage-content .shots{display:flex;gap:12px;padding:6px 6px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6px;scrollbar-color:var(--green) var(--pale)}
+  .work-3 .shots:not(.cover)>*{flex:0 0 min(72%,255px);scroll-snap-align:start}
+  .work-3 .shots:not(.cover)>:last-child{scroll-snap-align:end}
+}

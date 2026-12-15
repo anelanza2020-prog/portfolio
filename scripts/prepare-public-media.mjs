@@ -6,6 +6,7 @@ const componentDirs = ['src/components/portfolio-v2', 'src/components/project-ca
 const sources = [
   'src/layouts/PortfolioLayout.astro',
   'src/styles/site-accessibility.css',
+  'src/data/visual-projects.json',
   ...componentDirs.flatMap((dir) => fs.readdirSync(dir)
     .filter((name) => name.endsWith('.astro'))
     .map((name) => `${dir}/${name}`)),
@@ -14,7 +15,7 @@ const keys = new Set();
 for (const file of sources) {
   const source = fs.readFileSync(file, 'utf8');
   // Ignore URLs such as https://example.com/media/file.pdf: only local assets belong to R2.
-  for (const match of source.matchAll(/(?<![a-zA-Z0-9.])\/media\/([a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png|gif|svg|pdf|mp4|webm))/g)) {
+  for (const match of source.matchAll(/(?<![a-zA-Z0-9.])\/media\/([a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png|gif|svg|pdf|mp4|m4a|webm))/g)) {
     keys.add(match[1]);
   }
 }

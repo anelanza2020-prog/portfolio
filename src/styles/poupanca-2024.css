@@ -72,6 +72,21 @@
 #mapa-campanha .town-list button.is-town{background:var(--forest);color:var(--paper)}
 #mapa-campanha .town-list button.is-town span{background:var(--sun);color:var(--forest)}
 #mapa-campanha small{font-size:.8rem;margin-top:16px}
+/* Escala local do mapa e da legenda em telas maiores. */
+@media (min-width:761px){
+ #mapa-campanha{zoom:.75}
+ #mapa-campanha figcaption{font-size:clamp(1.5rem,2.2vw,2rem)}
+ #mapa-campanha figcaption span,#mapa-campanha small{font-size:1.125rem}
+ #mapa-campanha .town-list button{font-size:1.1875rem;min-height:clamp(40px,4.45cqi,48px)}
+ #mapa-campanha .town-list button span{width:30px;height:30px;font-size:1rem}
+ #mapa-campanha .town-value{font-size:1.25rem}
+ #mapa-campanha .town-arrow{width:56px;height:56px}
+ #mapa-campanha .town-choice{min-height:56px}
+}
+@media (min-width:761px) and (pointer:coarse){
+ #mapa-campanha .town-arrow,#mapa-campanha .town-choice,#mapa-campanha .town-list button{min-height:60px}
+ #mapa-campanha .town-arrow{width:60px}
+}
 @media(prefers-reduced-motion:no-preference){
  #mapa-campanha .is-town .pin-halo{animation:pin-land 380ms ease-out}
  @keyframes pin-land{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:.85}}

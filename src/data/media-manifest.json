@@ -787,6 +787,12 @@
     "width": 1080,
     "height": 720
   },
+  "projects/fala-sicredi-podcast/capa-spotify.svg": {
+    "key": "projects/fala-sicredi-podcast/capa-spotify.svg",
+    "size": 10452,
+    "hash": "6bd85cb0656b",
+    "contentType": "image/svg+xml"
+  },
   "projects/fala-sicredi-podcast/cover.webp": {
     "key": "projects/fala-sicredi-podcast/cover.webp",
     "size": 44410,
@@ -822,6 +828,12 @@
     "contentType": "image/webp",
     "width": 834,
     "height": 834
+  },
+  "projects/fala-sicredi-podcast/vinheta.m4a": {
+    "key": "projects/fala-sicredi-podcast/vinheta.m4a",
+    "size": 71974,
+    "hash": "5de13b4600ed",
+    "contentType": "audio/mp4"
   },
   "projects/live-emocoes/convite.webp": {
     "key": "projects/live-emocoes/convite.webp",
@@ -1025,6 +1037,14 @@
     "hash": "150f545783fb",
     "contentType": "image/svg+xml"
   },
+  "projects/projecta/marcos-persona.webp": {
+    "key": "projects/projecta/marcos-persona.webp",
+    "size": 120400,
+    "hash": "a3df40ea1693",
+    "contentType": "image/webp",
+    "width": 706,
+    "height": 1052
+  },
   "projects/projecta/post-lancamento-01.webp": {
     "key": "projects/projecta/post-lancamento-01.webp",
     "size": 1230336,
@@ -1192,6 +1212,46 @@
     "contentType": "image/webp",
     "width": 1080,
     "height": 1350
+  },
+  "projects/visuais/distribuicao-01.webp": {
+    "key": "projects/visuais/distribuicao-01.webp",
+    "size": 406494,
+    "hash": "05a6a6af9cc6",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/visuais/distribuicao-02.webp": {
+    "key": "projects/visuais/distribuicao-02.webp",
+    "size": 126836,
+    "hash": "fdbfc0343d1e",
+    "contentType": "image/webp",
+    "width": 1080,
+    "height": 1350
+  },
+  "projects/visuais/joinville-centro.webp": {
+    "key": "projects/visuais/joinville-centro.webp",
+    "size": 406850,
+    "hash": "cc4903357c23",
+    "contentType": "image/webp",
+    "width": 1512,
+    "height": 1890
+  },
+  "projects/visuais/sao-bento-do-sul.webp": {
+    "key": "projects/visuais/sao-bento-do-sul.webp",
+    "size": 340876,
+    "hash": "04b96cd8eec0",
+    "contentType": "image/webp",
+    "width": 1512,
+    "height": 1890
+  },
+  "projects/visuais/superintendencia.webp": {
+    "key": "projects/visuais/superintendencia.webp",
+    "size": 378358,
+    "hash": "d609ecc7aca7",
+    "contentType": "image/webp",
+    "width": 1512,
+    "height": 1890
   },
   "videos/assembleia-digital-sicredi.mp4": {
     "key": "videos/assembleia-digital-sicredi.mp4",

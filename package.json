@@ -38,6 +38,7 @@
 		"cf-typegen": "wrangler types",
 		"check": "npm run build && tsc && wrangler deploy --dry-run",
 		"test:layout": "node scripts/test-layout.cjs",
+		"test:design": "node scripts/test-design-interactions.cjs",
 		"deploy": "node scripts/deploy.mjs",
 		"predev": "node scripts/prepare-public-media.mjs",
 		"dev": "astro dev",

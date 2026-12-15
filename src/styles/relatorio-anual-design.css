@@ -1,0 +1,30 @@
+.work-9 .stage-content .report-tasks{max-width:none;gap:0;list-style:none;margin:0}
+.work-9 .report-tasks li{padding:0;border-bottom:var(--rule)}
+.work-9 .report-tasks li::before{display:none}
+.report-tasks a{display:grid;grid-template-columns:minmax(9em,24%) minmax(0,1fr) 1.25em;align-items:baseline;gap:8px clamp(14px,2vw,32px);padding:1em 0;line-height:1.45}
+.report-tasks li:first-child a{padding-top:0}
+.report-tasks strong{font-size:1.02em;letter-spacing:-.02em}
+.report-tasks small{font-size:.8em}
+.report-tasks .od-icon{align-self:start;--od-icon-size:1.15em;margin-top:.14em}
+.report-tasks li:not(:first-child) .od-icon{transform:rotate(135deg)}
+.report-tasks a:is(:hover,:focus-visible) strong{box-shadow:inset 0 -.42em var(--sun);width:fit-content}
+.work-9 .report-reading{margin-top:22px;padding:0 var(--inset)}
+.report-reading summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;line-height:1.35}
+.report-reading summary::-webkit-details-marker{display:none}
+.report-reading summary::marker{content:""}
+.report-reading summary::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 5px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.report-reading[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
+.report-reading dl{padding-bottom:var(--inset)}
+.report-invite{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.work-9 .report-invite .shots{margin:0}
+.report-invite .report-link{height:auto;max-width:100%;line-height:1.3}
+@media(max-width:960px){
+ .report-tasks a{grid-template-columns:minmax(0,1fr) 1.2em;gap:5px 16px}
+ .report-tasks .od-icon{grid-column:2;grid-row:1}
+ .report-tasks span{grid-column:1/-1}
+}
+@media(max-width:650px),(min-width:761px) and (max-width:890px){
+ .report-invite{grid-template-columns:1fr}
+ .work-9 .report-invite .shots{margin-inline:auto}
+ .report-invite .report-link{margin-top:18px}
+}

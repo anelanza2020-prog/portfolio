@@ -38,9 +38,7 @@ async function homeGrid(page) {
 async function checkProjectGrid(page, expected, label) {
   await waitForStyles(page);
   const containers = await page.evaluate(() => {
-    const selectors = document.querySelector('.pj')
-      ? ['.pj-hero .pj-intro.wrap', '.pj-body.wrap', '.next.wrap']
-      : ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
+    const selectors = ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
     return selectors.map(selector => {
       const element = document.querySelector(selector);
       if (!element) return { selector, missing: true };
@@ -65,7 +63,8 @@ async function checkProjectGrid(page, expected, label) {
     await page.evaluate(() => document.fonts.ready);
     const result = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, links: document.querySelectorAll('#projetos a').length, clips: document.querySelectorAll('.playlist button').length, background: getComputedStyle(document.querySelector('.sun')).backgroundImage }));
     assert(result.scroll <= result.width, `Página inicial com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
-    assert.equal(result.links, pages.length);
+    assert.equal(result.links, 10, 'A seleção deve reunir os dez projetos do novo design');
+    assert.equal(await page.locator('#projetos-visuais .art-series').count(), 4, 'A galeria deve mostrar as quatro séries visuais');
     assert.equal(result.clips, videos.length);
     assert(result.background.includes('girassol-estatico'));
     assert.equal(await page.locator('.band .loop').evaluate(el => getComputedStyle(el).animationName), 'none', 'A faixa deve respeitar a preferência por movimento reduzido');
@@ -201,14 +200,14 @@ async function checkProjectGrid(page, expected, label) {
 
     await page.goto(`${base}/projetos/projecta/`, { waitUntil:'domcontentloaded' });
     await page.locator('.pj-tabs').waitFor({ state:'visible' });
-    await page.locator('[data-part="letra"]').click();
+    await page.locator('[data-part="letra"] summary').click();
     assert.equal(await page.locator('.pj-demo').getAttribute('data-step'), 'letra');
     await page.locator('.pj-demo [data-zone="capacete"]').focus();
     await page.keyboard.press('Enter');
-    assert(await page.locator('#pj-pop').isVisible());
+    assert(await page.locator('#pj-note-capacete').isVisible());
     assert.equal(await page.locator('.pj-demo').getAttribute('data-step'), 'capacete');
     await page.keyboard.press('Escape');
-    assert(await page.locator('#pj-pop').isHidden());
+    assert(await page.locator('#pj-note-capacete').isHidden());
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:{ writeText:async value => { window.__copiedColor = value; } }, configurable:true }));
     await page.locator('[data-hex="#0F2A44"]').click();
     assert.equal(await page.evaluate(() => window.__copiedColor), '#0F2A44');

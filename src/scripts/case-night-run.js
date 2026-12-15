@@ -1,4 +1,3 @@
-
 (() => {
  const course = document.querySelector('.run-course');
  if (!course) return;

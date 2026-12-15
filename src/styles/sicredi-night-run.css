@@ -1,4 +1,3 @@
-
 .work-2 .run-editions,.work-2 .run-stats{display:grid;gap:clamp(20px,3vw,48px);margin:32px 0 0}
 .work-2 .run-editions{grid-template-columns:repeat(2,minmax(0,1fr))}
 .work-2 .run-editions>div,.work-2 .run-stats>div{border-top:var(--rule);padding-top:16px}

@@ -12,3 +12,5 @@ As fontes não foram aplicadas ao site. Quando houver autorização para o uso d
 A fonte Study Harder, de MJType, foi convertida para WOFF2 a partir do arquivo fornecido pela proprietária. Ela confirmou possuir licença para uso da fonte na web neste portfólio; a cópia original foi preservada em `_raw/`.
 
 O manual da Projecta usa Archivo Black, distribuída sob a [SIL Open Font License](archivo-black-OFL.txt). O arquivo WOFF2 é servido pelo próprio site.
+
+O projeto Fala, Sicredi! usa Exo 2, também distribuída sob a [SIL Open Font License](exo-2-OFL.txt). A versão variável em WOFF2 é servida pelo próprio site.

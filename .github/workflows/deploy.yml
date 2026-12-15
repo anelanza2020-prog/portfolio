@@ -39,6 +39,7 @@ jobs:
           done
           npx wrangler r2 object put portfolio-media/videos/posters/expogestao-2025-estande.webp --local --file tests/fixtures/video-test.webp --content-type image/webp
           PORTFOLIO_TEST_URL=http://127.0.0.1:8791 node scripts/test-video-playback.mjs
+          PORTFOLIO_TEST_URL=http://127.0.0.1:8791 PORTFOLIO_TEST_FIXTURES=1 npm run test:design
       - name: Publicar no Cloudflare Workers
         run: npm run deploy
         env:
@@ -48,3 +49,7 @@ jobs:
         run: npm run media:verify-public
       - name: Confirmar reprodução no site publicado
         run: node scripts/test-video-playback.mjs
+      - name: Confirmar interações do design publicado
+        run: npm run test:design
+        env:
+          PORTFOLIO_TEST_URL: https://portfolio.ane-lanza2020.workers.dev

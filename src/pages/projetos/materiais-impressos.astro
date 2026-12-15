@@ -2,8 +2,10 @@
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Project from '../../components/project-cases/materiais-impressos.astro';
 import '../../styles/projetos.css';
+import '../../styles/guia-pj.css';
 ---
 
-<PortfolioLayout title={"Soluções financeiras para o seu negócio — Ane Beatriz"} bodyClass={"detail work-8"} caseAnchor={"materiais-impressos"}>
+<PortfolioLayout title={"Soluções financeiras para o seu negócio — Ane Beatriz"} description={"Design editorial e trade marketing para a Sicredi Norte SC. Um guia impresso para o atendimento a empresas em 40 agências."} bodyClass={"detail work-8"} caseAnchor={"materiais-impressos"}>
   <main id="conteudo"><Project /></main>
+  <script>import '../../scripts/guia-pj.js';</script>
 </PortfolioLayout>
