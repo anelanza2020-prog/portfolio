@@ -25,7 +25,10 @@ async function verify(key) {
     ? `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/r2/buckets/${encodeURIComponent(bucket)}/objects/${encoded}`
     : `${base}/media/${encoded}`;
   let reason = 'falha de conexão';
-  for (let attempt = 0; attempt < 3; attempt++) {
+  // A implantação pode levar alguns segundos para alcançar todos os pontos de
+  // presença. Uma URL nova pode responder 404 durante essa propagação.
+  const maxAttempts = remoteStorage ? 3 : 5;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       // The R2 API does not support HEAD. Cancel its GET body immediately after
       // receiving headers so large videos do not need to be downloaded.
@@ -46,11 +49,15 @@ async function verify(key) {
         if (response.ok && length !== null && Number(length) === manifest[key]?.size) return;
       }
       reason = response.ok ? 'tamanho diferente do manifesto' : `HTTP ${response.status}`;
-      if (response.status >= 400 && response.status < 500 && response.status !== 429) break;
+      if (response.status >= 400 && response.status < 500 && response.status !== 429 &&
+          !(response.status === 404 && !remoteStorage)) break;
     } catch {
       reason = 'falha de conexão';
     }
-    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+    if (attempt < maxAttempts - 1) {
+      const delay = remoteStorage ? 500 * (attempt + 1) : Math.min(1000 * 2 ** attempt, 8000);
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
   }
   failures.push(`${key}: ${reason}`);
 }

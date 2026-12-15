@@ -94,8 +94,11 @@ try {
   await startVideo(campaignVideo, 'vídeo da campanha de Poupança');
 
   await page.goto(`${base}/projetos/sicredi-e-jec-futsal/`, { waitUntil: 'domcontentloaded' });
-  await page.locator('a[href^="/?video=jec-futsal-poupamigos"]').click();
-  await page.waitForFunction(() => document.querySelector('#videos-com-resultados .monitor video').src.endsWith('/jec-futsal-poupamigos.mp4'));
+  await Promise.all([
+    page.waitForURL(url => url.pathname === '/' && url.searchParams.get('video') === 'jec-futsal-poupamigos'),
+    page.locator('a[href^="/?video=jec-futsal-poupamigos"]').click(),
+  ]);
+  await page.waitForFunction(() => document.querySelector('#videos-com-resultados .monitor video')?.src.endsWith('/jec-futsal-poupamigos.mp4'));
   await startVideo(page.locator('#videos-com-resultados .monitor video'), 'vídeo do JEC');
 } finally {
   await browser.close();
