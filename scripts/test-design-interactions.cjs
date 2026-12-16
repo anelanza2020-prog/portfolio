@@ -75,6 +75,10 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       await page.keyboard.press('ArrowRight');
       assert(await page.locator('#viewer .gallery-copy.gallery-card-2').isVisible());
       await page.keyboard.press('Escape');
+      await page.waitForFunction(() => {
+        const viewer = document.querySelector('#viewer');
+        return viewer && !viewer.open && document.activeElement === document.querySelector('.fa-cuts .zoom');
+      });
       const podcastTabs = page.locator('.fa-tabs [role="tab"]');
       await podcastTabs.first().focus();
       await page.keyboard.press('End');
