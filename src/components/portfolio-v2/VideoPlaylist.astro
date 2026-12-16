@@ -11,18 +11,18 @@ const moreVideos = videos.filter(video => video.section === 'mais');
 <div class="organic-summary" role="group" aria-label="Resultados orgânicos do audiovisual">
   <p class="organic-seal"><span class="stat-wide">100% Alcance Orgânico · R$ 0 em mídia paga</span><span class="stat-phone">100% orgânico</span><span class="stat-phone">R$ 0 em mídia paga</span></p>
   <ul class="organic-stats">
-    <li><strong>258,5 mil</strong><span>visualizações<span class="stat-wide"> orgânicas</span> <small>nos 10 vídeos em destaque</small></span></li>
+    <li><strong>258,5 mil</strong><span>visualizações<span class="stat-wide"> orgânicas</span> <small>nos 10 vídeos com métricas</small></span></li>
     <li><strong>+358<span class="stat-phone"> h</span></strong><span class="stat-wide">horas assistidas<small>de atenção acumulada</small></span><span class="stat-phone">Tempo total assistido</span></li>
     <li><strong>2.561</strong><span class="stat-wide">interações<small>em 5 vídeos em destaque</small></span><span class="stat-phone">Interações em 5 vídeos</span></li>
   </ul>
 </div>
 <section class="film-group" id="videos-com-resultados" aria-labelledby="videos-com-resultados-title">
-<h3 id="videos-com-resultados-title">Principais resultados</h3>
+<h3 id="videos-com-resultados-title">Destaques e resultados</h3>
 <div class="studio">
-<figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/seguro-protecao.mp4" poster="/media/videos/posters/seguro-protecao.webp" aria-label="A importância de ter um seguro"></video><figcaption aria-live="polite">A importância de ter um seguro</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/seguro-protecao.mp4">Abrir vídeo</a></p></figure>
+<figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src={`/media/videos/${resultVideos[0].slug}.mp4`} poster={`/media/${posterKey(resultVideos[0])}`} aria-label={resultVideos[0].title}></video><figcaption aria-live="polite">{resultVideos[0].title}</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href={`/media/videos/${resultVideos[0].slug}.mp4`}>Abrir vídeo</a></p></figure>
 <div class="browser"><ol class="playlist" aria-labelledby="videos-com-resultados-title">
   {resultVideos.map((video, index) => (
-    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]}>
+    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]} data-featured={video.featured ? "" : undefined}>
       <button type="button" data-file={`/media/videos/${video.slug}.mp4`} aria-pressed={index === 0 ? 'true' : 'false'}>
         <span class="mono">{video.spotlight ? 'Destaque' : String(index + 1).padStart(2, '0')}</span>
         <img class="od-media" loading="lazy" width={media[posterKey(video)]?.width ?? 360} height={media[posterKey(video)]?.height ?? 640} src={`/media/${posterKey(video)}`} alt="" />
@@ -40,7 +40,7 @@ const moreVideos = videos.filter(video => video.section === 'mais');
 <figure class="monitor"><video playsinline="" controls="" preload="none" width="1080" height="1920" src="/media/videos/historia-associada-sicredi.mp4" poster="/media/videos/posters/historia-associada-sicredi.webp" aria-label="Uma história de relacionamento"></video><figcaption aria-live="polite">Uma história de relacionamento</figcaption><p hidden="" class="video-error">Não foi possível reproduzir. <a href="/media/videos/historia-associada-sicredi.mp4">Abrir vídeo</a></p></figure>
 <div class="browser"><div class="filters" role="group" aria-label="Filtrar vídeos"><button data-filter="-1" aria-pressed="true">Todos</button><button data-filter="0" aria-pressed="false">Poupança</button><button data-filter="1" aria-pressed="false">Sicredi Night Run</button><button data-filter="2" aria-pressed="false">Eventos</button><button data-filter="3" aria-pressed="false">Histórias</button><button data-filter="4" aria-pressed="false">Informativos</button></div><ol class="playlist" aria-labelledby="mais-producoes-title">
   {moreVideos.map((video, index) => (
-    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]}>
+    <li class:list={[{ spotlight: video.spotlight }]} data-group={groups[video.group]} data-featured={video.featured ? "" : undefined}>
       <button type="button" data-file={`/media/videos/${video.slug}.mp4`} aria-pressed={index === 0 ? 'true' : 'false'}>
         <span class="mono">{video.spotlight ? 'Destaque' : String(index + 1).padStart(2, '0')}</span>
         <img class="od-media" loading="lazy" width={media[posterKey(video)]?.width ?? 360} height={media[posterKey(video)]?.height ?? 640} src={`/media/${posterKey(video)}`} alt="" />

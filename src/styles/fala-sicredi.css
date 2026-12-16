@@ -64,11 +64,11 @@
 .fa-cut b em{font-style:normal;color:var(--signal);font-weight:820}
 .fa-cut .fa-illustration{position:absolute;left:5%;bottom:15%;width:90%;height:auto}
 .fa-cut>span{position:absolute;bottom:7.5%;left:9%;font:580 5.5cqi/1.1 "Fala Exo",var(--sans)}
-.fa-cuts figure:nth-child(2) .fa-cut{background:#e1efd6;color:#074a22;--signal:#087038;--curve:#519049}
-.fa-cuts figure:nth-child(2) b{font-size:10.6cqi;line-height:1.08}
-.fa-cuts figure:nth-child(2) em{display:inline-block;background:#086535;color:white;padding:0 .1em .06em}
-.fa-cuts figure:nth-child(3) .fa-cut{background:#68c833;color:#063e1e;--signal:#063e1e;--curve:#085a2b}
-.fa-cuts figure:nth-child(3) b em{display:inline-block;background:white;color:#085e2d;padding:0 .12em .08em;margin:.05em 0 .06em -.12em}
+:is(.fa-cuts figure:nth-child(2) .fa-cut,.gallery-copy.gallery-card-2){background:#e1efd6;color:#074a22;--signal:#087038;--curve:#519049}
+:is(.fa-cuts figure:nth-child(2),.gallery-copy.gallery-card-2) b{font-size:10.6cqi;line-height:1.08}
+:is(.fa-cuts figure:nth-child(2),.gallery-copy.gallery-card-2) em{display:inline-block;background:#086535;color:white;padding:0 .1em .06em}
+:is(.fa-cuts figure:nth-child(3) .fa-cut,.gallery-copy.gallery-card-3){background:#68c833;color:#063e1e;--signal:#063e1e;--curve:#085a2b}
+:is(.fa-cuts figure:nth-child(3),.gallery-copy.gallery-card-3) b em{display:inline-block;background:white;color:#085e2d;padding:0 .12em .08em;margin:.05em 0 .06em -.12em}
 .fa-guide{font-size:var(--fa-small);font-weight:700}
 .fala details{border-top:var(--fa-edge)}
 .fala details:last-child{border-bottom:var(--fa-edge)}

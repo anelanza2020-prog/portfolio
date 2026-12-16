@@ -22,6 +22,8 @@ As três simulações da marca Projecta (outdoor, capacete e máquina) foram rec
 
 As artes da galeria de projetos visuais e a imagem da persona da Projecta foram recebidas já em WebP; cópias dos arquivos recebidos estão em `_raw/design-2026-12-14-ajustes/`. A vinheta do projeto Fala, Sicredi! foi convertida de WAV para áudio AAC em M4A, com 5 segundos de duração; o WAV original e a capa SVG também foram preservados nessa pasta. O manifesto identifica o M4A como `audio/mp4`, e a rota pública aceita reprodução parcial quando solicitada pelo navegador.
 
+As peças da live de educação financeira foram recebidas em WebP e preservadas em `_raw/design-2026-12-15-live/`. O vídeo curto de divulgação foi convertido do arquivo original em HEVC para MP4 com vídeo H.264 e áudio AAC, visando à reprodução nos navegadores; o original também está nessa pasta. A gravação completa da transmissão não foi identificada nos arquivos locais.
+
 As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 
 ## Adicionar uma mídia

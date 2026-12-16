@@ -67,7 +67,7 @@ import clipReports from '../data/video-results.json';
   // A visible play button keeps the native controls usable when the browser
   // has not loaded video metadata yet. Without JS, native controls remain.
   const playButtons=new WeakMap()
-  all('.monitor video,.portfolio-video-frame video,.jec-film video').forEach(video=>{
+  all('.monitor video,.portfolio-video-frame video,.jec-film video,.live-film video').forEach(video=>{
     let frame=video.parentElement
     if(!frame.classList.contains('portfolio-video-frame')){
       frame=document.createElement('div')
@@ -82,7 +82,9 @@ import clipReports from '../data/video-results.json';
     button.innerHTML='<span aria-hidden="true"></span>'
     frame.append(button)
     playButtons.set(video,button)
-    let error=one('.video-error',video.closest('figure'))
+    const container=video.closest('figure')||video.closest('.live-film')
+    if(!container)return
+    let error=one('.video-error',container)
     if(!error){
       error=document.createElement('p')
       error.className='video-error'
@@ -92,7 +94,7 @@ import clipReports from '../data/video-results.json';
       const link=document.createElement('a')
       link.textContent='Abrir vídeo'
       error.append(link)
-      video.closest('figure').append(error)
+      ;(container.matches('.live-film')?frame:container).append(error)
     }
     const link=one('a',error)
     const updateLink=()=>{link.href=video.currentSrc||video.src||one('source',video)?.src||''}
@@ -169,24 +171,105 @@ import clipReports from '../data/video-results.json';
 
   const viewer=one('#viewer')
   if(viewer){
-    let trigger
-    const close=()=>viewer.close()
-    one('button',viewer).onclick=close
-    viewer.onclick=e=>{if(e.target===viewer)close()}
+    const figure=one('figure',viewer),large=one('img',figure),caption=one('figcaption',figure)
+    const close=one('button',viewer)
+    const items=all('.shots img,.city-slide img,.sketches img,.brand-shift img,.fa-cuts .fa-cut')
+      .filter(el=>!el.closest('.fa-cut')||el.matches('.fa-cut'))
+    const groups=new Map()
+    let trigger,sequence=[],current=0
+    function arrow(step){
+      const button=document.createElement('button')
+      button.type='button'
+      button.className='gallery-arrow'
+      button.setAttribute('aria-label',step===1?'Próxima arte':'Arte anterior')
+      button.innerHTML='<svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(step===1?'M4 12h16m-7-7 7 7-7 7':'M20 12H4m7-7-7 7 7 7')+'"/></svg>'
+      return button
+    }
+    const pager=document.createElement('div'),count=document.createElement('span')
+    const back=arrow(-1),forward=arrow(1)
+    pager.className='gallery-pager'
+    pager.append(back,count,forward)
+    count.setAttribute('aria-live','polite')
+    caption.setAttribute('aria-live','polite')
+    figure.append(pager)
+    function render(i){
+      current=(i+sequence.length)%sequence.length
+      const item=sequence[current]
+      one('.gallery-copy',figure)?.remove()
+      large.hidden=!item.img
+      if(item.img){
+        large.alt=item.label
+        large.src=item.img.dataset.full||item.img.src
+      }else{
+        const copy=item.art.cloneNode(true)
+        copy.classList.add('gallery-copy','gallery-card-'+item.cardIndex)
+        figure.prepend(copy)
+      }
+      caption.textContent=item.label
+      pager.hidden=sequence.length<2
+      count.textContent=(current+1)+' / '+sequence.length
+    }
+    function open(group,i,btn){
+      trigger=btn;sequence=group
+      render(i)
+      viewer.showModal()
+      document.body.classList.add('locked')
+    }
+    back.onclick=()=>render(current-1)
+    forward.onclick=()=>render(current+1)
+    close.onclick=()=>viewer.close()
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
     viewer.onclose=()=>{document.body.classList.remove('locked');trigger?.focus({preventScroll:true})}
-    all('.shots img,.city-slide img,.sketches img,.brand-shift img').forEach(img=>{
-      const btn=document.createElement('button')
-      btn.type='button';btn.className='zoom'
-      btn.setAttribute('aria-label','Ampliar imagem — '+img.alt)
-      img.replaceWith(btn);btn.append(img)
-      btn.onclick=()=>{
-        trigger=btn
-        const large=one('img',viewer)
-        large.src=img.dataset.full||img.src;large.alt=img.alt
-        one('figcaption',viewer).textContent=img.alt
-        viewer.showModal();document.body.classList.add('locked')
+    viewer.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();render(current+(e.key==='ArrowLeft'?-1:1))
       }
     })
+    let start=null
+    viewer.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+    viewer.addEventListener('touchcancel',()=>{start=null})
+    viewer.addEventListener('touchend',e=>{
+      if(!start||!e.changedTouches.length)return
+      const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+      start=null
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)render(current+(dx<0?1:-1))
+    },{passive:true})
+    const entries=[]
+    items.forEach(art=>{
+      const img=art.tagName==='IMG'?art:null
+      const label=img?img.alt:one('figcaption',art.closest('figure')).textContent
+      const holder=art.closest('.city-carousel,.fa-cuts,.fa-lockups,.pj-gallery,.pj-compare,.pj-trio,.pj-set,.live-panel')||
+        (art.closest('.pj-mock')?art.closest('.stage-content'):art.closest('.shots,.sketches,.brand-shift'))
+      if(!groups.has(holder))groups.set(holder,[])
+      const group=groups.get(holder)
+      const obj={img,art,label,cardIndex:group.length+1}
+      entries.push(obj);group.push(obj)
+      const btn=document.createElement('button')
+      btn.type='button';btn.className='zoom'
+      btn.setAttribute('aria-label','Ampliar imagem — '+label)
+      btn.setAttribute('aria-haspopup','dialog')
+      art.replaceWith(btn);btn.append(art)
+      btn.onclick=()=>{
+        const gallery=group.length>1?group:[obj,...entries.filter(other=>other!==obj&&other.img?.src!==img?.src&&!other.art.closest('.cover'))]
+        open(gallery,gallery.indexOf(obj),btn)
+      }
+    })
+    for(const [holder,group] of groups){
+      if(!holder||group.length<2||holder.matches('.city-carousel,.sketches')||!document.body.classList.contains('detail'))continue
+      const bar=document.createElement('div')
+      const first=arrow(-1),next=arrow(1),label=document.createElement('button')
+      bar.className='gallery-open'
+      first.setAttribute('aria-label','Abrir a última arte')
+      next.setAttribute('aria-label','Abrir a primeira arte')
+      label.type='button';label.textContent='Ver '+group.length+' artes'
+      for(const btn of [first,label,next]){
+        btn.setAttribute('aria-haspopup','dialog')
+        btn.onclick=()=>open(group,btn===first?group.length-1:0,btn)
+      }
+      bar.append(first,label,next)
+      if(holder.matches('.live-panel,.pj-set,.stage-content'))holder.append(bar)
+      else holder.after(bar)
+    }
   }
   const slides=all('.city-slide')
   if(slides.length){
@@ -273,16 +356,16 @@ import clipReports from '../data/video-results.json';
     goToPanel()
   }
   // Os resultados vêm do catálogo compartilhado.
-  // A presença de métricas define a lista. Em Mais produções, as coberturas de eventos vêm depois de Poupança e Night Run.
+  // Destaques editoriais e vídeos com métricas ficam juntos; os demais seguem por tema.
   const key=btn=>btn.dataset.file.split('/').pop()
   const mainList=one('#videos-com-resultados .playlist')
   const moreList=one('#mais-producoes .playlist')
   if(mainList&&moreList){
-    const groupOrder=(row,list)=>list===moreList&&row.dataset.group==='2'?3:({0:1,1:2})[row.dataset.group]||0
+    const groupOrder=(row,list)=>list===mainList&&row.hasAttribute('data-featured')?-1:list===moreList&&row.dataset.group==='2'?3:({0:1,1:2})[row.dataset.group]||0
     const groups=new Map([[mainList,[]],[moreList,[]]])
     for(const row of [...mainList.children,...moreList.children]){
       const info=clipReports[key(one('[data-file]',row))]
-      const list=info?.metrics?.length?mainList:moreList
+      const list=(row.hasAttribute('data-featured')||info?.metrics?.length)?mainList:moreList
       if(list===mainList)row.classList.remove('spotlight')
       groups.get(list).push(row)
     }

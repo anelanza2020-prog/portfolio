@@ -31,7 +31,7 @@ async function playing(video, name) {
 }
 
 async function startVideo(video, name, keyboard = false) {
-  const start = video.locator('xpath=ancestor::figure').locator('.video-start');
+  const start = video.locator('xpath=..').locator('.video-start');
   await start.scrollIntoViewIfNeeded();
   assert(await start.isVisible(), `${name}: botão de reprodução não visível`);
   if (keyboard) {
@@ -53,11 +53,11 @@ try {
   const resultsVideo = results.locator('.monitor video');
   const moreVideo = more.locator('.monitor video');
   await startVideo(resultsVideo, 'vídeo com resultados');
-  assert((await results.locator('.monitor figcaption').innerText()).includes('81,2 mil'), 'Os resultados do vídeo não apareceram');
+  assert((await results.locator('.monitor figcaption').innerText()).includes('18,5 mil'), 'Os resultados do vídeo não apareceram');
 
-  await results.locator('[data-file$="/jec-futsal-poupamigos.mp4"]').click();
+  await results.locator('[data-file$="/seguro-protecao.mp4"]').click();
   await playing(resultsVideo, 'vídeo escolhido nos resultados');
-  assert((await results.locator('.monitor figcaption').innerText()).includes('18,5 mil'), 'Os resultados não acompanharam o vídeo');
+  assert((await results.locator('.monitor figcaption').innerText()).includes('81,2 mil'), 'Os resultados não acompanharam o vídeo');
 
   await results.locator('[data-file$="/poupanca-43-ganhadores.mp4"]').click();
   await playing(resultsVideo, 'histórias dos 43 ganhadores');
@@ -92,6 +92,9 @@ try {
   await page.goto(`${base}/projetos/poupanca-sicredi-2024/`, { waitUntil: 'domcontentloaded' });
   const campaignVideo = page.locator('.portfolio-video').filter({ has: page.locator('source[src$="/poupanca-43-ganhadores.mp4"]') }).locator('video');
   await startVideo(campaignVideo, 'vídeo da campanha de Poupança');
+
+  await page.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
+  await startVideo(page.locator('.live-film video'), 'vídeo da live');
 
   await page.goto(`${base}/projetos/sicredi-e-jec-futsal/`, { waitUntil: 'domcontentloaded' });
   await Promise.all([

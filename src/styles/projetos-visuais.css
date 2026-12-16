@@ -81,3 +81,19 @@
  .art-series strong{font-size:.825rem}
  .art-series small{font-size:.715rem}
 }
+
+
+.art-pager[hidden]{display:none}
+.has-landscape .art-stage .art-image{width:100%;height:auto;aspect-ratio:8/5}
+.has-landscape .art-stage{min-height:clamp(280px,44svh,520px)}
+#jaragua-futsal img{object-position:12% center}
+.pick-art.agenda-art{background:#d8ebce;grid-template-columns:repeat(3,minmax(0,1fr));padding:6% 7%;gap:3%;overflow:hidden}
+.pick-art.agenda-art img{box-shadow:0 6px 15px #0b3d2038;transition:transform var(--speed)}
+.agenda-art img:first-child{transform:rotate(-6deg) translateY(4%)}
+.agenda-art img:nth-child(2){z-index:1;transform:scale(1.06)}
+.agenda-art img:last-child{transform:rotate(6deg) translateY(4%)}
+.project-pick:hover .agenda-art img{transform:rotate(0deg)}
+@media(max-width:760px){.art-options .art-series:last-child{grid-column:1/-1}.art-options .art-series:last-child span{display:flex;align-items:center;justify-content:space-between;gap:12px}.art-options .art-series:last-child small{margin:0}.has-landscape .art-stage{min-height:0;padding:20px 12px}}
+
+.has-landscape .art-stage::before{aspect-ratio:8/5;max-height:none}
+@media(max-width:760px){.has-landscape .art-stage::before{height:auto;aspect-ratio:8/5;max-height:none}}

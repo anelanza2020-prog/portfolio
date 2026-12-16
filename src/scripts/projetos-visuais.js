@@ -20,6 +20,8 @@ import visualProjects from '../data/visual-projects.json';
     const current = position[selected];
     const [src,alt] = group[current];
     const title = buttons[selected].querySelector('strong').textContent;
+    root.querySelectorAll('.art-pager').forEach(pager => { pager.hidden = group.length === 1; });
+    root.classList.toggle('has-landscape', group.length === 1);
     const caption = selected < 2 ? title : alt.replace(/^Arte comemorativa de /,'');
     const count = pad(current+1) + ' / ' + pad(group.length);
     buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(selected===i)));

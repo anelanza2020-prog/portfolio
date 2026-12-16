@@ -154,21 +154,51 @@
   "live-emocoes": [
     {
       "href": "#inicio",
-      "number": "01",
+      "number": "↑",
       "label": "Apresentação",
       "child": false
     },
     {
       "href": "#secao-02",
+      "number": "01",
+      "label": "Problema",
+      "child": false
+    },
+    {
+      "href": "#decisao",
       "number": "02",
-      "label": "Contexto",
+      "label": "Decisão estratégica",
       "child": false
     },
     {
       "href": "#secao-03",
       "number": "03",
-      "label": "Minha atuação",
+      "label": "Execução",
       "child": false
+    },
+    {
+      "href": "#videos",
+      "number": "·",
+      "label": "Audiovisual",
+      "child": true
+    },
+    {
+      "href": "#resultados",
+      "number": "04",
+      "label": "Resultados medidos",
+      "child": false
+    },
+    {
+      "href": "#presenca",
+      "number": "·",
+      "label": "Participação",
+      "child": true
+    },
+    {
+      "href": "#aprendizados",
+      "number": "·",
+      "label": "Aprendizados",
+      "child": true
     }
   ],
   "materiais-impressos": [

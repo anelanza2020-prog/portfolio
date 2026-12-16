@@ -8,6 +8,7 @@ interface Props {
 
 const { anchor } = Astro.props;
 const sections = (caseSections as Record<string, { href: string; number: string; label: string; child: boolean }[]>)[anchor] ?? [];
+const backAnchor = anchor === 'patrocinios-esportivos' ? 'audiovisual' : anchor;
 ---
 
 <header class="top">
@@ -20,7 +21,7 @@ const sections = (caseSections as Record<string, { href: string; number: string;
       </div>
     </details>
   )}
-  <a class="pill outline" href={`/#${anchor}`}>
+  <a class="pill outline" href={`/#${backAnchor}`}>
     <svg aria-hidden="true" class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"></path></svg>
     Projetos
   </a>

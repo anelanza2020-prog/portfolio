@@ -2,9 +2,11 @@
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Project from '../../components/project-cases/live-emocoes.astro';
 import '../../styles/projetos.css';
-
+import '../../styles/cases-negocio.css';
+import '../../styles/live-emocoes.css';
 ---
 
-<PortfolioLayout title={"Suas emoções ajudam ou atrapalham seu bolso? — Ane Beatriz"} description={"Portfólio de Ane Beatriz. Design gráfico, campanhas, marketing de experiência e produção audiovisual."} bodyClass={"detail work-live"} caseAnchor={"live-emocoes"}>
+<PortfolioLayout title={"Suas emoções ajudam ou atrapalham seu bolso? — Ane Beatriz"} description={"Estratégia de divulgação, redação e produção audiovisual da live de educação financeira da Sicredi Norte SC, com 308 participantes registrados e 63 novos inscritos no YouTube."} bodyClass="detail work-live" caseAnchor="live-emocoes">
   <main id="conteudo"><Project /></main>
+  <script>import '../../scripts/live-emocoes.js';</script>
 </PortfolioLayout>

@@ -60,11 +60,14 @@ async function checkProjectGrid(page, expected, label) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(`${width}: ${error.message}`));
     await page.goto(base, { waitUntil: 'domcontentloaded' });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     const result = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, links: document.querySelectorAll('#projetos a').length, clips: document.querySelectorAll('.playlist button').length, background: getComputedStyle(document.querySelector('.sun')).backgroundImage }));
     assert(result.scroll <= result.width, `Página inicial com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
-    assert.equal(result.links, 10, 'A seleção deve reunir os dez projetos do novo design');
-    assert.equal(await page.locator('#projetos-visuais .art-series').count(), 4, 'A galeria deve mostrar as quatro séries visuais');
+    assert.equal(result.links, 9, 'A seleção deve reunir os nove projetos do novo design');
+    assert.equal(await page.locator('#projetos-visuais .art-series').count(), 5, 'A galeria deve mostrar as cinco séries visuais');
     assert.equal(result.clips, videos.length);
     assert(result.background.includes('girassol-estatico'));
     assert.equal(await page.locator('.band .loop').evaluate(el => getComputedStyle(el).animationName), 'none', 'A faixa deve respeitar a preferência por movimento reduzido');
@@ -130,7 +133,7 @@ async function checkProjectGrid(page, expected, label) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(`${width}: ${error.message}`));
     const grid = await homeGrid(page);
-    for (const project of pages) {
+    for (const project of pages.filter(project => project.slug !== 'sicredi-e-jaragua-futsal')) {
       const response = await page.goto(`${base}/projetos/${project.slug}/`, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200, project.slug);
       await page.evaluate(() => document.fonts.ready);
@@ -160,7 +163,7 @@ async function checkProjectGrid(page, expected, label) {
   for (const width of [320, 768, 850, 851, 1024, 1366, 1920, 2560]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const grid = await homeGrid(page);
-    for (const slug of ['expogestao', 'projecta', 'sicredi-e-jec-futsal', 'sicredi-e-jaragua-futsal']) {
+    for (const slug of ['expogestao', 'projecta', 'sicredi-e-jec-futsal', 'live-emocoes']) {
       await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
       await checkProjectGrid(page, grid, `${slug} ${width}px`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${slug} com rolagem lateral em ${width}px`);

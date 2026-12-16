@@ -6,6 +6,7 @@ const componentDirs = ['src/components/portfolio-v2', 'src/components/project-ca
 const sources = [
   'src/layouts/PortfolioLayout.astro',
   'src/styles/site-accessibility.css',
+  'src/styles/live-emocoes.css',
   'src/data/visual-projects.json',
   ...componentDirs.flatMap((dir) => fs.readdirSync(dir)
     .filter((name) => name.endsWith('.astro'))

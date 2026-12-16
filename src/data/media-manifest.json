@@ -835,6 +835,36 @@
     "hash": "5de13b4600ed",
     "contentType": "audio/mp4"
   },
+  "projects/live-emocoes/abertura.webp": {
+    "key": "projects/live-emocoes/abertura.webp",
+    "size": 87170,
+    "hash": "31aed1c42751",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 968
+  },
+  "projects/live-emocoes/brindes.webp": {
+    "key": "projects/live-emocoes/brindes.webp",
+    "size": 275726,
+    "hash": "25cb32651b01",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 1720
+  },
+  "projects/live-emocoes/capa-video.webp": {
+    "key": "projects/live-emocoes/capa-video.webp",
+    "size": 148954,
+    "hash": "ca364e91bc79",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "projects/live-emocoes/convite-live.mp4": {
+    "key": "projects/live-emocoes/convite-live.mp4",
+    "size": 18631439,
+    "hash": "de2f139d9f2d",
+    "contentType": "video/mp4"
+  },
   "projects/live-emocoes/convite.webp": {
     "key": "projects/live-emocoes/convite.webp",
     "size": 48668,
@@ -842,6 +872,78 @@
     "contentType": "image/webp",
     "width": 1366,
     "height": 578
+  },
+  "projects/live-emocoes/email-brindes.webp": {
+    "key": "projects/live-emocoes/email-brindes.webp",
+    "size": 138556,
+    "hash": "e25fa9a0993d",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 728
+  },
+  "projects/live-emocoes/email-tema.webp": {
+    "key": "projects/live-emocoes/email-tema.webp",
+    "size": 80788,
+    "hash": "16aa2fc52cd3",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 728
+  },
+  "projects/live-emocoes/espera.webp": {
+    "key": "projects/live-emocoes/espera.webp",
+    "size": 181452,
+    "hash": "9df684daa4d4",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 968
+  },
+  "projects/live-emocoes/hoje.webp": {
+    "key": "projects/live-emocoes/hoje.webp",
+    "size": 137892,
+    "hash": "65891f31ae8f",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 1720
+  },
+  "projects/live-emocoes/lembrete.webp": {
+    "key": "projects/live-emocoes/lembrete.webp",
+    "size": 133668,
+    "hash": "11938bd5b51c",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 1720
+  },
+  "projects/live-emocoes/leticia.webp": {
+    "key": "projects/live-emocoes/leticia.webp",
+    "size": 290408,
+    "hash": "6145cd369fec",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 1720
+  },
+  "projects/live-emocoes/mascara.webp": {
+    "key": "projects/live-emocoes/mascara.webp",
+    "size": 32114,
+    "hash": "099d3e6cfe79",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 968
+  },
+  "projects/live-emocoes/presenca.webp": {
+    "key": "projects/live-emocoes/presenca.webp",
+    "size": 40922,
+    "hash": "e8e152d8a8d1",
+    "contentType": "image/webp",
+    "width": 1330,
+    "height": 597
+  },
+  "projects/live-emocoes/youtube.webp": {
+    "key": "projects/live-emocoes/youtube.webp",
+    "size": 95644,
+    "hash": "c36a9d58e9fa",
+    "contentType": "image/webp",
+    "width": 1720,
+    "height": 968
   },
   "projects/poupanca-rende-mais/cover.webp": {
     "key": "projects/poupanca-rende-mais/cover.webp",
