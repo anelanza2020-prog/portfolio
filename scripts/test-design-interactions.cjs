@@ -80,6 +80,7 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
         return viewer && !viewer.open && document.activeElement === document.querySelector('.fa-cuts .zoom');
       });
       const podcastTabs = page.locator('.fa-tabs [role="tab"]');
+      await podcastTabs.first().click();
       await podcastTabs.first().focus();
       await page.keyboard.press('End');
       assert.equal(await podcastTabs.last().getAttribute('aria-selected'), 'true');
