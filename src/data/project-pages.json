@@ -9,53 +9,53 @@
     "slug": "calendario-de-eventos",
     "title": "Do convite à participação | Eventos da Sicredi Norte SC — Ane Beatriz",
     "anchor": "calendario-de-eventos",
-    "bodyClass": "detail work-3"
+    "bodyClass": "detail route-5 collection work-3"
   },
   {
     "slug": "expogestao",
     "title": "ExpoGestão 2025 — Ane Beatriz",
     "anchor": "expogestao",
-    "bodyClass": "detail work-6"
+    "bodyClass": "detail route-5 collection work-6"
   },
   {
     "slug": "fala-sicredi-podcast",
     "title": "Fala, Sicredi! · Proposta de branded content — Ane Beatriz",
     "anchor": "fala-sicredi-podcast",
-    "bodyClass": "detail work-4"
+    "bodyClass": "detail route-5 collection work-4"
   },
   {
     "slug": "live-emocoes",
     "title": "Suas emoções ajudam ou atrapalham seu bolso? — Ane Beatriz",
     "anchor": "live-emocoes",
-    "bodyClass": "detail work-live"
+    "bodyClass": "detail route-5 collection work-live"
   },
   {
     "slug": "materiais-impressos",
     "title": "Soluções financeiras para o seu negócio — Ane Beatriz",
     "anchor": "materiais-impressos",
-    "bodyClass": "detail work-8"
+    "bodyClass": "detail route-5 collection work-8"
   },
   {
     "slug": "poupanca-sicredi-2024",
     "title": "Poupança no Sicredi Rende Mais — Ane Beatriz",
     "anchor": "poupanca-sicredi-2024",
-    "bodyClass": "detail work-1"
+    "bodyClass": "detail work-1 route-5"
   },
   {
     "slug": "projecta",
     "title": "Projecta · Branding B2B e manual da marca — Ane Beatriz",
     "anchor": "projecta",
-    "bodyClass": "detail work-0"
+    "bodyClass": "detail route-5 collection work-0"
   },
   {
     "slug": "relatorio-anual",
     "title": "Relatório Anual 2025 da Sicredi Norte SC — Ane Beatriz",
     "anchor": "relatorio-anual",
-    "bodyClass": "detail work-9"
+    "bodyClass": "detail route-5 collection work-9"
   },
   {
     "slug": "sicredi-e-jaragua-futsal",
-    "title": "Jaraguá Futsal — Ane Beatriz",
+    "title": "Jaraguá Futsal · Projetos visuais",
     "anchor": "sicredi-e-jaragua-futsal",
     "bodyClass": "detail work-7"
   },
@@ -69,7 +69,7 @@
     "slug": "sicredi-night-run",
     "title": "Sicredi Night Run — Ane Beatriz",
     "anchor": "sicredi-night-run",
-    "bodyClass": "detail work-2"
+    "bodyClass": "detail route-5 collection work-2"
   },
   {
     "slug": "theo-e-nps",

@@ -1,8 +1,4 @@
 ﻿/* Guia PJ — as duas faces originais compõem a simulação do impresso. */
-.work-8 .intro{align-items:center}
-.work-8 .intro h1{font-size:clamp(2.35rem,4.8vw,5.15rem)}
-.work-8 .intro .signal{padding-top:clamp(16px,2vw,32px);border-top:1px solid #103c2844;width:fit-content}
-.work-8 .intro .signal b{font-size:clamp(2rem,3.45vw,4.35rem)}
 .pj-studio,.pick-art.guide.pj-studio{
  position:relative;isolation:isolate;display:block;overflow:hidden;width:100%;
  aspect-ratio:1.16;padding:0;border-radius:12px;
@@ -65,7 +61,6 @@
 .pj-gallery .pj-proof .zoom:is(:focus-visible,:hover){transform:rotate(0) scale(1.07)}
 .pj-gallery figcaption span{margin-left:5px}
 @media(max-width:850px){
- .work-8 .intro h1{font-size:clamp(2.15rem,9vw,4rem)}
  .work-8 .intro .pj-studio{width:min(100%,500px);justify-self:center;aspect-ratio:1.35}
  .work-8 .pj-spread{width:59%;top:12%}
  .work-8 .pj-fold{width:29%;top:18%;right:11%}

@@ -2,16 +2,15 @@
   for(const root of document.querySelectorAll('.live-channels,[data-switch]')) {
 
   const list = root.querySelector('.live-tabs,.yt-tabs');
-  if (!list) continue;
   const tabs = Array.from(list.querySelectorAll('button'));
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
-  if (!tabs.length || panels.some(panel => !panel)) continue;
   function choose(active) {
     tabs.forEach((tab, i) => {
       const selected = active === i;
       tab.tabIndex = selected ? 0 : -1;
       tab.setAttribute('aria-selected',String(selected));
       panels[i].hidden = !selected;
+      if(!selected) panels[i].querySelector('.live-screen iframe')?.remove();
     });
   }
   tabs.forEach((tab, i) => {
@@ -39,13 +38,14 @@
   const controls=inbox.querySelector('.lm-controls');
   const foot=inbox.querySelector('.lm-foot');
   const [back,next]=controls.querySelectorAll('button');
+  const names=letters.map(item=>item.getAttribute('aria-label'));
   let current=0, start;
   function show(index){
     current=(index+letters.length)%letters.length;
     letters.forEach((item,i)=>item.hidden=i!==current);
     const pos=(current+1)+' de '+letters.length;
     controls.querySelector('span').textContent=pos;
-    foot.querySelector('[role=status]').textContent=letters[current].getAttribute('aria-label')+' · '+pos;
+    foot.querySelector('[role=status]').textContent=names[current]+' · '+pos;
     foot.querySelectorAll('i').forEach((dot,i)=>dot.classList.toggle('active',i===current));
   }
   back.onclick=()=>show(current-1);
@@ -67,4 +67,30 @@
     start=null;
     if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.7)show(current+(dx<0?1:-1));
   },{passive:true});
+})();
+
+;(() => {
+  const screen=document.querySelector('.live-screen');
+  if(!screen)return;
+  const play=screen.querySelector('button');
+  play.addEventListener('click',()=>{
+    const link=document.querySelector('.live-byline a');
+    if(location.protocol==='file:'){
+      link.click();
+      return;
+    }
+    if(screen.querySelector('iframe'))return;
+    const player=document.createElement('iframe');
+    player.title='Suas emoções ajudam ou atrapalham seu bolso?';
+    player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://www.youtube-nocookie.com/embed/QEl3JGMINtY?autoplay=1&playsinline=1&rel=0';
+    document.querySelectorAll('video').forEach(video=>video.pause());
+    screen.append(player);
+    player.focus({preventScroll:true});
+  });
+  document.addEventListener('play',event=>{
+    if(event.target.matches('video'))screen.querySelector('iframe')?.remove();
+  },true);
 })();

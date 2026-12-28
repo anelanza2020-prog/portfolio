@@ -1,27 +1,26 @@
-import visualProjects from '../data/visual-projects.json';
-(() => {
+﻿(() => {
   const root = document.getElementById('projetos-visuais');
   if (!root) return;
-  const series = visualProjects;
+  const series = JSON.parse(root.querySelector('#art-series-data').textContent);
+  root.querySelectorAll('[disabled]').forEach(el => el.disabled = false);
   const buttons = [...root.querySelectorAll('.art-series')];
-  buttons.forEach(button => { button.disabled = false; });
   const dialog = root.querySelector('.art-modal');
   const stage = root.querySelector('.art-stage');
-  stage.disabled = false;
   const openImage = stage.querySelector('img');
   const fullImage = dialog.querySelector('img');
   const numbers = root.querySelectorAll('.art-position');
   const captions = root.querySelectorAll('.art-caption');
   const position = series.map(() => 0);
   const pad = n => String(n).padStart(2,'0');
+  const titles = buttons.map(button=>button.querySelector('strong').textContent);
   let selected = 0;
   function show() {
     const group = series[selected];
     const current = position[selected];
     const [src,alt] = group[current];
-    const title = buttons[selected].querySelector('strong').textContent;
-    root.querySelectorAll('.art-pager').forEach(pager => { pager.hidden = group.length === 1; });
-    root.classList.toggle('has-landscape', group.length === 1);
+    const title = titles[selected];
+    root.querySelectorAll(".art-pager").forEach(pager => pager.hidden = group.length === 1);
+    root.classList.toggle("has-landscape", group.length === 1);
     const caption = selected < 2 ? title : alt.replace(/^Arte comemorativa de /,'');
     const count = pad(current+1) + ' / ' + pad(group.length);
     buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(selected===i)));
@@ -46,10 +45,7 @@ import visualProjects from '../data/visual-projects.json';
     show();
   }
   buttons.forEach((button,i) => button.addEventListener('click',()=>select(i)));
-  root.querySelectorAll('[data-step]').forEach(btn=>{
-    btn.disabled = false;
-    btn.addEventListener('click',()=>move(Number(btn.dataset.step)));
-  });
+  root.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>move(Number(btn.dataset.step))));
   root.addEventListener('keydown',event=>{
     if(event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key==='ArrowRight'||event.key==='ArrowLeft') {

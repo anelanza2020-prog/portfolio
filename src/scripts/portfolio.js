@@ -1,4 +1,3 @@
-import clipReports from '../data/video-results.json';
 (() => {
   'use strict'
   const one=(s,root=document)=>root.querySelector(s)
@@ -52,7 +51,7 @@ import clipReports from '../data/video-results.json';
       const dest=document.getElementById(link.hash.slice(1))
       if(!dest)return
       jump.open=false
-      const heading=one('h1,h2',dest)
+      const heading=one('h1,h2,h3',dest)
       if(heading)requestAnimationFrame(()=>{
         heading.setAttribute('tabindex','-1')
         heading.focus({preventScroll:true})
@@ -63,6 +62,29 @@ import clipReports from '../data/video-results.json';
   const menu=one('#menu')
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   const compact=matchMedia('(max-width:760px)')
+  // No celular, o mesmo link de retorno ou contato fica dentro da navegação.
+  const topbar=one('header.top')
+  const shortcut=topbar?.querySelector(':scope > .pill.outline')
+  const navigation=topbar?.querySelector('.case-jump-list,#primary')
+  if(shortcut && navigation && (jump || menu)){
+    const desktopStyle=shortcut.className
+    const syncHeader=()=>{
+      if(jump)jump.open=false
+      topbar.classList.toggle('compact-header',compact.matches)
+      shortcut.className=compact.matches?'menu-shortcut':desktopStyle
+      if(compact.matches){
+        if(jump)navigation.prepend(shortcut)
+        else{
+          navigation.append(shortcut)
+          menu.after(navigation)
+        }
+      }else if(jump)jump.after(shortcut)
+      else menu.before(navigation,shortcut)
+    }
+    syncHeader()
+    compact.addEventListener('change',syncHeader)
+  }
+
   const two=n=>String(n).padStart(2,'0')
   // A visible play button keeps the native controls usable when the browser
   // has not loaded video metadata yet. Without JS, native controls remain.
@@ -153,20 +175,9 @@ import clipReports from '../data/video-results.json';
       const sizePx=Math.min(width*.99*px/word.offsetWidth,limit,width*.375)
       if(Math.abs(sizePx-px)>.4)name.style.setProperty('--type',sizePx+'px')
     }
-    let scheduled=false,observedWidth=0
-    const scheduleSize=()=>{
-      if(scheduled)return
-      scheduled=true
-      requestAnimationFrame(()=>{scheduled=false;size()})
-    }
-    document.fonts.ready.then(scheduleSize)
-    if('ResizeObserver' in window)new ResizeObserver(([entry])=>{
-      const width=entry.contentRect.width
-      if(Math.abs(width-observedWidth)<.5)return
-      observedWidth=width
-      scheduleSize()
-    }).observe(name.parentElement)
-    window.addEventListener('resize',scheduleSize,{passive:true})
+    document.fonts.ready.then(size)
+    new ResizeObserver(size).observe(name.parentElement)
+    window.addEventListener('resize',size,{passive:true})
   }
 
   const viewer=one('#viewer')
@@ -181,7 +192,7 @@ import clipReports from '../data/video-results.json';
       const button=document.createElement('button')
       button.type='button'
       button.className='gallery-arrow'
-      button.setAttribute('aria-label',step===1?'Próxima arte':'Arte anterior')
+      button.setAttribute('aria-label',document.body.classList.contains('work-6')?(step===1?'Próxima foto':'Foto anterior'):(step===1?'Próxima arte':'Arte anterior'))
       button.innerHTML='<svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(step===1?'M4 12h16m-7-7 7 7-7 7':'M20 12H4m7-7-7 7 7 7')+'"/></svg>'
       return button
     }
@@ -202,7 +213,7 @@ import clipReports from '../data/video-results.json';
         large.src=item.img.dataset.full||item.img.src
       }else{
         const copy=item.art.cloneNode(true)
-        copy.classList.add('gallery-copy','gallery-card-'+item.cardIndex)
+        copy.classList.add('gallery-copy','gallery-card-'+(current+1))
         figure.prepend(copy)
       }
       caption.textContent=item.label
@@ -238,11 +249,11 @@ import clipReports from '../data/video-results.json';
     items.forEach(art=>{
       const img=art.tagName==='IMG'?art:null
       const label=img?img.alt:one('figcaption',art.closest('figure')).textContent
-      const holder=art.closest('.city-carousel,.fa-cuts,.fa-lockups,.pj-gallery,.pj-compare,.pj-trio,.pj-set,.live-panel')||
+      const holder=art.closest('.report-prints,.city-carousel,.fa-cuts,.fa-lockups,.pj-gallery,.pj-compare,.pj-trio,.pj-set,.live-panel')||
         (art.closest('.pj-mock')?art.closest('.stage-content'):art.closest('.shots,.sketches,.brand-shift'))
       if(!groups.has(holder))groups.set(holder,[])
       const group=groups.get(holder)
-      const obj={img,art,label,cardIndex:group.length+1}
+      const obj={img,art,label}
       entries.push(obj);group.push(obj)
       const btn=document.createElement('button')
       btn.type='button';btn.className='zoom'
@@ -254,22 +265,6 @@ import clipReports from '../data/video-results.json';
         open(gallery,gallery.indexOf(obj),btn)
       }
     })
-    for(const [holder,group] of groups){
-      if(!holder||group.length<2||holder.matches('.city-carousel,.sketches')||!document.body.classList.contains('detail'))continue
-      const bar=document.createElement('div')
-      const first=arrow(-1),next=arrow(1),label=document.createElement('button')
-      bar.className='gallery-open'
-      first.setAttribute('aria-label','Abrir a última arte')
-      next.setAttribute('aria-label','Abrir a primeira arte')
-      label.type='button';label.textContent='Ver '+group.length+' artes'
-      for(const btn of [first,label,next]){
-        btn.setAttribute('aria-haspopup','dialog')
-        btn.onclick=()=>open(group,btn===first?group.length-1:0,btn)
-      }
-      bar.append(first,label,next)
-      if(holder.matches('.live-panel,.pj-set,.stage-content'))holder.append(bar)
-      else holder.after(bar)
-    }
   }
   const slides=all('.city-slide')
   if(slides.length){
@@ -310,6 +305,7 @@ import clipReports from '../data/video-results.json';
     const wide=matchMedia('(width > 760px)')
     const rows=all('details',resume)
     const strip=one('.resume-tabs',resume)
+    strip.hidden=false
     let active=Math.max(0,rows.findIndex(r=>'#'+r.id===location.hash))
     const tabs=all('[role="tab"]',strip)
     tabs.forEach((b,i)=>{
@@ -351,12 +347,108 @@ import clipReports from '../data/video-results.json';
     wide.addEventListener('change',()=>choose(active))
     window.addEventListener('hashchange',goToPanel)
     choose(active)
-    strip.hidden=false
-    resume.classList.add('interactive')
     goToPanel()
   }
-  // Os resultados vêm do catálogo compartilhado.
-  // Destaques editoriais e vídeos com métricas ficam juntos; os demais seguem por tema.
+  // As duas partes da entrega compartilham os mesmos resultados.
+  const awardMetrics=[
+    ['16,2 mil','visualizações acumuladas'],
+    ['52,2%','continuidade entre episódios'],
+    ['16 s','tempo médio no desfecho','+23%']
+  ]
+  const award={
+    scope:'Captação · Edição · Série em duas partes',
+    metrics:awardMetrics,
+    label:'Resultados da série'
+  }
+  const clipReports={
+    'poupanca-43-ganhadores.mp4':{
+      scope:'Coordenação regional · Captação · Edição',
+      context:'Reuni as reações e os depoimentos dos ganhadores de 43 minibikes em um Reel de encerramento da campanha em 16 cidades.',
+      label:'100% orgânico · R$ 0 em mídia paga',
+      metrics:[
+        ['10,4 mil','visualizações orgânicas','20h 24min assistidas'],
+        ['7,1 mil','contas alcançadas','1,46 visualização por conta'],
+        ['172','interações líquidas','≈ 2,4% sobre o alcance']
+      ]
+    },
+    'projeto-esporte-infantil.mp4':{
+      scope:'Cobertura de ação social · Captação · Edição',
+      context:'Mais do que registrar a entrega de chuteiras e uniformes para 80 crianças e adolescentes, o objetivo foi traduzir o que o esporte representa na prática: pertencimento, autoestima e oportunidades reais de futuro.',
+      emphasis:'pertencimento, autoestima e oportunidades reais de futuro.',
+      metrics:[
+        ['9,24%','taxa de engajamento','342 interações'],
+        ['1,68x','índice de reexibição','6,2 mil views'],
+        ['12 s','retenção média']
+      ]
+    },
+    'previdencia-privada-imposto-de-renda.mp4':{
+      scope:'Roteiro · Captação · Edição',
+      context:'Usei o Imposto de Renda para explicar a previdência privada.',
+      metrics:[
+        ['53,7 mil','visualizações'],
+        ['15 s','tempo médio','65 h acumuladas'],
+        ['8,95×','índice de reexibição']
+      ]
+    },
+    'seguro-protecao.mp4':{
+      scope:'Roteiro · Captação · Edição de retenção',
+      context:'Tradução de um tema técnico e preventivo para linguagem cotidiana e acessível no feed.',
+      metrics:[
+        ['81,2 mil','views orgânicas'],
+        ['76,2 mil','alcance','~58% do quadro social'],
+        ['1,07x','índice de reexibição']
+      ]
+    },
+    'jec-futsal-poupamigos.mp4':{
+      scope:'Cobertura esportiva · Captação · Edição',
+      context:'Para aproximar o Sicredi da torcida, mostrei os Poupamigos no jogo.',
+      metrics:[
+        ['18,5 mil','visualizações'],
+        ['12,3 mil','contas alcançadas'],
+        ['1,88%','engajamento ativo','233 interações']
+      ]
+    },
+    'encontro-parceiros-mapfre.mp4':{
+      ...award,
+      context:'A surpresa do sorteio do Seguro de Vida Sicredi com a MAPFRE abre a série.',
+      related:'seguro-vida-premiacao-50-mil.mp4',action:'Assistir à parte 2'
+    },
+    'seguro-vida-premiacao-50-mil.mp4':{
+      ...award,
+      context:'A mesma entrega do Seguro de Vida Sicredi com a MAPFRE continua até o desfecho.',
+      related:'encontro-parceiros-mapfre.mp4',action:'Assistir à parte 1'
+    },
+    'premio-jeep-sicredi.mp4':{
+      scope:'Planejamento com agência · Captação surpresa · Edição de impacto',
+      context:'Primeiro ato da entrega do prêmio máximo da Poupança Rende Mais 2025, focado no clímax da surpresa para maximizar prova social e alcance orgânico.',
+      related:'premio-jeep-depoimento.mp4',action:'Assistir à parte 2',
+      metrics:[
+        ['46,9 mil','views orgânicas'],
+        ['1.175','interações','4,18% de engajamento'],
+        ['13 s','retenção média','122 h assistidas']
+      ]
+    },
+    'premio-jeep-depoimento.mp4':{
+      scope:'Direção de entrevista · Storytelling documental · Edição narrativa',
+      context:'Segundo episódio da série do ganhador do Jeep, aprofundando a trajetória do associado e convertendo o alcance em engajamento qualificado.',
+      related:'premio-jeep-sicredi.mp4',action:'Assistir à parte 1',
+      metrics:[
+        ['5,21%','taxa de engajamento'],
+        ['1,63x','índice de reexibição','6,2 mil views'],
+        ['53,1 mil','views somadas na série']
+      ]
+    },
+    'historia-associado-veiculo.mp4':{
+      scope:'Captação · Edição · Entrega de prêmio',
+      context:'Em Itapoá, registrei a reação do associado ao receber o segundo Polo da Poupança Premiada 2026 da Sicredi Norte SC.',
+      metrics:[
+        ['19,2 mil','visualizações'],
+        ['5,33%','engajamento','639 interações'],
+        ['13 s','retenção média']
+      ]
+    }
+  }
+  // Destaques editoriais e vídeos com métricas ficam juntos. Em Mais produções, as coberturas de eventos vêm depois de Poupança e Night Run.
   const key=btn=>btn.dataset.file.split('/').pop()
   const mainList=one('#videos-com-resultados .playlist')
   const moreList=one('#mais-producoes .playlist')
@@ -435,27 +527,73 @@ import clipReports from '../data/video-results.json';
       }
       caption.replaceChildren(meta,context,results)
     }
+    const originalTitles=new Map(clips.map(btn=>[btn,one('.clipname',btn).textContent]))
+    // No celular, o seletor se abre no fluxo da página, sem uma segunda rolagem.
+    const browser=playlist.closest('.browser')
+    const transport=one('.transport',browser)
+    const choose=element('button','choose-clip')
+    const cue=element('span','choose-label','Escolher vídeo')
+    const close=element('span','close-label','Fechar lista')
+    choose.type='button'
+    browser.id=studio.closest('.film-group').id+'-lista'
+    choose.setAttribute('aria-controls',browser.id)
+    const toggleList=open=>{
+      choose.setAttribute('aria-expanded',String(open))
+      browser.hidden=compact.matches&&!open
+      cue.hidden=open
+      close.hidden=!open
+    }
+    const arrange=()=>{
+      if(compact.matches){
+        position.replaceWith(choose)
+        choose.append(cue,close,position)
+        ;(video.closest('.video-controls-frame')||video).after(transport,browser)
+      }else{
+        if(choose.isConnected)choose.replaceWith(position)
+        studio.append(browser)
+        browser.append(transport)
+      }
+      toggleList(false)
+    }
+    choose.onclick=()=>{
+      const opening=browser.hidden
+      toggleList(opening)
+      if(opening)transport.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
+      else monitor.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
+    }
+    browser.addEventListener('keydown',event=>{
+      if(compact.matches&&event.key==='Escape'){
+        toggleList(false)
+        choose.focus()
+      }
+    })
+    arrange()
+    compact.addEventListener('change',arrange)
     let set=clips,current=clips[0]
     const select=(btn,play,scrollList=true)=>{
+      if(play&&compact.matches){
+        if(browser.contains(document.activeElement))choose.focus({preventScroll:true})
+        toggleList(false)
+      }
       current=btn
       clips.forEach(c=>c.setAttribute('aria-pressed',String(c===current)))
       error.hidden=true
-      const title=one('.clipname',btn).textContent
+      const title=originalTitles.get(btn)
       video.pause()
       video.poster=one('img',btn).src
       video.src=btn.dataset.file
       video.setAttribute('aria-label',title)
-      const playButton=playButtons.get(video)
-      if(playButton){playButton.hidden=false;playButton.setAttribute('aria-label','Reproduzir: '+title)}
+      const playBtn=playButtons.get(video)
+      if(playBtn){playBtn.setAttribute('aria-label','Reproduzir: '+title);playBtn.hidden=false;playBtn.disabled=false}
       describe(btn,title)
       one('a',error).href=btn.dataset.file
       position.textContent=two(set.indexOf(btn)+1)+' / '+two(set.length)
-      if(scrollList){
+      if(scrollList&&!compact.matches){
         const rel=btn.getBoundingClientRect().top-playlist.getBoundingClientRect().top
         if(rel<0||rel+btn.offsetHeight>playlist.clientHeight)playlist.scrollTop+=rel
       }
       if(play){
-        if(innerWidth<=760)monitor.scrollIntoView({block:clipReports[key(btn)]?'start':'nearest',behavior:motion.matches?'instant':'smooth'})
+        if(compact.matches&&(video.getBoundingClientRect().top<65||transport.getBoundingClientRect().bottom>innerHeight))monitor.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
         video.play().catch(err=>{if(current===btn&&err.name!=='AbortError')error.hidden=false})
         if(!motion.matches&&!compact.matches)video.animate([{opacity:.25},{opacity:1}],{duration:250,easing:'ease-out'})
       }
@@ -464,6 +602,7 @@ import clipReports from '../data/video-results.json';
       c.onclick=()=>select(c,true,false)
     })
     caption.setAttribute('aria-atomic','true')
+    // Um link de projeto seleciona o clipe no player da sua própria lista, sem iniciar o som.
     const requested=new URLSearchParams(location.search).get('video')
     const target=requested && byFile.get(requested+'.mp4')
     if(target)select(target,false)
@@ -486,7 +625,7 @@ import clipReports from '../data/video-results.json';
     all('[data-step]',studio).forEach(b=>b.onclick=()=>select(set[(set.indexOf(current)+Number(b.dataset.step)+set.length)%set.length],true))
     video.onerror=()=>error.hidden=false
     video.onplaying=()=>error.hidden=true
-    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause()}).observe(studio)
+    new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause()}).observe(studio)
   }
   document.addEventListener('play',e=>all('video').forEach(v=>{if(e.target!==v)v.pause()}),true)
   if(!motion.matches&&'IntersectionObserver' in window){

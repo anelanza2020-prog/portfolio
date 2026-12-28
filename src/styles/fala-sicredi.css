@@ -1,10 +1,8 @@
 .fala{--fa-leaf:#63c733;--fa-brand:#146e37;--fa-edge:1px solid #123f2c38;--fa-gap:clamp(16px,2.4vw,40px);--fa-small:clamp(.9rem,1.15vw,1.05rem);--fa-round:12px;--fa-fast:220ms ease-out;--fa-duration:5s}
 .fala :is(section,figure[id]){scroll-margin-top:calc(var(--top) + 16px)}
-.fala .intro{width:min(calc(100% - 2 * var(--gap)),var(--wrap));align-items:center;padding-block:clamp(40px,5vw,84px);gap:6%}
-.fala .intro h1{font-size:clamp(3rem,6.35vw,7rem);letter-spacing:-.065em;margin:20px 0 16px;text-wrap:balance}
 .fa-intro{font-size:clamp(1rem,1.24vw,1.3rem);line-height:1.5}
-.fa-intro .fa-sub{font-weight:700;max-width:35ch;color:var(--accent);font-size:clamp(1.13rem,1.68vw,1.65rem);line-height:1.35}
-.fa-intro .lead{margin-block:24px;line-height:1.48;font-size:clamp(1.08rem,1.53vw,1.55rem)}
+.fa-intro .fa-sub{font:700 var(--subheading)/1.32 var(--sans);max-width:35ch;color:var(--accent)}
+.fa-intro .lead{margin-block:20px}
 .fa-credit{border-top:1px solid #ffffff52;padding-top:20px;margin-bottom:4px;font-weight:700}
 .fa-credit+p{max-width:48ch}
 .fa-state{font-size:var(--fa-small);margin-top:12px;color:var(--pale)}
@@ -35,7 +33,7 @@
 .fa-inline .fa-status:not(:empty){margin-top:8px}
 .fa-inline .fa-bars i{flex:1 1 2px}
 @media(max-width:390px){.fa-inline .fa-bars{gap:1px}.fa-inline .fa-bars i:nth-child(even){display:none}.fa-inline .fa-play{font-size:.92rem}}
-.fala .fa-question{font:400 clamp(1.65rem,3vw,3.2rem)/1.13 var(--display);max-width:31ch;letter-spacing:-.04em;text-wrap:balance}
+.fala .fa-question{font:400 var(--group-title)/1.15 var(--display);max-width:31ch;letter-spacing:var(--tracking);text-wrap:balance}
 .fa-duo,.fa-targets,.fa-lockups,.fa-cuts{display:grid;gap:var(--fa-gap);grid-template-columns:repeat(2,minmax(0,1fr))}
 .fa-duo{margin-block:32px}
 .fa-duo>div,.fa-targets>div{border-top:var(--fa-edge);padding-top:16px}
@@ -54,7 +52,7 @@
 .fala .fa-lockups figure:last-child .shots{aspect-ratio:2}
 .fa-lockups figcaption,.fa-cuts figcaption{font-size:var(--fa-small);font-weight:700;line-height:1.35}
 .fa-cuts{gap:clamp(10px,1.5vw,24px)}
-@font-face{font-family:"Fala Exo";font-style:normal;font-weight:100 900;font-display:swap;src:url("../assets/fonts/exo-2-latin-variable.woff2") format("woff2")}
+@font-face{font-family:"Fala Exo";font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/exo-2-latin-variable.woff2) format("woff2")}
 .fa-cut{container-type:inline-size;aspect-ratio:9/16;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--fa-round);font-family:"Fala Exo",var(--sans);background:#074a22;color:white;--signal:#92df52;--curve:#a5e776}
 .fa-cut::before,.fa-cut::after{content:"";position:absolute;pointer-events:none;z-index:-1;width:171%;height:61%;border-radius:50%;border:1px solid var(--curve);transform:rotate(-26deg);opacity:.56;left:-36%;bottom:-28%}
 .fa-cut::after{left:-50%;bottom:-24%;opacity:.4}
@@ -90,8 +88,6 @@
  .fa-targets h3{font-size:1rem}
 }
 @media(max-width:850px){
- .fala .intro{gap:28px}
- .fala .intro h1{font-size:clamp(2.6rem,10vw,4.6rem)}
  .fa-player{width:min(100%,420px)}
 }
 @media(max-width:680px){

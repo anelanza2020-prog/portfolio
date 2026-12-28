@@ -40,3 +40,13 @@
  @keyframes run-page{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){.work-2 .run-distance,.work-2 .run-number{transition:none}}
+
+.work-2 #secao-06 .spread-top{margin-bottom:clamp(22px,2.6vw,44px)}
+.work-2 #secao-06 .portfolio-video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,28px);align-items:start;margin:0}
+.work-2 #secao-06 .portfolio-video{width:100%;min-width:0;max-width:none;margin:0}
+.work-2 #secao-06 .portfolio-video-frame{border-radius:clamp(12px,1.1vw,18px);overflow:hidden;background:var(--forest)}
+.work-2 #secao-06 video{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+.work-2 #secao-06 .portfolio-video-frame:focus-within{outline:3px solid var(--forest);outline-offset:4px}
+.work-2 #secao-06 figcaption{font:650 clamp(1rem,1.18vw,1.24rem)/1.35 var(--sans);padding-top:12px;text-wrap:pretty}
+@media(max-width:980px){.work-2 #secao-06 .portfolio-video-grid{grid-template-columns:repeat(2,minmax(0,330px));gap:28px clamp(16px,3vw,28px)}}
+@media(max-width:530px){.work-2 #secao-06 .portfolio-video-grid{grid-template-columns:minmax(0,min(100%,clamp(255px,40svh,345px)));row-gap:30px}.work-2 #secao-06 figcaption{text-align:center;text-wrap:balance}}

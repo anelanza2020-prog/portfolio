@@ -37,6 +37,20 @@ async function homeGrid(page) {
 }
 async function checkProjectGrid(page, expected, label) {
   await waitForStyles(page);
+  const isRoute5 = await page.evaluate(() => document.body.classList.contains('route-5'));
+  if (isRoute5) {
+    const boxes = await page.evaluate(() => ['.mast', '.story', '.next.wrap'].map(selector => {
+      const element = document.querySelector(selector);
+      if (!element) return { selector, missing: true };
+      const { left, right } = element.getBoundingClientRect();
+      return { selector, left, right };
+    }));
+    const nextBox = boxes.find(b => b.selector === '.next.wrap');
+    assert(nextBox && !nextBox.missing, `${label}: não encontrou .next.wrap`);
+    assert(Math.abs(nextBox.left - expected.left) < 1 && Math.abs(nextBox.right - expected.right) < 1,
+      `${label}: .next.wrap desalinhado em relação à página inicial: ${JSON.stringify({ expected, nextBox })}`);
+    return;
+  }
   const containers = await page.evaluate(() => {
     const selectors = ['.case-lead .intro.wrap', '.story.wrap', '.next.wrap'];
     return selectors.map(selector => {
@@ -133,7 +147,7 @@ async function checkProjectGrid(page, expected, label) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', error => failures.push(`${width}: ${error.message}`));
     const grid = await homeGrid(page);
-    for (const project of pages.filter(project => project.slug !== 'sicredi-e-jaragua-futsal')) {
+    for (const project of pages.filter(project => !['sicredi-e-jaragua-futsal', 'aniversarios-das-cidades', 'theo-e-nps'].includes(project.slug))) {
       const response = await page.goto(`${base}/projetos/${project.slug}/`, { waitUntil: 'domcontentloaded' });
       assert.equal(response.status(), 200, project.slug);
       await page.evaluate(() => document.fonts.ready);
@@ -145,12 +159,9 @@ async function checkProjectGrid(page, expected, label) {
       if (project === pages[0]) await checkHeader(page, `Ficha de projeto ${width}px`);
     }
     await page.goto(`${base}/projetos/theo-e-nps/`, { waitUntil: 'domcontentloaded' });
-    await page.locator('[data-city-next]').click();
-    assert.equal(await page.locator('[data-city-status]').innerText(), '2 / 4');
-    await page.locator('[data-city-prev]').focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('[data-city-status]').innerText(), '3 / 4');
-    assert.equal(await page.locator('.city-slide:visible').count(), 1);
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#theo-e-nps');
+    await page.goto(`${base}/projetos/aniversarios-das-cidades/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(url => url.pathname === '/' && url.hash === '#aniversarios-das-cidades');
     await page.goto(`${base}/projetos/projecta/`, { waitUntil: 'domcontentloaded' });
     const zoom = page.locator('.zoom').first();
     await zoom.click();
@@ -189,8 +200,9 @@ async function checkProjectGrid(page, expected, label) {
       await page.keyboard.press('Escape');
       assert.equal(await towns.nth(9).getAttribute('aria-pressed'), 'false');
     }
-    await page.locator('.reel-resultados summary').click();
-    assert.equal(await page.locator('.reel-resultados').evaluate(element => element.open), true);
+    assert.equal(await page.locator('.watch-winners[href*="poupanca-43-ganhadores"]').count(), 1);
+    await page.locator('#moment-2').click();
+    assert.equal(await page.locator('#scene2').isVisible(), true);
 
     await page.goto(`${base}/projetos/sicredi-night-run/`, { waitUntil:'domcontentloaded' });
     await page.locator('.run-track').waitFor({ state:'visible' });
@@ -227,13 +239,14 @@ async function checkProjectGrid(page, expected, label) {
     await page.close();
   }
   const touch = await browser.newPage({ viewport:{ width:390, height:844 }, hasTouch:true, isMobile:true, reducedMotion:'reduce' });
-  await touch.goto(`${base}/projetos/theo-e-nps/`, { waitUntil:'domcontentloaded' });
-  await touch.locator('.theo-carousel .city-carousel-viewport').evaluate(el => {
+  await touch.goto(base, { waitUntil:'domcontentloaded' });
+  await touch.locator('#projetos-visuais .art-series').nth(1).click();
+  await touch.locator('#projetos-visuais .art-stage').evaluate(el => {
     const point = x => new Touch({ identifier:1, target:el, clientX:x, clientY:200 });
     el.dispatchEvent(new TouchEvent('touchstart', { bubbles:true, touches:[point(300)] }));
     el.dispatchEvent(new TouchEvent('touchend', { bubbles:true, changedTouches:[point(180)] }));
   });
-  assert.equal(await touch.locator('[data-city-status]').innerText(), '2 / 4');
+  assert.equal(await touch.locator('#projetos-visuais figure:not(dialog figure) .art-position').innerText(), '02 / 04');
   console.log('Carrossel por toque: OK');
   await touch.close();
   const delayed = await browser.newPage({ viewport:{ width:1440, height:900 }, reducedMotion:'reduce' });

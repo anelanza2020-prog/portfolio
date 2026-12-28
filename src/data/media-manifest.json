@@ -937,6 +937,14 @@
     "width": 1330,
     "height": 597
   },
+  "projects/live-emocoes/transmissao.webp": {
+    "key": "projects/live-emocoes/transmissao.webp",
+    "size": 149490,
+    "hash": "8f0d31dfbed1",
+    "contentType": "image/webp",
+    "width": 1917,
+    "height": 1078
+  },
   "projects/live-emocoes/youtube.webp": {
     "key": "projects/live-emocoes/youtube.webp",
     "size": 95644,
@@ -976,6 +984,30 @@
     "contentType": "image/webp",
     "width": 1080,
     "height": 1350
+  },
+  "projects/poupanca/cena-entrega-01.webp": {
+    "key": "projects/poupanca/cena-entrega-01.webp",
+    "size": 77002,
+    "hash": "df2a19367e9e",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "projects/poupanca/cena-entrega-02.webp": {
+    "key": "projects/poupanca/cena-entrega-02.webp",
+    "size": 99138,
+    "hash": "44e8622d166b",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "projects/poupanca/cena-entrega-03.webp": {
+    "key": "projects/poupanca/cena-entrega-03.webp",
+    "size": 48276,
+    "hash": "b6c649f85e16",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
   },
   "projects/projecta/aplicacao-capacete.webp": {
     "key": "projects/projecta/aplicacao-capacete.webp",
@@ -1445,6 +1477,15 @@
     "hash": "2ca27fac61cc",
     "contentType": "video/mp4"
   },
+  "videos/night-run-2-edicao-inscricao.mp4": {
+    "key": "videos/night-run-2-edicao-inscricao.mp4",
+    "size": 53461657,
+    "hash": "ef1edf7addc5",
+    "contentType": "video/mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration": 82.93
+  },
   "videos/night-run-2-edicao.mp4": {
     "key": "videos/night-run-2-edicao.mp4",
     "size": 72468414,
@@ -1587,6 +1628,14 @@
     "key": "videos/posters/movimento-batalhao-getulio-vargas.webp",
     "size": 53338,
     "hash": "8083d86568d1",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
+  "videos/posters/night-run-2-edicao-inscricao.webp": {
+    "key": "videos/posters/night-run-2-edicao-inscricao.webp",
+    "size": 112158,
+    "hash": "92ec389e9c01",
     "contentType": "image/webp",
     "width": 720,
     "height": 1280

@@ -91,20 +91,51 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       assert.equal(await guideTabs.nth(1).getAttribute('aria-selected'), 'true');
       assert(await page.locator('#pj-product-1').isVisible());
 
-      for (const { slug } of pages.filter(project => project.slug !== 'sicredi-e-jaragua-futsal')) {
+      for (const { slug } of pages.filter(project => !['sicredi-e-jaragua-futsal', 'aniversarios-das-cidades', 'theo-e-nps'].includes(project.slug))) {
         await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
-        const missing = await page.locator('.case-jump-list a').evaluateAll(links => links
+        const missing = await page.locator('.case-jump-list a:not(.menu-shortcut)').evaluateAll(links => links
           .filter(link => link.hash && !document.getElementById(decodeURIComponent(link.hash.slice(1))))
           .map(link => link.hash));
         assert.deepEqual(missing, [], `${slug}: seções inexistentes`);
       }
-      console.log(`Galeria, menus, áudio e guias em ${width}px: OK`);
+      // Verify PT/EN toggle switches language and persists across navigation
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
+      const enBtn = page.locator('.languages button[data-locale="en"]');
+      const ptBtn = page.locator('.languages button[data-locale="pt-BR"]');
+      await enBtn.click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
+      assert.equal(await enBtn.getAttribute('aria-pressed'), 'true');
+      await page.locator('#poupanca-sicredi-2024').click();
+      await page.waitForURL(url => url.pathname.includes('/projetos/poupanca-sicredi-2024'));
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
+      assert.equal(new URL(page.url()).searchParams.get('lang'), 'en');
+      await ptBtn.click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'pt-BR');
+      // Verify Poupança Route 5 scene steps
+      await page.locator('#moment-1').click();
+      assert.equal(await page.locator('#scene1').isVisible(), true);
+      // Verify Night Run 4-video grid
+      await page.goto(`${base}/projetos/sicredi-night-run/`, { waitUntil: 'domcontentloaded' });
+      assert.equal(await page.locator('#secao-06 video').count(), 4);
+      // Verify Live Emoções participation section cleanup & YouTube link
+      await page.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
+      const liveText = await page.locator('#presenca').innerText();
+      assert(!liveText.includes('Sicredi Empresas'), 'Sicredi Empresas deveria ter sido removido do gráfico');
+      assert(!liveText.toLowerCase().includes('como interpretar os dados'), 'Como interpretar os dados deveria ter sido removido');
+      assert.equal(await page.locator('.live-byline a[href*="QEl3JGMINtY"]').count(), 1);
+      // Verify Illustrations collapsible drawer
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
+      const drawer = page.locator('#ilustracoes details.study-drawer');
+      assert.equal(await drawer.evaluate(el => el.open), false);
+      await drawer.locator('summary').click();
+      assert.equal(await drawer.evaluate(el => el.open), true);
+      console.log(`Galeria, menus, áudio, idioma e guias em ${width}px: OK`);
       await page.close();
     }
 
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(base, { waitUntil: 'domcontentloaded' });
-    assert.equal(await noJS.locator('.art-no-script a').count(), 26, 'As artes devem ter links acessíveis sem JavaScript');
+    assert.equal(await noJS.locator('.art-no-script a').count(), 19, 'As artes devem ter links acessíveis sem JavaScript');
     assert.equal(await noJS.locator('.art-stage').isDisabled(), true);
     await noJS.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
     assert.equal(await noJS.locator('#fa-vinheta').getAttribute('controls'), '', 'Áudio deve ter controles sem JavaScript');

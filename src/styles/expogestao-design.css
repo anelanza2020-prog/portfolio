@@ -1,7 +1,8 @@
 @media (min-width:761px){
- .work-6 .case-lead .intro{grid-template-columns:minmax(0,1fr) minmax(0,40.5%);align-items:start;gap:4%}
- .work-6 .case-lead .intro .shots.cover{grid-column:2;grid-row:1;align-self:start;justify-self:center;max-width:min(84%,33rem)}
+ .work-6 .case-lead .intro{grid-template-columns:minmax(0,1fr) minmax(0,40.5%);align-items:center;gap:5%}
+ .work-6 .case-lead .intro .shots.cover{grid-column:2;grid-row:1;align-self:center;justify-self:center;max-width:min(84%,33rem)}
 }
 @media (min-width:761px) and (max-width:850px){
- .work-6 .case-lead .intro h1{font-size:clamp(2.35rem,5vw,2.7rem)}
+ .work-6 .case-lead .intro h1{font-size:var(--page-title)}
 }
+.work-6 #secao-05 .portfolio-video-grid{grid-template-columns:repeat(2,minmax(0,320px));gap:clamp(20px,3vw,42px)}.work-6 #secao-05 video{border-radius:14px}@media(max-width:530px){.work-6 #secao-05 .portfolio-video-grid{grid-template-columns:minmax(0,320px)}}

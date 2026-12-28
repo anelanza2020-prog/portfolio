@@ -56,3 +56,67 @@
     observer.observe(region.querySelector('.town-map'));
   }
 })();
+
+(()=>{
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if('IntersectionObserver' in window&&!motion.matches){
+const observer=new IntersectionObserver(rows=>rows.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('arrived');observer.unobserve(entry.target)}}),{threshold:0,rootMargin:'0px 0px -3% 0px'});
+document.querySelectorAll('.chapter>header,.photo,.case-facts>div,.delivery-steps li').forEach(item=>{if(item.getBoundingClientRect().top>innerHeight)observer.observe(item)})
+}
+})();
+
+(()=>{
+ const sceneRoot=document.querySelector('.scene')
+ if(!sceneRoot)return
+ const appear=()=>sceneRoot.classList.add('ready')
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){appear();io.disconnect()}
+  },{threshold:.12})
+  io.observe(sceneRoot.querySelector('.carousel'))
+ }else appear()
+ const group=sceneRoot.querySelector('.scene-steps')
+ const tabs=[...group.querySelectorAll('button')]
+ const narrow=matchMedia('(max-width:920px)')
+ let current=0
+ function update(index){
+  current=index
+  group.setAttribute('role',narrow.matches?'tablist':'group')
+  group.setAttribute('aria-labelledby','etapa-05')
+  tabs.forEach((btn,i)=>{
+   const open=i===index
+   const text=document.getElementById('step'+i)
+   const slide=document.getElementById('scene'+i)
+   text.hidden=slide.hidden=!open
+   btn.id='moment-'+i
+   btn.setAttribute('aria-expanded',String(open))
+   if(narrow.matches){
+    btn.setAttribute('role','tab')
+    btn.setAttribute('aria-selected',String(open))
+    btn.removeAttribute('aria-disabled')
+    btn.tabIndex=open?0:-1
+    text.setAttribute('role','tabpanel')
+    text.setAttribute('aria-labelledby',btn.id)
+   }else{
+    btn.removeAttribute('role')
+    btn.removeAttribute('aria-selected')
+    btn.setAttribute('aria-disabled',String(open))
+    btn.tabIndex=0
+    text.removeAttribute('role')
+    text.removeAttribute('aria-labelledby')
+   }
+  })
+ }
+ tabs.forEach((btn,i)=>{
+  btn.addEventListener('click',()=>{if(current!==i)update(i)})
+  btn.addEventListener('keydown',e=>{
+   const next={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key]
+   if(next===undefined)return
+   e.preventDefault()
+   update((next+tabs.length)%tabs.length)
+   tabs[current].focus({preventScroll:true})
+  })
+ })
+ narrow.addEventListener('change',()=>update(current))
+ update(0)
+})();

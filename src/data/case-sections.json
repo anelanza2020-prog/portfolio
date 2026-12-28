@@ -110,43 +110,43 @@
   "fala-sicredi-podcast": [
     {
       "href": "#inicio",
-      "number": "01",
+      "number": "↑",
       "label": "Apresentação",
       "child": false
     },
     {
       "href": "#diagnostico",
-      "number": "02",
+      "number": "01",
       "label": "Diagnóstico",
       "child": false
     },
     {
       "href": "#formato",
-      "number": "03",
+      "number": "02",
       "label": "Formato",
       "child": false
     },
     {
       "href": "#identidade",
-      "number": "04",
+      "number": "03",
       "label": "Direção de arte",
       "child": false
     },
     {
       "href": "#temporada",
-      "number": "05",
+      "number": "04",
       "label": "Episódios e roteiros",
       "child": false
     },
     {
       "href": "#producao",
-      "number": "06",
+      "number": "05",
       "label": "Produção",
       "child": false
     },
     {
       "href": "#validacao",
-      "number": "07",
+      "number": "06",
       "label": "Validação",
       "child": false
     }
@@ -190,45 +190,39 @@
     },
     {
       "href": "#presenca",
-      "number": "·",
+      "number": "05",
       "label": "Participação",
-      "child": true
-    },
-    {
-      "href": "#aprendizados",
-      "number": "·",
-      "label": "Aprendizados",
-      "child": true
+      "child": false
     }
   ],
   "materiais-impressos": [
     {
       "href": "#inicio",
-      "number": "01",
+      "number": "↑",
       "label": "Apresentação",
       "child": false
     },
     {
       "href": "#secao-02",
-      "number": "02",
+      "number": "01",
       "label": "Contexto",
       "child": false
     },
     {
       "href": "#secao-03",
-      "number": "03",
+      "number": "02",
       "label": "Arquitetura da informação",
       "child": false
     },
     {
       "href": "#secao-04",
-      "number": "04",
+      "number": "03",
       "label": "Design editorial",
       "child": false
     },
     {
       "href": "#secao-05",
-      "number": "05",
+      "number": "04",
       "label": "Guia impresso",
       "child": false
     }
@@ -355,8 +349,14 @@
     {
       "href": "#secao-03",
       "number": "03",
-      "label": "Execução e entregas",
+      "label": "O que desenvolvi",
       "child": false
+    },
+    {
+      "href": "#edicao-digital",
+      "number": "·",
+      "label": "Edição digital",
+      "child": true
     },
     {
       "href": "#secao-04",
