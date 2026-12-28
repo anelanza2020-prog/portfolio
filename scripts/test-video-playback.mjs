@@ -90,8 +90,12 @@ try {
   await startVideo(caseVideo, 'página do projeto', true);
 
   await page.goto(`${base}/projetos/poupanca-sicredi-2024/`, { waitUntil: 'domcontentloaded' });
-  const campaignVideo = page.locator('.portfolio-video').filter({ has: page.locator('source[src$="/poupanca-43-ganhadores.mp4"]') }).locator('video');
-  await startVideo(campaignVideo, 'vídeo da campanha de Poupança');
+  await Promise.all([
+    page.waitForURL(url => url.pathname === '/' && url.searchParams.get('video') === 'poupanca-43-ganhadores'),
+    page.locator('a.watch-winners[href^="/?video=poupanca-43-ganhadores"]').click(),
+  ]);
+  await page.waitForFunction(() => document.querySelector('#videos-com-resultados .monitor video')?.src.endsWith('/poupanca-43-ganhadores.mp4'));
+  await startVideo(page.locator('#videos-com-resultados .monitor video'), 'vídeo da campanha de Poupança');
 
   await page.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
   await startVideo(page.locator('.live-film video'), 'vídeo da live');
