@@ -629,9 +629,15 @@
   }
   document.addEventListener('play',e=>all('video').forEach(v=>{if(e.target!==v)v.pause()}),true)
   if(!motion.matches&&'IntersectionObserver' in window){
-    // Nunca reiniciar a entrada de um elemento que o visitante já está vendo.
-    const pending=new Set(all('.featured,.project-pick,.index-row,.section h2,.story .shots,.profile .portrait,.tools')
-      .filter(el=>el.getBoundingClientRect().top>innerHeight))
+    // Nunca reiniciar a entrada de um elemento que o visitante já está vendo,
+    // nem esconder elementos dentro de abas/painéis fechados.
+    const revealSelector='.featured,.project-pick,.index-row,.section h2,.story .shots,.profile .portrait,.tools'
+    const fallbackSelector=!CSS.supports?.('animation-timeline: view()')
+      ?',.story .spread-top,.story .stage>header,.story .chapter>header,.story .pj-mock,.story .report-piece h3'
+      :''
+    const isHiddenBranch=el=>Boolean(el.closest('[hidden],details:not([open])'))
+    const pending=new Set(all(revealSelector+fallbackSelector)
+      .filter(el=>!isHiddenBranch(el)&&el.getBoundingClientRect().top>innerHeight))
     const show=(el,animate)=>{
       if(!pending.delete(el))return
       observer.unobserve(el)
@@ -646,14 +652,36 @@
         const img=target.matches('.portrait')&&one('img',target)
         if(animate&&img&&img.decode){
           observer.unobserve(target)
-          img.decode().then(()=>show(target,true),()=>show(target,false))
+          let done=false
+          const finish=()=>{if(done)return;done=true;show(target,true)}
+          const timer=setTimeout(finish,250)
+          img.decode().then(()=>{clearTimeout(timer);finish()},()=>{clearTimeout(timer);show(target,false)})
         }else show(target,animate)
       }
-    },{rootMargin:'0px 0px 16px 0px'})
+    },{rootMargin:'0px 0px 48px 0px'})
     pending.forEach(el=>{
       el.classList.add('reveal-pending')
       observer.observe(el)
     })
+    let flushPending=false
+    const flushVisible=()=>{
+      flushPending=false
+      if(!pending.size)return
+      for(const el of [...pending]){
+        if(isHiddenBranch(el)){show(el,false);continue}
+        const rect=el.getBoundingClientRect()
+        if(rect.top<=innerHeight+48)show(el,rect.bottom>0)
+      }
+    }
+    const scheduleFlush=()=>{
+      if(flushPending||!pending.size)return
+      flushPending=true
+      requestAnimationFrame(flushVisible)
+    }
+    window.addEventListener('scroll',scheduleFlush,{passive:true})
+    window.addEventListener('resize',scheduleFlush,{passive:true})
+    window.addEventListener('hashchange',scheduleFlush)
+    document.addEventListener('click',()=>setTimeout(scheduleFlush,80),true)
     document.addEventListener('focusin',e=>{
       const el=e.target.closest('.reveal-pending')
       if(el)show(el,false)

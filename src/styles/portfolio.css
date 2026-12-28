@@ -75,7 +75,7 @@ footer .script{font:var(--mono);letter-spacing:var(--label-space);text-transform
 .dark:hover .od-icon{color:var(--green);transform:translateY(3px)}
 .botanical{position:relative;min-width:0}
 .sun{display:block;width:100%;height:100%;position:relative;cursor:pointer;outline-offset:-8px}
-.sun canvas{position:absolute;inset:0;width:100%;height:100%;animation:bloom var(--in) both;transform-origin:50% 95%}
+.sun canvas{position:absolute;inset:0;width:100%;height:100%;animation:sun-bloom var(--in) both;transform-origin:50% 95%}
 .hint{position:absolute;left:1%;bottom:4%;width:32%;white-space:nowrap;font:400 clamp(1.25rem,1.75vw,1.875rem)/1.3 var(--subtitle);transform:rotate(-4deg);transform-origin:left bottom;pointer-events:none}
 .hint svg{position:absolute;width:26%;bottom:115%;left:0;overflow:visible}
 .sun:hover+.hint svg{animation:nudge var(--in)}
@@ -101,7 +101,7 @@ footer .script{font:var(--mono);letter-spacing:var(--label-space);text-transform
   .reveal-once{animation:appear var(--in) backwards}
   .portrait.reveal-once{animation:portrait-in 1200ms cubic-bezier(.22,.61,.28,1) backwards;transform-origin:50% 65%}
 }
-@keyframes bloom{from{opacity:.1;transform:rotate(-6deg) scale(.96)}}
+@keyframes sun-bloom{from{opacity:.1;transform:rotate(-6deg) scale(.96)}}
 @keyframes nudge{50%{transform:translateY(-6px)}}
 .titleline{gap:16px;margin-bottom:clamp(36px,4vw,76px)}
 .titleline .mono{white-space:nowrap}

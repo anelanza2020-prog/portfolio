@@ -60,20 +60,47 @@
 (()=>{
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window&&!motion.matches){
-const observer=new IntersectionObserver(rows=>rows.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('arrived');observer.unobserve(entry.target)}}),{threshold:0,rootMargin:'0px 0px -3% 0px'});
-document.querySelectorAll('.chapter>header,.photo,.case-facts>div,.delivery-steps li').forEach(item=>{if(item.getBoundingClientRect().top>innerHeight)observer.observe(item)})
+const items=[...document.querySelectorAll('.chapter>header,.photo,.case-facts>div,.delivery-steps li')].filter(item=>!item.closest('[hidden]')&&item.getBoundingClientRect().top>innerHeight);
+const left=new Set(items);
+const arrive=el=>{if(!left.delete(el))return;el.classList.add('arrived');observer.unobserve(el)};
+const observer=new IntersectionObserver(rows=>rows.forEach(entry=>{if(entry.isIntersecting)arrive(entry.target)}),{threshold:0,rootMargin:'0px 0px 24px 0px'});
+items.forEach(item=>observer.observe(item));
+let queued=false;
+const flush=()=>{
+  queued=false;
+  for(const el of [...left]){
+    if(el.getBoundingClientRect().top<=innerHeight+24)arrive(el);
+  }
+};
+window.addEventListener('scroll',()=>{if(!queued&&left.size){queued=true;requestAnimationFrame(flush)}},{passive:true});
+window.addEventListener('resize',flush);
+window.addEventListener('hashchange',flush);
 }
 })();
 
 (()=>{
  const sceneRoot=document.querySelector('.scene')
  if(!sceneRoot)return
+ const carousel=sceneRoot.querySelector('.carousel')
  const appear=()=>sceneRoot.classList.add('ready')
- if('IntersectionObserver' in window){
+ if(carousel&&'IntersectionObserver' in window){
+  const stop=()=>{
+   io.disconnect()
+   window.removeEventListener('scroll',checkScene)
+   window.removeEventListener('resize',checkScene)
+   window.removeEventListener('hashchange',checkScene)
+  }
+  const checkScene=()=>{
+   if(carousel.getBoundingClientRect().top<=innerHeight){appear();stop()}
+  }
   const io=new IntersectionObserver(entries=>{
-   if(entries.some(e=>e.isIntersecting)){appear();io.disconnect()}
-  },{threshold:.12})
-  io.observe(sceneRoot.querySelector('.carousel'))
+   if(entries.some(e=>e.isIntersecting)){appear();stop()}
+  },{threshold:.05})
+  io.observe(carousel)
+  window.addEventListener('scroll',checkScene,{passive:true})
+  window.addEventListener('resize',checkScene)
+  window.addEventListener('hashchange',checkScene)
+  checkScene()
  }else appear()
  const group=sceneRoot.querySelector('.scene-steps')
  const tabs=[...group.querySelectorAll('button')]

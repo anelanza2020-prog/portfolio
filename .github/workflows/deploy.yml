@@ -42,6 +42,7 @@ jobs:
           npx wrangler r2 object put portfolio-media/projects/live-emocoes/convite-live.mp4 --local --file tests/fixtures/video-test.mp4 --content-type video/mp4
           PORTFOLIO_TEST_URL=http://127.0.0.1:8791 node scripts/test-video-playback.mjs
           PORTFOLIO_TEST_URL=http://127.0.0.1:8791 PORTFOLIO_TEST_FIXTURES=1 npm run test:design
+          PORTFOLIO_TEST_URL=http://127.0.0.1:8791 npm run test:animations
       - name: Publicar no Cloudflare Workers
         run: npm run deploy
         env:

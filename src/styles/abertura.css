@@ -34,7 +34,7 @@ html:not(:lang(en)) .us-copy,html:lang(en) .br-copy{display:none!important}
 @media(prefers-reduced-motion:no-preference){
  .swash path{stroke-dasharray:1;animation:flourish .88s .32s ease-out both}
  @keyframes flourish{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
- .digit-page .rays{animation:bloom .88s .3s ease-out both}
+ .digit-page .rays{animation:rays-bloom .88s .3s ease-out both}
 }
 @media(max-width:1000px) and (min-width:761px){
  .route-5 .mast .category{gap:4px 8px}

@@ -371,8 +371,8 @@ article .photo .zoom:focus-visible{outline:3px solid var(--sun);outline-offset:-
 .scene-steps button:focus-visible{outline-color:var(--sun)}
 @media(prefers-reduced-motion:no-preference){
  .route-5 .scene.ready .scene-slide:not([hidden]) .photo{animation:open-circle .76s cubic-bezier(.2,.68,.2,1) both}
- .route-5 .scene.ready .scene-slide:not([hidden]) .burst{animation:bloom .94s cubic-bezier(.23,.7,.23,1) both}
- @keyframes bloom{0%{transform:translate(-50%,56%) scale(.1) rotate(-112deg);opacity:0}28%{opacity:1}74%{transform:translate(0,0) scale(1.09) rotate(9deg)}100%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}}
+ .route-5 .scene.ready .scene-slide:not([hidden]) .burst{animation:burst-bloom .94s cubic-bezier(.23,.7,.23,1) both}
+ @keyframes burst-bloom{0%{transform:translate(-50%,56%) scale(.1) rotate(-112deg);opacity:0}28%{opacity:1}74%{transform:translate(0,0) scale(1.09) rotate(9deg)}100%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}}
 }
 @media(max-width:930px){
  .route-5 .balance .case-facts>div{align-items:center;grid-template-columns:minmax(7.25rem,34%) 1fr}

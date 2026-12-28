@@ -86,7 +86,7 @@
  .showcase .cover .zoom+.zoom img{animation-delay:.1s}
  @keyframes case-enter{from{opacity:.6;scale:1.035}to{opacity:1;scale:1}}
  @supports(animation-timeline:view()){
-  .story .spread-top,.story .stage>header,.story .pj-mock,.story .report-piece h3{animation:chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .story .spread-top,.story .stage>header,.story .chapter>header,.story .pj-mock,.story .report-piece h3{animation:chapter-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
   @keyframes chapter-in{from{translate:0 24px}to{translate:0 0}}
  }
 }
@@ -234,7 +234,7 @@ html:lang(en) .collection.work-9{--series-size:min(5.92vw,6.55rem)}
  .collection .digit-page .numeral,.projecta-shot,.collection .mast .fa-player{animation:ink-in .82s cubic-bezier(.16,.7,.26,1) both}
  @keyframes ink-in{from{rotate:-3deg;scale:.87}to{rotate:0deg;scale:1}}
  @keyframes heading-rise{from{translate:0 25px}to{translate:0 0}}
- @keyframes bloom{0%{transform:translate(-50%,56%) scale(.1) rotate(-100deg);opacity:0}75%{transform:scale(1.09) rotate(9deg)}100%{transform:rotate(6deg);opacity:1}}
+ @keyframes rays-bloom{0%{transform:translate(-50%,56%) scale(.1) rotate(-100deg);opacity:0}75%{transform:scale(1.09) rotate(9deg)}100%{transform:rotate(6deg);opacity:1}}
 }
 /* As peças acompanham o contexto e a decisão. */
 .collection .story.wrap{margin:0;width:100%;max-width:none;--flow:clamp(64px,7.3vw,128px)}
