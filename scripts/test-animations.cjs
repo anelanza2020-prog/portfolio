@@ -97,6 +97,25 @@ async function checkReducedMotion(browser, browserName) {
   }
 }
 
+async function checkResize(browser, browserName) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(350);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `Rolagem lateral após redimensionar para ${width}px`);
+    }
+    assert.deepEqual(errors, [], `${browserName}: erros ao redimensionar a página inicial`);
+    console.log(`${browserName} redimensionamento da página inicial: OK`);
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const engines = [{ name: 'Chrome', type: chromium, options: { channel: 'chrome', args: ['--mute-audio', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } }];
   if (process.env.PORTFOLIO_TEST_WEBKIT === '1') engines.push({ name: 'WebKit', type: webkit, options: {} });
@@ -108,6 +127,7 @@ async function checkReducedMotion(browser, browserName) {
         await checkFallback(browser, engine.name, width);
       }
       await checkReducedMotion(browser, engine.name);
+      await checkResize(browser, engine.name);
     } finally {
       await browser.close();
     }

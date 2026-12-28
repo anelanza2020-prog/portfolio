@@ -175,9 +175,16 @@
       const sizePx=Math.min(width*.99*px/word.offsetWidth,limit,width*.375)
       if(Math.abs(sizePx-px)>.4)name.style.setProperty('--type',sizePx+'px')
     }
-    document.fonts.ready.then(size)
-    new ResizeObserver(size).observe(name.parentElement)
-    window.addEventListener('resize',size,{passive:true})
+    // A atualização pode alterar o próprio tamanho observado. Agendar no
+    // próximo quadro evita ciclos de ResizeObserver em navegadores WebKit.
+    let sizeFrame=0
+    const scheduleSize=()=>{
+      if(sizeFrame)return
+      sizeFrame=requestAnimationFrame(()=>{sizeFrame=0;size()})
+    }
+    document.fonts.ready.then(scheduleSize)
+    new ResizeObserver(scheduleSize).observe(name.parentElement)
+    window.addEventListener('resize',scheduleSize,{passive:true})
   }
 
   const viewer=one('#viewer')
