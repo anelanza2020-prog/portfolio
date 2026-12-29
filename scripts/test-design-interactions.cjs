@@ -192,6 +192,7 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
     assert.equal(await noJS.locator('.cm-grid img').count(), 8);
     assert(await noJS.locator('#cm-name').isDisabled());
     await noJS.goto(`${base}/projetos/relatorio-anual/`, { waitUntil: 'domcontentloaded' });
+    await noJS.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')].every(link => link.sheet));
     assert(await noJS.locator('.report-tabs').isHidden());
     assert.equal(await noJS.locator('.report-panel:visible').count(), 3);
     await noJS.close();

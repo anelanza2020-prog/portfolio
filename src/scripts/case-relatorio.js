@@ -26,6 +26,7 @@
  })
  select(Math.max(0,match()))
  strip.hidden=false
+ strip.style.removeProperty('display')
  window.addEventListener('hashchange',()=>{
    if(match()<0)return
    select(match())
