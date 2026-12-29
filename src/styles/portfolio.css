@@ -77,6 +77,10 @@ footer .script{font:var(--mono);letter-spacing:var(--label-space);text-transform
 .sun{display:block;width:100%;height:100%;position:relative;cursor:pointer;outline-offset:-8px}
 .sun canvas{position:absolute;inset:0;width:100%;height:100%;animation:sun-bloom var(--in) both;transform-origin:50% 95%}
 .hint{position:absolute;left:1%;bottom:4%;width:32%;white-space:nowrap;font:400 clamp(1.25rem,1.75vw,1.875rem)/1.3 var(--subtitle);transform:rotate(-4deg);transform-origin:left bottom;pointer-events:none}
+@media(min-width:761px){
+ html:lang(en) .botanical .hint{white-space:pre-line;line-height:1.08;left:0;bottom:15%;font-size:clamp(1.05rem,1.65vw,1.7rem)}
+ html:lang(en) .botanical .hint svg{width:23%;bottom:110%}
+}
 .hint svg{position:absolute;width:26%;bottom:115%;left:0;overflow:visible}
 .sun:hover+.hint svg{animation:nudge var(--in)}
 .spark{position:absolute;pointer-events:none;right:0;top:9%;width:11%}
@@ -146,6 +150,15 @@ footer .script{font:var(--mono);letter-spacing:var(--label-space);text-transform
 .pick-heading .circle{grid-column:2;grid-row:1/4;width:44px;height:44px;align-self:start}
 .project-pick:is(:hover,:focus-visible) .circle{background:var(--sun);transform:rotate(12deg)}
 .project-pick:hover :is(.expo,.guide,.sports-art) img{transform:scale(1.04)}
+.project-pick .condo-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.37fr) minmax(0,1fr);align-items:center;gap:3%;padding-inline:6%;background:var(--pale)}
+.condo-art img{box-shadow:0 6px 16px #0b3d2030;border-radius:3px}
+.condo-art img:first-child{transform:rotate(-6deg) translateY(4%)}
+.condo-art img:last-child{transform:rotate(6deg) translateY(4%)}
+.condo-art img:nth-child(2){z-index:1;box-shadow:0 8px 20px #0b3d2040}
+@media(prefers-reduced-motion:no-preference){
+ .project-pick:is(:hover,:focus-visible) .condo-art img{transform:rotate(0deg)}
+ .project-pick:is(:hover,:focus-visible) .condo-art img:nth-child(2){transform:translateY(-3%)}
+}
 @media(min-width:761px) and (max-width:1023px){
  .pick-heading{grid-template-columns:1fr;gap:8px}
  .pick-heading .circle{grid-column:1;grid-row:4}
@@ -230,8 +243,38 @@ footer .script{font:var(--mono);letter-spacing:var(--label-space);text-transform
 #audiovisual .film-group h3{font-size:var(--group-title);line-height:1.1;letter-spacing:var(--tracking);margin-bottom:clamp(20px,2.5vw,36px);text-wrap:balance}
 #audiovisual .film-group+.film-group{margin-top:clamp(44px,5vw,80px);padding-top:clamp(32px,4vw,64px);border-top:1px solid #ffffff45}
 #audiovisual .browser{min-width:0}
+#audiovisual .clip-pages:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:12px}
+#audiovisual .clip-pages .mono{color:var(--pale);margin-right:auto}
+#audiovisual .clip-pages button{display:grid;place-items:center;width:44px;height:44px;font:700 .95rem/1 var(--sans);font-variant-numeric:tabular-nums;border-radius:50%}
+#audiovisual .clip-pages button[aria-current]{color:var(--green);background:var(--sun)}
+#audiovisual .clip-pages button:hover:not([aria-current]){background:#ffffff16}
+#audiovisual .clip-pages button:focus-visible{outline-color:var(--sun)}
+#audiovisual .clip-pages ~ .playlist{max-height:none;overflow:visible;padding-right:0}
+#audiovisual .browser{container-type:inline-size}
+@container(max-width:350px){
+ #audiovisual .clip-pages .mono{display:none}
+ #audiovisual .clip-pages:not([hidden]){justify-content:center}
+}
 @media(min-width:761px){
- #videos-com-resultados .playlist{max-height:none;overflow:visible;padding-right:0}
+ #audiovisual .browser{display:flex;flex-direction:column;align-self:start;gap:16px}
+ #audiovisual .browser .transport{margin:0;gap:10px}
+ #audiovisual .browser [data-position]{order:-1;margin-right:auto;display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ #audiovisual .browser [data-position]::before{content:"Vídeo";color:var(--sun)}
+ html:lang(en) #audiovisual .browser [data-position]::before{content:"Video"}
+ #audiovisual .browser .transport .circle{width:44px;height:44px}
+ #audiovisual .browser .transport button:focus-visible{outline-color:var(--sun)}
+ #audiovisual .browser .filters{margin:0}
+ #audiovisual .browser .playlist{grid-template-columns:minmax(0,1fr);max-height:calc(var(--monitor) - 60px);overflow-y:auto;overscroll-behavior-y:auto;scrollbar-gutter:stable;padding-right:8px}
+ #audiovisual #mais-producoes .playlist{max-height:max(320px,calc(var(--monitor) - 168px))}
+ #audiovisual .playlist li:not(.spotlight) button[aria-pressed=true]{background:#ffffff0c;box-shadow:inset 3px 0 var(--sun)}
+ #audiovisual .playlist button img{display:block;width:100%;height:auto;border-radius:4px}
+ #audiovisual .playlist .spotlight{padding-bottom:12px}
+ #audiovisual .playlist .spotlight button{height:auto;padding:12px;grid-template-columns:56px minmax(0,1fr) 32px;grid-template-rows:auto auto;align-items:center;gap:4px 12px}
+ #audiovisual .playlist .spotlight img{grid-area:1/1/3/2}
+ #audiovisual .playlist .spotlight .mono{grid-area:1/2;align-self:end}
+ #audiovisual .playlist .spotlight .clipname{grid-area:2/2;align-self:start}
+ #audiovisual .playlist .spotlight .od-icon{grid-area:1/3/3/4;--od-icon-size:32px}
+ #audiovisual .playlist li:not(.spotlight) button{padding-block:9px;gap:clamp(8px,1vw,16px);grid-template-columns:22px 38px minmax(0,1fr) 22px}
 }
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6%;align-items:center;--monitor:clamp(440px,66vh,720px)}
 .monitor{min-width:0;scroll-margin-top:20px}
@@ -486,7 +529,8 @@ footer h2{font-size:clamp(2.7rem,7.85vw,9rem);margin:20px 0}
  .hero .introduction .pill{width:100%;justify-content:center;gap:12px;min-height:52px;font-size:1rem;padding:12px 20px;text-align:center;white-space:normal}
  .botanical{width:100%;max-width:460px;margin:12px auto 0;aspect-ratio:1.02}
  .spark{right:4%;top:10%}
- .hint{font-size:clamp(1.125rem,5vw,1.375rem);bottom:3.5%;left:2%}
+ .hero .botanical .hint{left:4.5%;bottom:25%;width:3.15em;white-space:pre-line;line-height:1.06;font-size:clamp(1.03rem,4.9vw,1.375rem)}
+ .hero .botanical .hint svg{width:1.3em;bottom:110%}
  :root{--in:760ms cubic-bezier(.2,.64,.28,1);--speed:320ms cubic-bezier(.22,.65,.3,1)}
  .band{--cycle:60s}
  .hero .name .last{animation-delay:80ms}

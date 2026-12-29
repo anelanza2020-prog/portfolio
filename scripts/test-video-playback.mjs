@@ -98,7 +98,8 @@ try {
   await startVideo(page.locator('#videos-com-resultados .monitor video'), 'vídeo da campanha de Poupança');
 
   await page.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
-  await startVideo(page.locator('.live-film video'), 'vídeo da live');
+  await startVideo(page.locator('.live-film video').first(), 'primeiro vídeo da live');
+  await startVideo(page.locator('.live-film video').nth(1), 'segundo vídeo da live');
 
   await page.goto(`${base}/projetos/sicredi-e-jec-futsal/`, { waitUntil: 'domcontentloaded' });
   await Promise.all([

@@ -33,6 +33,22 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       await groups.last().click();
       assert.equal(await groups.last().getAttribute('aria-pressed'), 'true');
       assert(await gallery.locator('figure:not(dialog figure) .art-pager').isHidden());
+      await groups.nth(3).click();
+      assert.equal(await gallery.locator('figure:not(dialog figure) .art-position').innerText(), '01 / 06');
+      assert(!await page.locator('button[data-file*="premiacao-associada-surpresa"]').count());
+      const videoGroup = page.locator('#videos-com-resultados');
+      if (width < 761) {
+        await videoGroup.locator('.choose-clip').click();
+        const pageButtons = videoGroup.locator('.clip-pages button');
+        assert(await pageButtons.count() > 1);
+        assert.equal(await videoGroup.locator('.playlist li:visible').count(), 4);
+        await pageButtons.nth(1).click();
+        assert.equal(await pageButtons.nth(1).getAttribute('aria-current'), 'page');
+        assert.equal(await videoGroup.locator('.playlist li:visible').count(), 4);
+      } else {
+        assert.equal(await videoGroup.locator('.clip-pages').count(), 0);
+        assert.equal(await videoGroup.locator('.playlist').evaluate(el => getComputedStyle(el).overflowY), 'auto');
+      }
 
       await page.goto(`${base}/projetos/sicredi-e-jaragua-futsal/`, { waitUntil: 'domcontentloaded' });
       await page.waitForURL(url => url.pathname === '/' && url.hash === '#jaragua-futsal');
@@ -44,7 +60,7 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       assert(await page.locator('#artes-1').isVisible());
       const emails = page.locator('.lm-inbox');
       await emails.locator('.lm-controls button').last().click();
-      assert.match(await emails.locator('.lm-controls span').innerText(), /2 de 4/);
+      assert.match(await emails.locator('.lm-controls span').innerText(), /2 de 3/);
       await channelTabs.first().click();
       await page.locator('#artes-0 .zoom').first().click();
       const viewer = page.locator('#viewer');
@@ -54,6 +70,32 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       assert.match(await viewer.locator('.gallery-pager span').innerText(), /2 \/ 4/);
       await page.keyboard.press('Escape');
       assert.equal(await viewer.evaluate(dialog => dialog.open), false);
+      assert.equal(await page.locator('.live-film video').count(), 2);
+
+      await page.goto(`${base}/projetos/condominios/`, { waitUntil: 'domcontentloaded' });
+      assert.equal(await page.locator('.cm-grid img').count(), 8);
+      await page.locator('#cm-name').fill('Ana Teste');
+      await page.locator('#cm-phone').fill('47999999999');
+      assert.equal(await page.locator('.cm-final-page [data-cm-name]').innerText(), 'Ana Teste');
+      assert.equal(await page.locator('.cm-final-page [data-cm-phone]').innerText(), '(47) 99999-9999');
+      await page.locator('.cm-link').click();
+      assert.equal(await page.locator('#cm-count').innerText(), '07 / 08');
+      await page.locator('#cm-open').click();
+      assert.equal(await page.locator('#viewer').evaluate(dialog => dialog.open), true);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#viewer').open);
+      await page.locator('.languages button[data-locale="en"]').click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
+      assert.match(await page.locator('.project-story .lead').innerText(), /brochure/i);
+      await page.locator('.languages button[data-locale="pt-BR"]').click();
+
+      await page.goto(`${base}/projetos/relatorio-anual/`, { waitUntil: 'domcontentloaded' });
+      const reportTabs = page.locator('.report-tabs [role="tab"]');
+      assert.equal(await reportTabs.count(), 3);
+      await reportTabs.first().focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await reportTabs.nth(1).getAttribute('aria-selected'), 'true');
+      assert(await page.locator('#secao-06').isVisible());
 
       await page.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
       const sectionMenu = page.locator('.case-jump');
@@ -136,7 +178,7 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
 
     const noJS = await browser.newPage({ javaScriptEnabled: false });
     await noJS.goto(base, { waitUntil: 'domcontentloaded' });
-    assert.equal(await noJS.locator('.art-no-script a').count(), 19, 'As artes devem ter links acessíveis sem JavaScript');
+    assert.equal(await noJS.locator('.art-no-script a').count(), 16, 'As artes devem ter links acessíveis sem JavaScript');
     assert.equal(await noJS.locator('.art-stage').isDisabled(), true);
     await noJS.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
     assert.equal(await noJS.locator('#fa-vinheta').getAttribute('controls'), '', 'Áudio deve ter controles sem JavaScript');
@@ -144,7 +186,14 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
     await noJS.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
     assert(await noJS.locator('.live-tabs').isHidden());
     assert.equal(await noJS.locator('.live-panel:visible').count(), 3);
-    assert.equal(await noJS.locator('.live-film video').getAttribute('controls'), '');
+    assert.equal(await noJS.locator('.live-film video').count(), 2);
+    for (const video of await noJS.locator('.live-film video').all()) assert.equal(await video.getAttribute('controls'), '');
+    await noJS.goto(`${base}/projetos/condominios/`, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('.cm-grid img').count(), 8);
+    assert(await noJS.locator('#cm-name').isDisabled());
+    await noJS.goto(`${base}/projetos/relatorio-anual/`, { waitUntil: 'domcontentloaded' });
+    assert(await noJS.locator('.report-tabs').isHidden());
+    assert.equal(await noJS.locator('.report-panel:visible').count(), 3);
     await noJS.close();
     assert.deepEqual(errors, [], 'Erros de JavaScript nas novas interações');
   } finally {

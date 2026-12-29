@@ -91,6 +91,8 @@
     player.focus({preventScroll:true});
   });
   document.addEventListener('play',event=>{
-    if(event.target.matches('video'))screen.querySelector('iframe')?.remove();
+    if(!event.target.matches('video'))return;
+    screen.querySelector('iframe')?.remove();
+    document.querySelectorAll('.live-film video').forEach(v=>{if(v!==event.target)v.pause()});
   },true);
 })();

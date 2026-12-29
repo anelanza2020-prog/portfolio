@@ -47,25 +47,31 @@
     {
       "href": "#secao-02",
       "number": "01",
-      "label": "Problema",
+      "label": "Diagnóstico interno",
       "child": false
     },
     {
       "href": "#secao-03",
       "number": "02",
-      "label": "Decisão estratégica",
+      "label": "Jornada de engajamento",
       "child": false
     },
     {
       "href": "#secao-06",
       "number": "03",
-      "label": "Execução",
+      "label": "Agenda mensal",
+      "child": false
+    },
+    {
+      "href": "#canais",
+      "number": "04",
+      "label": "Canais",
       "child": false
     },
     {
       "href": "#secao-07",
-      "number": "04",
-      "label": "O que medir",
+      "number": "05",
+      "label": "Validação do piloto",
       "child": false
     }
   ],
@@ -365,21 +371,9 @@
       "child": true
     },
     {
-      "href": "#secao-05",
+      "href": "#redes-relatorio",
       "number": "·",
-      "label": "Carrossel no Instagram",
-      "child": true
-    },
-    {
-      "href": "#secao-06",
-      "number": "·",
-      "label": "Stories",
-      "child": true
-    },
-    {
-      "href": "#secao-07",
-      "number": "·",
-      "label": "Card único",
+      "label": "Redes sociais",
       "child": true
     },
     {
@@ -476,6 +470,38 @@
       "href": "#secao-04",
       "number": "04",
       "label": "Entrega",
+      "child": false
+    }
+  ],
+  "condominios": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#abordagem",
+      "number": "01",
+      "label": "A abordagem",
+      "child": false
+    },
+    {
+      "href": "#contato-editavel",
+      "number": "02",
+      "label": "Personalização",
+      "child": false
+    },
+    {
+      "href": "#roteiro",
+      "number": "03",
+      "label": "As oito telas",
+      "child": false
+    },
+    {
+      "href": "#agencias",
+      "number": "04",
+      "label": "Uso nas agências",
       "child": false
     }
   ]

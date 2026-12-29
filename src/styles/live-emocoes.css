@@ -22,10 +22,10 @@
 .live-numbers>div{grid-template-columns:1fr auto}
 .live-numbers dt{font-weight:400}
 .live-numbers dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.live-film{display:grid;align-items:center;grid-template-columns:minmax(0,min(37%,314px)) 1fr;gap:clamp(20px,3.2vw,62px)}
-.live-film video{border-radius:12px;aspect-ratio:9/16}
-.live-film h3{margin:10px 0 18px}
-.live-film p+p{margin-top:14px}
+.live-film{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,42px);max-width:760px;margin-inline:auto}
+.live-film figure{margin:0;min-width:0}
+.live-film video{border-radius:12px;aspect-ratio:9/16;object-fit:cover}
+.work-live .live-film figcaption{padding:12px 0 0;font:700 clamp(.92rem,1.35vw,1.22rem)/1.3 var(--sans);letter-spacing:-.02em;text-wrap:pretty}
 .work-live .live-rates figcaption{padding:0;font-size:1.12em;line-height:1.24}
 .live-rates p{margin:10px 0 22px}
 .live-rates>div{display:grid;grid-template-columns:8.6em minmax(0,1fr) 5em;align-items:center;gap:14px;margin-top:12px;font-size:clamp(.95rem,1.16vw,1.2rem)}
@@ -38,8 +38,7 @@
  .work-live .stage-content .shots.live-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px),(min-width:761px) and (max-width:930px){
- .live-film{grid-template-columns:1fr;gap:20px}
- .live-film video{width:min(100%,295px);justify-self:center}
+
  .live-list:not(.live-numbers)>div{grid-template-columns:1fr}
  .live-rates>div{grid-template-columns:1fr auto;gap:4px 10px;margin-top:16px}
  .live-rates i{grid-column:1/-1;grid-row:2;height:9px}
@@ -89,29 +88,38 @@
 }
 /* Participação */
 .collection.work-live .story > #presenca.outcome{background:var(--block)}
-#presenca .case-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
-#presenca .case-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:start}
-#presenca .case-facts dt{font-weight:600}
-#presenca .attendance-detail{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(32px,6vw,108px);margin-top:clamp(36px,4vw,72px);border-top:1px solid #ffffff4d;padding-top:clamp(26px,3vw,50px)}
+#presenca .spread-top{margin-bottom:clamp(20px,2.6vw,38px)}
+#presenca .attendance-detail{display:grid;align-items:center;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(30px,5vw,86px)}
+#presenca .aud-board{container-type:inline-size;background:var(--paper);color:var(--green);border-radius:16px;overflow:hidden}
+#presenca .aud-head{background:#e0efd5;display:flex;align-items:end;justify-content:space-between;padding:0 3cqi 0 5cqi}
+#presenca .aud-head h2{color:inherit;line-height:1.04;font-size:clamp(2.65rem,10cqi,5.6rem);margin:0;padding:5cqi 0;letter-spacing:-.04em}
+#presenca .aud-head strong{font-weight:400;display:block}
+#presenca .aud-head span{display:block;margin-top:5px;letter-spacing:-.02em;font:700 clamp(.95rem,3.3cqi,1.5rem)/1.2 var(--sans)}
+#presenca .aud-people{width:40%;flex:none;height:auto}
+#presenca .aud-split{display:grid;grid-template-columns:32% 1fr;align-items:center;padding:5cqi;gap:6cqi;font:400 clamp(.94rem,2.6cqi,1.2rem)/1.3 var(--sans)}
+#presenca .aud-ring{aspect-ratio:1;border-radius:50%;padding:11%;display:grid}
+#presenca .aud-ring>div{background:var(--paper);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(.85rem,2.4cqi,1.1rem)}
+#presenca .aud-ring b{font-size:2em;letter-spacing:-.04em;line-height:1.15}
+#presenca .aud-split dl{margin:0}
+#presenca .aud-split dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1.65cqi 0}
+#presenca .aud-split dl>div+div{border-top:1px solid #153c3022}
+#presenca .aud-split dt{display:flex;align-items:center;gap:.62em}
+#presenca .aud-split i{width:.65em;height:.65em;border-radius:50%;flex:none}
+#presenca .aud-split dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+@container(max-width:490px){
+ #presenca .aud-split{grid-template-columns:1fr;gap:14px;padding:22px 5cqi 14px}
+ #presenca .aud-ring{width:clamp(144px,46cqi,175px);justify-self:center;padding:0;place-items:center}
+ #presenca .aud-ring>div{width:78%;aspect-ratio:1}
+ #presenca .aud-split dl>div{padding:10px 0}
+ #presenca .aud-people{width:45%}
+}
 #presenca .attendance-detail h3{font:400 clamp(1.45rem,2.15vw,2.6rem)/1.15 var(--display);letter-spacing:-.03em;color:inherit;margin:0 0 1em;text-wrap:balance}
 #presenca .attendance-regions dl{margin:0;display:grid;gap:1.1em}
 #presenca .attendance-regions dl>div{display:grid;grid-template-columns:1fr auto;gap:.4em;align-items:baseline}
 #presenca .attendance-regions dd{margin:0;color:var(--sun);font-weight:700;font-variant-numeric:tabular-nums}
 #presenca .attendance-regions dl>div::after{content:"";display:block;grid-column:1/-1;height:8px;width:var(--length);background:var(--sun);border-radius:4px;transform-origin:left}
-#presenca .attendance-profile p{max-width:48ch;line-height:1.5;text-wrap:pretty}
-#presenca .attendance-profile p+p{margin-top:.8em}
-#presenca .attendance-profile strong{color:var(--sun);font-weight:700}
-@media(max-width:930px){
- #presenca .case-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
- #presenca .case-facts>div{gap:6px}
- #presenca .case-facts dd{font-size:clamp(2rem,7.7vw,3.1rem)}
- #presenca .case-facts dt{font-size:1rem;line-height:1.3}
+@media(max-width:960px){
  #presenca .attendance-detail{grid-template-columns:1fr;gap:36px}
- #presenca .attendance-profile p{max-width:62ch}
-}
-@media(max-width:380px){
- #presenca .case-facts{column-gap:12px}
- #presenca .case-facts dt{font-size:.94rem}
 }
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){

@@ -99,30 +99,42 @@
       ]
     ]
   },
+  "sicredi-joinville-volei-de-ferias.mp4": {
+    "scope": "Roteiro criativo · Captação · Edição de entretenimento",
+    "context": "Ativação leve durante o recesso das quadras para manter a parceria com o Joinville Vôlei próxima da torcida.",
+    "metrics": [["20,0 mil", "views orgânicas"], ["4,78%", "engajamento", "528 interações"], ["1,81x", "reexibição", "42h assistidas"]]
+  },
+  "night-run-joinville-volei.mp4": {
+    "scope": "Direção de cena · Captação · Edição para Reels",
+    "context": "Ação de co-branding conectando os atletas do Joinville Vôlei à divulgação da Sicredi Night Run.",
+    "metrics": [["12,1 mil", "views orgânicas"], ["4,27%", "engajamento", "350 interações"], ["1,47x", "reexibição", "24h assistidas"]]
+  },
   "encontro-parceiros-mapfre.mp4": {
-    "scope": "Captação · Edição · Série em duas partes",
+    "scope": "Roteiro seriado · Direção de entrevista · Edição narrativa",
     "metrics": [
       [
-        "16,2 mil",
-        "visualizações acumuladas"
+        "4,97%",
+        "engajamento",
+        "333 interações"
       ],
       [
-        "52,2%",
-        "continuidade entre episódios"
+        "10,8 mil",
+        "views",
+        "1,61x reexibição"
       ],
       [
-        "16 s",
-        "tempo médio no desfecho",
-        "+23%"
+        "13 s",
+        "retenção média",
+        "28h assistidas"
       ]
     ],
-    "label": "Resultados da série",
-    "context": "A surpresa do sorteio do Seguro de Vida Sicredi com a MAPFRE abre a série.",
+    "label": "Resultados do episódio",
+    "context": "Primeiro episódio da história real de um associado contemplado no Seguro de Vida, criando gancho para a revelação.",
     "related": "seguro-vida-premiacao-50-mil.mp4",
     "action": "Assistir à parte 2"
   },
   "seguro-vida-premiacao-50-mil.mp4": {
-    "scope": "Captação · Edição · Série em duas partes",
+    "scope": "Storytelling documental · Edição de desfecho",
     "metrics": [
       [
         "16,2 mil",
@@ -139,7 +151,7 @@
       ]
     ],
     "label": "Resultados da série",
-    "context": "A mesma entrega do Seguro de Vida Sicredi com a MAPFRE continua até o desfecho.",
+    "context": "Segundo episódio com o desfecho da entrega de R$ 50 mil, convertendo o alcance inicial em atenção aprofundada.",
     "related": "encontro-parceiros-mapfre.mp4",
     "action": "Assistir à parte 1"
   },

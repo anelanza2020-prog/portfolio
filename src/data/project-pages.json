@@ -76,5 +76,11 @@
     "title": "Theo e a pesquisa de NPS — Ane Beatriz",
     "anchor": "theo-e-nps",
     "bodyClass": "detail work-theo"
+  },
+  {
+    "slug": "condominios",
+    "title": "Prospecção Especializada: Condomínios — Ane Beatriz",
+    "anchor": "condominios",
+    "bodyClass": "detail route-5 collection work-condo"
   }
 ]

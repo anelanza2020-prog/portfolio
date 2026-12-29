@@ -1,20 +1,50 @@
-.report-piece{min-width:0}
-.report-piece+.report-piece{border-top:var(--rule);margin-top:clamp(32px,4.5vw,64px);padding-top:clamp(28px,3.5vw,52px)}
-.work-9 .report-piece h3{font:400 var(--card-title)/1.12 var(--display);letter-spacing:var(--tracking);margin-bottom:14px}
-.report-piece>p{max-width:66ch;text-wrap:pretty}
-.report-piece>p+p{margin-top:12px}
-.report-piece .report-link{display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:46px;padding:12px 20px;border:1px solid var(--green);border-radius:40px;font:700 1rem/1.3 var(--sans);max-width:100%;white-space:normal;transition:background .2s,color .2s}
-.report-piece .report-link{margin-top:20px;color:var(--paper);background:var(--green)}
-.report-piece .report-link:is(:hover,:focus-visible){background:var(--sun);border-color:var(--sun);color:var(--forest)}
-.work-9 .report-piece .shots{margin-block:22px 0}
-.work-9 .report-piece .report-card{margin-inline:auto}
-.work-9 .report-prints .report-print{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(min-width:761px){.work-9 #secao-03>header{position:sticky;top:calc(var(--top) + 28px)}}
-@media(max-width:560px){.work-9 .report-prints .report-print{grid-template-columns:1fr}.report-piece .report-link{width:100%}}
-.work-9 .report-reading{margin-top:22px;padding:0 var(--inset)}
+.work-9 .showcase .report-cover{overflow:hidden;border-radius:14px;margin:0}
+.work-9 .report-cover .zoom,.work-9 .report-cover img{display:block;width:100%;height:auto}
+.work-9 #secao-03 h3{font:400 clamp(1.55rem,2.5vw,2.85rem)/1.12 var(--display);letter-spacing:var(--tracking);margin-bottom:14px}
+.work-9 #secao-03 p{max-width:62ch;text-wrap:pretty}
+.work-9 .report-block{border-top:var(--rule);padding-top:clamp(26px,3vw,52px);margin:0}
+.work-9 .report-block+.report-block{margin-top:clamp(40px,5vw,86px)}
+.work-9 .report-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:5%;align-items:start}
+.work-9 .report-intro p+p{margin-top:12px}
+.work-9 #edicao-digital{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.work-9 #edicao-digital p{max-width:55ch}
+.work-9 .report-link{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:12px;min-height:46px;font:700 1rem/1.3 var(--sans);margin:0;padding:14px 22px;border:1px solid var(--green);border-radius:40px;color:var(--paper);background:var(--green)}
+.work-9 .report-link:is(:hover,:focus-visible){background:var(--sun);color:var(--green);border-color:var(--sun)}
+.work-9 .report-prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.56fr);align-items:start;gap:clamp(14px,2.25vw,40px);margin-top:clamp(24px,3vw,48px)}
+.work-9 .report-prints figure{min-width:0;margin:0}
+.work-9 .report-prints figure:first-child{grid-row:span 2}
+.work-9 .report-prints figcaption{margin:0;padding:10px 0 0;color:var(--muted);font:var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.work-9 .report-prints .shots.one{margin:0;max-width:none}
+.work-9 .report-prints img{border-radius:8px}
+.work-9 .report-social-top{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.work-9 #secao-03 .report-social-top h3{margin-bottom:0}
+.work-9 .report-tabs{display:flex;gap:clamp(14px,2.2vw,34px);border-bottom:var(--rule);align-items:stretch}
+.work-9 .report-tabs button{font:700 1rem/1.25 var(--sans);min-height:48px;padding:10px 0;border-bottom:4px solid transparent;text-align:center}
+.work-9 .report-tabs button:is(:hover,[aria-selected=true]){border-color:var(--sun);color:var(--green)}
+.work-9 .report-panel{margin-top:24px;min-width:0}
+.work-9 .report-panel[role=tabpanel]>h4{display:none}
+.work-9 #secao-03 .report-panel>p{max-width:78ch}
+.work-9 .report-panel .shots{margin:24px 0 0;gap:clamp(12px,1.6vw,28px)}
+.work-9 .report-panel .report-stories{max-width:960px;margin-inline:auto}
+.work-9 .report-panel .report-card{margin-inline:auto;max-width:min(100%,380px)}
+.work-9 .report-reading{margin-top:28px;padding:0 var(--inset)}
 .report-reading summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-weight:700;line-height:1.35}
 .report-reading summary::-webkit-details-marker{display:none}
 .report-reading summary::marker{content:""}
 .report-reading summary::after{content:"";flex:none;width:10px;height:10px;margin:0 6px 5px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .report-reading[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
 .report-reading dl{padding-bottom:var(--inset)}
+@media(max-width:760px){
+ .work-9 .report-intro,.work-9 #edicao-digital{display:block}
+ .work-9 .report-link{margin-top:18px}
+ .work-9 .report-prints{grid-template-columns:1fr;gap:22px}
+ .work-9 .report-prints figure:first-child{width:min(76%,320px);justify-self:center}
+ .work-9 .report-tabs{width:100%;justify-content:space-between;gap:8px}
+ .work-9 .report-tabs button{font-size:clamp(.87rem,3.8vw,1rem)}
+ .work-9 .report-panel .shots.report-feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .work-9 .report-panel .shots.report-stories{gap:8px}
+}
+@media(max-width:570px){
+ .work-9 .report-panel .shots.report-stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:thin;scrollbar-color:var(--green) var(--pale);padding:4px 0 12px}
+ .work-9 .report-stories>*{flex:0 0 min(72%,255px);scroll-snap-align:start}
+}

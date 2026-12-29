@@ -26,6 +26,8 @@ As peças da live de educação financeira foram recebidas em WebP e preservadas
 
 Na atualização de 28/12/2026, a captura da transmissão da live (`transmissao.png`) foi convertida para WebP de alta qualidade em `media/projects/live-emocoes/transmissao.webp`, o vídeo `night-run-2-edicao-inscricao.mp4` (H.264/AAC) foi reorganizado com `faststart` junto de sua capa em WebP, e as três cenas da entrega de prêmios da campanha de Poupança incorporadas no design foram extraídas e convertidas para WebP em `media/projects/poupanca/cena-entrega-01.webp` a `03.webp`. Todos os originais permanecem preservados em `_raw/design-2026-12-28-ajustes/`.
 
+Na atualização de 29/12/2026, as oito páginas da apresentação de condomínios e a nova imagem do relatório foram copiadas do OpenDesign já em WebP. O segundo vídeo de divulgação da live foi convertido do MOV original para MP4 H.264/AAC, com largura de 720 pixels e carregamento progressivo; o MOV original, a capa do vídeo e as imagens recebidas estão preservados em `_raw/design-2026-12-29-ajustes/`.
+
 As peças impressas selecionadas foram renderizadas dos PDFs originais para WebP: a prévia é menor e a ampliação tem até 2.000 pixels no lado maior. A codificação WebP é sem perda, embora o redimensionamento e a conversão do PDF para pixels limitem a resolução em relação ao original. Para reconstruí-las, rode `npm run media:render-pdf` e depois `npm run media:optimize`. Os documentos marcados para uso interno não são disponibilizados na página.
 
 ## Adicionar uma mídia

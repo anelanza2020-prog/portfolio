@@ -1,3 +1,4 @@
+import clipReports from '../data/video-results.json'
 (() => {
   'use strict'
   const one=(s,root=document)=>root.querySelector(s)
@@ -356,105 +357,6 @@
     choose(active)
     goToPanel()
   }
-  // As duas partes da entrega compartilham os mesmos resultados.
-  const awardMetrics=[
-    ['16,2 mil','visualizações acumuladas'],
-    ['52,2%','continuidade entre episódios'],
-    ['16 s','tempo médio no desfecho','+23%']
-  ]
-  const award={
-    scope:'Captação · Edição · Série em duas partes',
-    metrics:awardMetrics,
-    label:'Resultados da série'
-  }
-  const clipReports={
-    'poupanca-43-ganhadores.mp4':{
-      scope:'Coordenação regional · Captação · Edição',
-      context:'Reuni as reações e os depoimentos dos ganhadores de 43 minibikes em um Reel de encerramento da campanha em 16 cidades.',
-      label:'100% orgânico · R$ 0 em mídia paga',
-      metrics:[
-        ['10,4 mil','visualizações orgânicas','20h 24min assistidas'],
-        ['7,1 mil','contas alcançadas','1,46 visualização por conta'],
-        ['172','interações líquidas','≈ 2,4% sobre o alcance']
-      ]
-    },
-    'projeto-esporte-infantil.mp4':{
-      scope:'Cobertura de ação social · Captação · Edição',
-      context:'Mais do que registrar a entrega de chuteiras e uniformes para 80 crianças e adolescentes, o objetivo foi traduzir o que o esporte representa na prática: pertencimento, autoestima e oportunidades reais de futuro.',
-      emphasis:'pertencimento, autoestima e oportunidades reais de futuro.',
-      metrics:[
-        ['9,24%','taxa de engajamento','342 interações'],
-        ['1,68x','índice de reexibição','6,2 mil views'],
-        ['12 s','retenção média']
-      ]
-    },
-    'previdencia-privada-imposto-de-renda.mp4':{
-      scope:'Roteiro · Captação · Edição',
-      context:'Usei o Imposto de Renda para explicar a previdência privada.',
-      metrics:[
-        ['53,7 mil','visualizações'],
-        ['15 s','tempo médio','65 h acumuladas'],
-        ['8,95×','índice de reexibição']
-      ]
-    },
-    'seguro-protecao.mp4':{
-      scope:'Roteiro · Captação · Edição de retenção',
-      context:'Tradução de um tema técnico e preventivo para linguagem cotidiana e acessível no feed.',
-      metrics:[
-        ['81,2 mil','views orgânicas'],
-        ['76,2 mil','alcance','~58% do quadro social'],
-        ['1,07x','índice de reexibição']
-      ]
-    },
-    'jec-futsal-poupamigos.mp4':{
-      scope:'Cobertura esportiva · Captação · Edição',
-      context:'Para aproximar o Sicredi da torcida, mostrei os Poupamigos no jogo.',
-      metrics:[
-        ['18,5 mil','visualizações'],
-        ['12,3 mil','contas alcançadas'],
-        ['1,88%','engajamento ativo','233 interações']
-      ]
-    },
-    'encontro-parceiros-mapfre.mp4':{
-      ...award,
-      context:'A surpresa do sorteio do Seguro de Vida Sicredi com a MAPFRE abre a série.',
-      related:'seguro-vida-premiacao-50-mil.mp4',action:'Assistir à parte 2'
-    },
-    'seguro-vida-premiacao-50-mil.mp4':{
-      ...award,
-      context:'A mesma entrega do Seguro de Vida Sicredi com a MAPFRE continua até o desfecho.',
-      related:'encontro-parceiros-mapfre.mp4',action:'Assistir à parte 1'
-    },
-    'premio-jeep-sicredi.mp4':{
-      scope:'Planejamento com agência · Captação surpresa · Edição de impacto',
-      context:'Primeiro ato da entrega do prêmio máximo da Poupança Rende Mais 2025, focado no clímax da surpresa para maximizar prova social e alcance orgânico.',
-      related:'premio-jeep-depoimento.mp4',action:'Assistir à parte 2',
-      metrics:[
-        ['46,9 mil','views orgânicas'],
-        ['1.175','interações','4,18% de engajamento'],
-        ['13 s','retenção média','122 h assistidas']
-      ]
-    },
-    'premio-jeep-depoimento.mp4':{
-      scope:'Direção de entrevista · Storytelling documental · Edição narrativa',
-      context:'Segundo episódio da série do ganhador do Jeep, aprofundando a trajetória do associado e convertendo o alcance em engajamento qualificado.',
-      related:'premio-jeep-sicredi.mp4',action:'Assistir à parte 1',
-      metrics:[
-        ['5,21%','taxa de engajamento'],
-        ['1,63x','índice de reexibição','6,2 mil views'],
-        ['53,1 mil','views somadas na série']
-      ]
-    },
-    'historia-associado-veiculo.mp4':{
-      scope:'Captação · Edição · Entrega de prêmio',
-      context:'Em Itapoá, registrei a reação do associado ao receber o segundo Polo da Poupança Premiada 2026 da Sicredi Norte SC.',
-      metrics:[
-        ['19,2 mil','visualizações'],
-        ['5,33%','engajamento','639 interações'],
-        ['13 s','retenção média']
-      ]
-    }
-  }
   // Destaques editoriais e vídeos com métricas ficam juntos. Em Mais produções, as coberturas de eventos vêm depois de Poupança e Night Run.
   const key=btn=>btn.dataset.file.split('/').pop()
   const mainList=one('#videos-com-resultados .playlist')
@@ -538,6 +440,46 @@
     // No celular, o seletor se abre no fluxo da página, sem uma segunda rolagem.
     const browser=playlist.closest('.browser')
     const transport=one('.transport',browser)
+    // No computador a lista é contínua; no celular cada página tem até quatro vídeos.
+    const pageSize=4
+    let set=clips,current=clips[0]
+    const numbers=new Map(clips.filter(clip=>!clip.parentElement.classList.contains('spotlight'))
+      .map(clip=>[clip,one('.mono',clip)]))
+    const originalNumbers=new Map(Array.from(numbers,([clip,label])=>[clip,label.textContent]))
+    const pages=element('div','clip-pages')
+    pages.setAttribute('role','group')
+    pages.setAttribute('aria-label','Páginas da lista de vídeos')
+    const showPage=index=>{
+      if(!compact.matches)return
+      set.forEach((clip,i)=>clip.parentElement.hidden=Math.floor(i/pageSize)!==index)
+      all('button',pages).forEach((button,i)=>{
+        if(i===index)button.setAttribute('aria-current','page')
+        else button.removeAttribute('aria-current')
+      })
+    }
+    const buildPages=()=>{
+      if(!compact.matches){
+        pages.remove()
+        set.forEach((clip,i)=>{
+          clip.parentElement.hidden=false
+          const label=numbers.get(clip)
+          if(label)label.textContent=two(i+1)
+        })
+        return
+      }
+      for(const [clip,label] of numbers)label.textContent=originalNumbers.get(clip)
+      playlist.before(pages)
+      const count=Math.ceil(set.length/pageSize)
+      pages.hidden=count<2
+      pages.replaceChildren(element('span','mono','Páginas'))
+      for(let i=0;i<count;i++){
+        const page=element('button','',two(i+1))
+        page.type='button'
+        page.setAttribute('aria-label','Página '+(i+1)+' de '+count)
+        page.onclick=()=>showPage(i)
+        pages.append(page)
+      }
+    }
     const choose=element('button','choose-clip')
     const cue=element('span','choose-label','Escolher vídeo')
     const close=element('span','close-label','Fechar lista')
@@ -547,6 +489,7 @@
     const toggleList=open=>{
       choose.setAttribute('aria-expanded',String(open))
       browser.hidden=compact.matches&&!open
+      if(open)showPage(Math.floor(set.indexOf(current)/pageSize))
       cue.hidden=open
       close.hidden=!open
     }
@@ -558,9 +501,11 @@
       }else{
         if(choose.isConnected)choose.replaceWith(position)
         studio.append(browser)
-        browser.append(transport)
+        browser.prepend(transport)
       }
       toggleList(false)
+      buildPages()
+      showPage(Math.floor(set.indexOf(current)/pageSize))
     }
     choose.onclick=()=>{
       const opening=browser.hidden
@@ -576,7 +521,6 @@
     })
     arrange()
     compact.addEventListener('change',arrange)
-    let set=clips,current=clips[0]
     const select=(btn,play,scrollList=true)=>{
       if(play&&compact.matches){
         if(browser.contains(document.activeElement))choose.focus({preventScroll:true})
@@ -595,6 +539,7 @@
       describe(btn,title)
       one('a',error).href=btn.dataset.file
       position.textContent=two(set.indexOf(btn)+1)+' / '+two(set.length)
+      showPage(Math.floor(set.indexOf(btn)/pageSize))
       if(scrollList&&!compact.matches){
         const rel=btn.getBoundingClientRect().top-playlist.getBoundingClientRect().top
         if(rel<0||rel+btn.offsetHeight>playlist.clientHeight)playlist.scrollTop+=rel
@@ -627,6 +572,7 @@
         return visible
       })
       playlist.scrollTop=0
+      buildPages()
       if(set.length)select(set[0],false)
     })
     all('[data-step]',studio).forEach(b=>b.onclick=()=>select(set[(set.indexOf(current)+Number(b.dataset.step)+set.length)%set.length],true))

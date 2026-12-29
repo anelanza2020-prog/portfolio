@@ -699,6 +699,70 @@
     "width": 1081,
     "height": 1920
   },
+  "projects/condominios/tela-01.webp": {
+    "key": "projects/condominios/tela-01.webp",
+    "size": 204016,
+    "hash": "b015631979ac",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-02.webp": {
+    "key": "projects/condominios/tela-02.webp",
+    "size": 195084,
+    "hash": "48f5b2b39bd6",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-03.webp": {
+    "key": "projects/condominios/tela-03.webp",
+    "size": 134152,
+    "hash": "b5dbe7f0c36f",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-04.webp": {
+    "key": "projects/condominios/tela-04.webp",
+    "size": 163374,
+    "hash": "5790a1f933f8",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-05.webp": {
+    "key": "projects/condominios/tela-05.webp",
+    "size": 226674,
+    "hash": "8e86fa996079",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-06.webp": {
+    "key": "projects/condominios/tela-06.webp",
+    "size": 112146,
+    "hash": "a01ffd9a602c",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-07.webp": {
+    "key": "projects/condominios/tela-07.webp",
+    "size": 64420,
+    "hash": "a4dcdf281edd",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
+  "projects/condominios/tela-08.webp": {
+    "key": "projects/condominios/tela-08.webp",
+    "size": 22742,
+    "hash": "e5ad8f4492b4",
+    "contentType": "image/webp",
+    "width": 1350,
+    "height": 1913
+  },
   "projects/expogestao/ane.webp": {
     "key": "projects/expogestao/ane.webp",
     "size": 115564,
@@ -851,6 +915,14 @@
     "width": 1720,
     "height": 1720
   },
+  "projects/live-emocoes/capa-video-2.webp": {
+    "key": "projects/live-emocoes/capa-video-2.webp",
+    "size": 106356,
+    "hash": "ea3f23ff3740",
+    "contentType": "image/webp",
+    "width": 720,
+    "height": 1280
+  },
   "projects/live-emocoes/capa-video.webp": {
     "key": "projects/live-emocoes/capa-video.webp",
     "size": 148954,
@@ -858,6 +930,12 @@
     "contentType": "image/webp",
     "width": 720,
     "height": 1280
+  },
+  "projects/live-emocoes/convite-live-2.mp4": {
+    "key": "projects/live-emocoes/convite-live-2.mp4",
+    "size": 16685030,
+    "hash": "4b45fdab8055",
+    "contentType": "video/mp4"
   },
   "projects/live-emocoes/convite-live.mp4": {
     "key": "projects/live-emocoes/convite-live.mp4",
@@ -1194,6 +1272,14 @@
     "contentType": "image/webp",
     "width": 1234,
     "height": 1600
+  },
+  "projects/relatorio-anual/folder-2025.webp": {
+    "key": "projects/relatorio-anual/folder-2025.webp",
+    "size": 126484,
+    "hash": "45ff1a69de62",
+    "contentType": "image/webp",
+    "width": 1152,
+    "height": 864
   },
   "projects/relatorio-anual/impresso-aberto.webp": {
     "key": "projects/relatorio-anual/impresso-aberto.webp",

@@ -80,7 +80,7 @@ async function checkProjectGrid(page, expected, label) {
     });
     const result = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, links: document.querySelectorAll('#projetos a').length, clips: document.querySelectorAll('.playlist button').length, background: getComputedStyle(document.querySelector('.sun')).backgroundImage }));
     assert(result.scroll <= result.width, `Página inicial com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
-    assert.equal(result.links, 9, 'A seleção deve reunir os nove projetos do novo design');
+    assert.equal(result.links, 10, 'A seleção deve incluir o projeto de condomínios');
     assert.equal(await page.locator('#projetos-visuais .art-series').count(), 5, 'A galeria deve mostrar as cinco séries visuais');
     assert.equal(result.clips, videos.length);
     assert(result.background.includes('girassol-estatico'));
