@@ -1,4 +1,10 @@
 {
+  "docs/ane-beatriz-lanza-curriculo-2027.pdf": {
+    "key": "docs/ane-beatriz-lanza-curriculo-2027.pdf",
+    "size": 50730,
+    "hash": "e640e651151a",
+    "contentType": "application/pdf"
+  },
   "docs/ane-beatriz-lanza-curriculo.pdf": {
     "key": "docs/ane-beatriz-lanza-curriculo.pdf",
     "size": 211048,
@@ -850,6 +856,14 @@
     "contentType": "image/jpeg",
     "width": 1080,
     "height": 720
+  },
+  "projects/expogestao/totem-jogo-da-memoria.webp": {
+    "key": "projects/expogestao/totem-jogo-da-memoria.webp",
+    "size": 129322,
+    "hash": "80926fc2e845",
+    "contentType": "image/webp",
+    "width": 1800,
+    "height": 1199
   },
   "projects/fala-sicredi-podcast/capa-spotify.svg": {
     "key": "projects/fala-sicredi-podcast/capa-spotify.svg",

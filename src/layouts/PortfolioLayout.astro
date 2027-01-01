@@ -6,6 +6,7 @@ import HeaderHome from '../components/portfolio-v2/HeaderHome.astro';
 import HeaderCase from '../components/portfolio-v2/HeaderCase.astro';
 import Footer from '../components/portfolio-v2/Footer.astro';
 import ImageViewer from '../components/portfolio-v2/ImageViewer.astro';
+import seoPages from '../data/seo.json';
 
 interface Props {
   title?: string;
@@ -21,7 +22,23 @@ const {
   caseAnchor,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
-const image = new URL('/media/portfolio/perfil/ane-beatriz-retrato.webp', Astro.site ?? Astro.url);
+const key = Astro.url.pathname === '/' ? 'home' : Astro.url.pathname.split('/').filter(Boolean).at(-1) ?? 'home';
+const pageMetadata = (seoPages as Record<string, { title: string; description: string; image: string; imageAlt?: string }>)[key];
+const pageTitle = pageMetadata?.title ?? title;
+const pageDescription = pageMetadata?.description ?? description;
+const image = new URL(pageMetadata?.image ?? '/media/portfolio/perfil/ane-beatriz-retrato.webp', Astro.site ?? Astro.url);
+const imageAlt = pageMetadata?.imageAlt ?? 'Retrato de Ane Beatriz';
+const englishPage = new URL(canonical);
+englishPage.searchParams.set('lang', 'en');
+const home = new URL('/', Astro.site ?? Astro.url).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: 'Ane Beatriz', inLanguage: ['pt-BR', 'en-US'], creator: { '@id': `${home}#ane` } },
+    { '@type': 'Person', '@id': `${home}#ane`, name: 'Ane Beatriz', url: home, sameAs: ['https://www.linkedin.com/in/marketing-digital-ane/'] },
+    { '@type': 'WebPage', '@id': `${canonical.href}#page`, url: canonical.href, name: pageTitle, description: pageDescription, inLanguage: 'pt-BR', isPartOf: { '@id': `${home}#website` }, author: { '@id': `${home}#ane` }, image: image.href },
+  ],
+};
 ---
 
 <!doctype html>
@@ -30,17 +47,30 @@ const image = new URL('/media/portfolio/perfil/ane-beatriz-retrato.webp', Astro.
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f8f8f1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="Ane Beatriz" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="icon" type="image/svg+xml" href="/flor.svg" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={canonical} />
+    <link rel="alternate" hreflang="en" href={englishPage} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ane Beatriz" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body id="inicio" class={bodyClass} style="--sun-static:url('/media/portfolio/girassol/girassol-estatico-desktop.webp');--sun-static-mobile:url('/media/portfolio/girassol/girassol-estatico-celular.webp')">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

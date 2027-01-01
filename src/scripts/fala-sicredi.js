@@ -96,3 +96,55 @@
   select(0);
   list.hidden = false;
 })();
+
+// Cada peça volta a animar somente depois de sair da área visível.
+;(() => {
+  const cards = document.querySelectorAll('.fa-cuts .fa-cut, .fa-lower .shots')
+  if (!cards.length || !('IntersectionObserver' in window)) return
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const active = new WeakSet()
+  const timers = new WeakMap()
+  const stop = card => {
+    clearTimeout(timers.get(card))
+    card.classList.remove('fa-run')
+    active.delete(card)
+  }
+  const play = card => {
+    if (reduced.matches || card.classList.contains('fa-run')) return
+    card.classList.add('fa-run')
+    timers.set(card, window.setTimeout(() => card.classList.remove('fa-run'), 2100))
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const card = entry.target
+      if (!entry.isIntersecting) {
+        stop(card)
+        continue
+      }
+      const height = Math.min(entry.boundingClientRect.height,entry.rootBounds?.height || innerHeight)
+      if (active.has(card) || entry.intersectionRect.height < height * .5) continue
+      active.add(card)
+      const image = card.querySelector('img')
+      if (image && !image.complete) {
+        const onImageReady = () => {
+          image.removeEventListener('load', onImageReady)
+          image.removeEventListener('error', onImageReady)
+          if (active.has(card)) play(card)
+        }
+        image.addEventListener('load', onImageReady, {once:true})
+        image.addEventListener('error', onImageReady, {once:true})
+        if (image.complete) onImageReady()
+      } else play(card)
+    }
+  }, {rootMargin:'-64px 0px 0px',threshold:[0,.1,.2,.3,.4,.5,.55,.6,.7,.8,.9,1]})
+  for (const card of cards) {
+    observer.observe(card)
+    const trigger = card.closest('.zoom') || card.querySelector('.zoom') || card
+    trigger.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') play(card)
+    })
+    trigger.addEventListener('focus', () => {
+      if (trigger.matches(':focus-visible')) play(card)
+    })
+  }
+})()

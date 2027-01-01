@@ -44,3 +44,5 @@ O site serve somente mídias referenciadas nos componentes e os vídeos do catá
 A publicação também testa a reprodução no Google Chrome, tanto na página quanto dentro de um projeto, usando um vídeo sintético curto em `tests/fixtures/`. Esse arquivo é apenas para testes e não substitui nenhuma mídia do R2.
 
 Ao renomear um vídeo, renomeie também sua capa e ajuste o `slug` no catálogo e no script de migração quando o arquivo vier de `_raw/`. Rode a otimização para atualizar o manifesto e sincronize o R2 antes de publicar o código. As versões em maior resolução das artes são carregadas apenas quando a pessoa amplia uma imagem; os originais permanecem em `_raw/`.
+
+Na atualização de 01/01/2027, a nova foto do totem da ExpoGestão foi convertida para WebP com 1.800 pixels de largura, preservando o crédito presente na imagem. O currículo atualizado foi publicado com um nome novo, sem substituir a versão anterior. As cópias recebidas estão em _raw/design-2027-01-01-ajustes/.

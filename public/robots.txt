@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio.ane-lanza2020.workers.dev/sitemap-index.xml

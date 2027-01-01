@@ -70,14 +70,16 @@ try {
   const eventsFilter = more.locator('[data-filter="2"]');
   await eventsFilter.click();
   assert.equal(await eventsFilter.getAttribute('aria-pressed'), 'true', 'O filtro não foi selecionado');
-  const expo = more.locator('[data-file$="/expogestao-cobertura.mp4"]');
-  await expo.click();
+  const opening = more.locator('[data-file$="/inauguracao-vila-nova.mp4"]');
+  await opening.click();
   await playing(moreVideo, 'vídeo escolhido na lista');
-  await more.locator('[data-step="1"]').click();
-  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/expogestao-2025-estande.mp4'));
+  const next = more.locator('[data-file$="/movimento-batalhao-getulio-vargas.mp4"]');
+  await next.focus();
+  await next.press('Enter');
+  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/movimento-batalhao-getulio-vargas.mp4'));
   await playing(moreVideo, 'próximo vídeo');
-  await more.locator('[data-step="-1"]').click();
-  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/expogestao-cobertura.mp4'));
+  await opening.click();
+  await page.waitForFunction(() => document.querySelector('#mais-producoes .monitor video').currentSrc.endsWith('/inauguracao-vila-nova.mp4'));
 
   await results.locator('[data-file$="/encontro-parceiros-mapfre.mp4"]').click();
   await playing(resultsVideo, 'primeira parte da série');

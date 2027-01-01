@@ -504,5 +504,37 @@
       "label": "Uso nas agências",
       "child": false
     }
+  ],
+  "marca-ane": [
+    {
+      "href": "#inicio",
+      "number": "↑",
+      "label": "Apresentação",
+      "child": false
+    },
+    {
+      "href": "#identidade",
+      "number": "01",
+      "label": "Minha identidade",
+      "child": false
+    },
+    {
+      "href": "#paleta",
+      "number": "02",
+      "label": "Cores e letras",
+      "child": false
+    },
+    {
+      "href": "#grafismos",
+      "number": "03",
+      "label": "Grafismos",
+      "child": false
+    },
+    {
+      "href": "#processo",
+      "number": "04",
+      "label": "Processo criativo",
+      "child": false
+    }
   ]
 }

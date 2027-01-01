@@ -80,7 +80,7 @@ async function checkProjectGrid(page, expected, label) {
     });
     const result = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, links: document.querySelectorAll('#projetos a').length, clips: document.querySelectorAll('.playlist button').length, background: getComputedStyle(document.querySelector('.sun')).backgroundImage }));
     assert(result.scroll <= result.width, `Página inicial com rolagem lateral em ${width}px: ${JSON.stringify(result)}`);
-    assert.equal(result.links, 10, 'A seleção deve incluir o projeto de condomínios');
+    assert.equal(result.links, 11, 'A seleção deve incluir a marca pessoal e o projeto de condomínios');
     assert.equal(await page.locator('#projetos-visuais .art-series').count(), 5, 'A galeria deve mostrar as cinco séries visuais');
     assert.equal(result.clips, videos.length);
     assert(result.background.includes('girassol-estatico'));
@@ -214,7 +214,7 @@ async function checkProjectGrid(page, expected, label) {
     assert(await page.locator('#run-parcerias').isVisible());
 
     await page.goto(`${base}/projetos/projecta/`, { waitUntil:'domcontentloaded' });
-    await page.locator('.pj-tabs').waitFor({ state:'visible' });
+    await page.locator('.pj-library .pj-tabs').waitFor({ state:'visible' });
     await page.locator('[data-part="letra"] summary').click();
     assert.equal(await page.locator('.pj-demo').getAttribute('data-step'), 'letra');
     await page.locator('.pj-demo [data-zone="capacete"]').focus();
@@ -226,7 +226,7 @@ async function checkProjectGrid(page, expected, label) {
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value:{ writeText:async value => { window.__copiedColor = value; } }, configurable:true }));
     await page.locator('[data-hex="#0F2A44"]').click();
     assert.equal(await page.evaluate(() => window.__copiedColor), '#0F2A44');
-    const projectTabs = page.locator('.pj-tabs [role=tab]');
+    const projectTabs = page.locator('.pj-library .pj-tabs [role=tab]');
     await projectTabs.first().focus();
     await page.keyboard.press('End');
     assert.equal(await projectTabs.last().getAttribute('aria-selected'), 'true');
@@ -290,7 +290,7 @@ async function checkProjectGrid(page, expected, label) {
     assert(await noJS.locator('#formacao summary').isVisible());
     await noJS.goto(`${base}/projetos/projecta/`, { waitUntil:'domcontentloaded' });
     await waitForStyles(noJS);
-    assert(await noJS.locator('.pj-tabs').isHidden());
+    assert.equal(await noJS.locator('.pj-tabs:visible').count(), 0);
     assert.equal(await noJS.locator('.pj-set:visible').count(), 4);
     await noJS.goto(`${base}/projetos/sicredi-night-run/`, { waitUntil:'domcontentloaded' });
     await waitForStyles(noJS);

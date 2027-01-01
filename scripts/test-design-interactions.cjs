@@ -47,8 +47,16 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
         assert.equal(await videoGroup.locator('.playlist li:visible').count(), 4);
       } else {
         assert.equal(await videoGroup.locator('.clip-pages').count(), 0);
-        assert.equal(await videoGroup.locator('.playlist').evaluate(el => getComputedStyle(el).overflowY), 'auto');
+        assert.equal(await videoGroup.locator('.playlist').evaluate(el => getComputedStyle(el).overflowX), 'auto');
+        const rail = videoGroup.locator('.playlist');
+        const selected = await videoGroup.locator('button[data-file][aria-pressed="true"]').getAttribute('data-file');
+        await videoGroup.locator('.rail-step').last().click();
+        await page.waitForFunction(el => el.scrollLeft > 0, await rail.elementHandle());
+        assert.equal(await videoGroup.locator('button[data-file][aria-pressed="true"]').getAttribute('data-file'), selected);
+        assert.equal(await page.locator('#mais-producoes .playlist').evaluate(el => getComputedStyle(el).overflowY), 'auto');
       }
+      assert.equal(await page.locator('#audiovisual .playlist [data-file]').count(), 22);
+      assert.equal(await page.locator('#marca-ane').getAttribute('href'), '/projetos/ane-beatriz/');
 
       await page.goto(`${base}/projetos/sicredi-e-jaragua-futsal/`, { waitUntil: 'domcontentloaded' });
       await page.waitForURL(url => url.pathname === '/' && url.hash === '#jaragua-futsal');
@@ -126,13 +134,55 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       await podcastTabs.first().focus();
       await page.keyboard.press('End');
       assert.equal(await podcastTabs.last().getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('.fa-programs dt').count(), 4);
+      await page.locator('.languages button[data-locale="en"]').click();
+      assert.match(await page.locator('#fa-programs-title').innerText(), /Podcast segments/);
+      await page.locator('.languages button[data-locale="pt-BR"]').click();
+      if (width < 761) {
+        const positions = await page.locator('.fa-cuts .fa-cut').evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
+        assert(positions[0] < positions[1] && positions[1] < positions[2], 'As três artes devem aparecer em coluna no celular');
+      }
 
       await page.goto(`${base}/projetos/materiais-impressos/`, { waitUntil: 'domcontentloaded' });
-      const guideTabs = page.locator('.pj-explore [role="tab"]');
-      await guideTabs.first().focus();
+      const questions = page.locator('.pj-question');
+      await questions.first().focus();
       await page.keyboard.press('ArrowRight');
-      assert.equal(await guideTabs.nth(1).getAttribute('aria-selected'), 'true');
-      assert(await page.locator('#pj-product-1').isVisible());
+      assert.equal(await questions.nth(1).getAttribute('aria-pressed'), 'true');
+      assert(await page.locator('#pj-answer-1').isVisible());
+      await page.locator('.pj-zone').last().click();
+      assert.equal(await questions.last().getAttribute('aria-pressed'), 'true');
+      assert(await page.locator('#pj-answer-2').isVisible());
+      await page.locator('.languages button[data-locale="en"]').click();
+      assert.match(await page.locator('#pj-answer-2 p').innerText(), /toll tag/i);
+      await page.locator('.languages button[data-locale="pt-BR"]').click();
+
+      await page.goto(`${base}/projetos/projecta/`, { waitUntil: 'domcontentloaded' });
+      await page.locator('#tab-tipografia').click();
+      assert(await page.locator('#tipografia').isVisible());
+      assert(await page.locator('#cores').isHidden());
+      await page.locator('#tab-versoes').click();
+      assert(await page.locator('#versoes').isVisible());
+      await page.locator('[data-preview-launch]').click();
+      assert.equal(await page.locator('#viewer').evaluate(dialog => dialog.open), true);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#viewer').open);
+      await page.locator('[data-pj-target="equipe"]').click();
+      assert(await page.locator('#equipe').isVisible());
+      await page.locator('.languages button[data-locale="en"]').click();
+      assert.match(await page.locator('#etapa-05').innerText(), /Brand details/);
+      await page.locator('.languages button[data-locale="pt-BR"]').click();
+
+      await page.goto(`${base}/projetos/ane-beatriz/`, { waitUntil: 'domcontentloaded' });
+      await page.locator('[data-mark="0"]').click();
+      assert(await page.locator('.ab-symbol').isVisible());
+      await page.locator('[data-mark="2"]').click();
+      assert(await page.locator('.ab-hand').isVisible());
+      await page.waitForSelector('.ab-language-title .languages');
+      await page.locator('.ab-language-title button[data-locale="en"]').click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
+      assert.match(await page.locator('#marca-1').innerText(), /One flower/);
+      assert.equal(await page.locator('.top .languages button[data-locale="en"]').getAttribute('aria-pressed'), 'true');
+      await page.locator('.ab-language-title button[data-locale="pt-BR"]').click();
 
       for (const { slug } of pages.filter(project => !['sicredi-e-jaragua-futsal', 'aniversarios-das-cidades', 'theo-e-nps'].includes(project.slug))) {
         await page.goto(`${base}/projetos/${slug}/`, { waitUntil: 'domcontentloaded' });
@@ -148,6 +198,7 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
       await enBtn.click();
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
       assert.equal(await enBtn.getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('.byline').innerText(), /Marketing and Communications/);
       await page.locator('#poupanca-sicredi-2024').click();
       await page.waitForURL(url => url.pathname.includes('/projetos/poupanca-sicredi-2024'));
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'en-US');
@@ -183,6 +234,12 @@ const base = (process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:4321').replace
     await noJS.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
     assert.equal(await noJS.locator('#fa-vinheta').getAttribute('controls'), '', 'Áudio deve ter controles sem JavaScript');
     assert(await noJS.locator('#fa-vinheta').isVisible());
+    await noJS.goto(`${base}/projetos/materiais-impressos/`, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('.pj-answer:visible').count(), 3);
+    assert(await noJS.locator('.pj-questions').isHidden());
+    await noJS.goto(`${base}/projetos/projecta/`, { waitUntil: 'domcontentloaded' });
+    assert.equal(await noJS.locator('#sistema .pj-panel:visible').count(), 3);
+    assert.equal(await noJS.locator('[data-preview-launch]').isDisabled(), true);
     await noJS.goto(`${base}/projetos/live-emocoes/`, { waitUntil: 'domcontentloaded' });
     assert(await noJS.locator('.live-tabs').isHidden());
     assert.equal(await noJS.locator('.live-panel:visible').count(), 3);

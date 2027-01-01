@@ -91,7 +91,31 @@ async function checkReducedMotion(browser, browserName) {
     await page.locator('.scene .carousel').scrollIntoViewIfNeeded();
     assert.equal(await page.locator('.scene-slide:not([hidden]) .burst').evaluate(el => getComputedStyle(el).animationName), 'none');
     assert.equal(await page.locator('.reveal-pending').count(), 0);
+    await page.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.fa-cuts').scrollIntoViewIfNeeded();
+    assert.equal(await page.locator('.fa-cut .fa-illustration').first().evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await page.locator('.fa-lower .zoom').evaluate(el => getComputedStyle(el).animationName), 'none');
     console.log(`${browserName} preferência por movimento reduzido: OK`);
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkPodcastMotion(browser, browserName, width) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
+  try {
+    await page.goto(`${base}/projetos/fala-sicredi-podcast/`, { waitUntil: 'domcontentloaded' });
+    const cards = page.locator('.fa-cut');
+    for (let index = 0; index < 3; index++) {
+      const card = await cards.nth(index).elementHandle();
+      await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForFunction(el => el.classList.contains('fa-run'), card, { timeout: 6000 });
+      assert.equal(await cards.nth(index).locator('.fa-illustration').evaluate(el => getComputedStyle(el).animationName), 'fa-illustration-in');
+    }
+    await page.locator('.fa-lower .shots').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(() => document.querySelector('.fa-lower .shots')?.classList.contains('fa-run'), null, { timeout: 6000 });
+    assert.equal(await page.locator('.fa-lower .zoom').evaluate(el => getComputedStyle(el).animationName), 'fa-guest-in');
+    console.log(`${browserName} ${width}px artes do podcast: OK`);
   } finally {
     await page.close();
   }
@@ -117,14 +141,16 @@ async function checkResize(browser, browserName) {
 }
 
 (async () => {
-  const engines = [{ name: 'Chrome', type: chromium, options: { channel: 'chrome', args: ['--mute-audio', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } }];
-  if (process.env.PORTFOLIO_TEST_WEBKIT === '1') engines.push({ name: 'WebKit', type: webkit, options: {} });
+  const engines = [];
+  if (process.env.PORTFOLIO_TEST_WEBKIT !== 'only') engines.push({ name: 'Chrome', type: chromium, options: { channel: 'chrome', args: ['--mute-audio', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } });
+  if (['1', 'only'].includes(process.env.PORTFOLIO_TEST_WEBKIT)) engines.push({ name: 'WebKit', type: webkit, options: {} });
   for (const engine of engines) {
     const browser = await engine.type.launch({ headless: true, ...engine.options });
     try {
       for (const width of [390, 1440]) {
         for (const route of routes) await checkPage(browser, engine.name, width, route);
         await checkFallback(browser, engine.name, width);
+        await checkPodcastMotion(browser, engine.name, width);
       }
       await checkReducedMotion(browser, engine.name);
       await checkResize(browser, engine.name);

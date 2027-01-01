@@ -440,7 +440,7 @@ import clipReports from '../data/video-results.json'
     // No celular, o seletor se abre no fluxo da página, sem uma segunda rolagem.
     const browser=playlist.closest('.browser')
     const transport=one('.transport',browser)
-    // No computador a lista é contínua; no celular cada página tem até quatro vídeos.
+    // O seletor do celular mantém as páginas de quatro itens.
     const pageSize=4
     let set=clips,current=clips[0]
     const numbers=new Map(clips.filter(clip=>!clip.parentElement.classList.contains('spotlight'))
@@ -449,25 +449,85 @@ import clipReports from '../data/video-results.json'
     const pages=element('div','clip-pages')
     pages.setAttribute('role','group')
     pages.setAttribute('aria-label','Páginas da lista de vídeos')
+    playlist.id=studio.closest('.film-group').id+'-itens'
+    // No desktop, percorrer as capas não muda a reprodução.
+    const sideList=!!studio.closest('#mais-producoes')
+    const visibleCount=()=>Number(getComputedStyle(playlist).getPropertyValue('--visible'))||1
+    const moveRail=left=>playlist.scrollBy({left,behavior:motion.matches?'instant':'smooth'})
+    const railSteps=sideList?[]:all('[data-step]',transport).map((source,i)=>{
+      const arrow=element('button','circle rail-step')
+      arrow.type='button'
+      arrow.setAttribute('aria-controls',playlist.id)
+      arrow.setAttribute('aria-label',i?'Mostrar vídeos seguintes':'Mostrar vídeos anteriores')
+      arrow.append(one('svg',source).cloneNode(true))
+      arrow.onclick=()=>{
+        if(set.length<2)return
+        const stride=set[1].parentElement.getBoundingClientRect().left-set[0].parentElement.getBoundingClientRect().left
+        moveRail((i?1:-1)*stride*Math.max(1,visibleCount()-1))
+      }
+      return arrow
+    })
+    const syncRail=()=>{
+      if(sideList||compact.matches)return
+      const fits=set.length<=visibleCount()
+      for(const arrow of railSteps)if(arrow.hidden!==fits)arrow.hidden=fits
+      const end=playlist.scrollWidth-playlist.clientWidth
+      railSteps[0].disabled=playlist.scrollLeft<=1
+      railSteps[1].disabled=playlist.scrollLeft>=end-1
+    }
+    const revealClip=clip=>{
+      if(!clip||clip.parentElement.hidden)return
+      const item=clip.parentElement.getBoundingClientRect(),box=playlist.getBoundingClientRect()
+      if(sideList){
+        const delta=item.top<box.top?item.top-box.top:item.bottom>box.bottom?item.bottom-box.bottom:0
+        if(delta)playlist.scrollBy({top:delta,behavior:motion.matches?'instant':'smooth'})
+        return
+      }
+      if(item.left<box.left-1)moveRail(item.left-box.left)
+      else if(item.right>box.right+1)moveRail(item.right-box.right)
+    }
+    if(!sideList){
+      playlist.addEventListener('scroll',syncRail,{passive:true})
+      if('ResizeObserver' in window)new ResizeObserver(syncRail).observe(playlist)
+      else window.addEventListener('resize',syncRail)
+    }
+    playlist.addEventListener('keydown',event=>{
+      if(compact.matches||event.altKey||event.ctrlKey||event.metaKey)return
+      const index=set.indexOf(event.target)
+      if(index<0)return
+      const directions=sideList?{ArrowUp:index-1,ArrowDown:index+1}:{ArrowLeft:index-1,ArrowRight:index+1}
+      const next={...directions,Home:0,End:set.length-1}[event.key]
+      if(next===undefined)return
+      event.preventDefault()
+      if(set[next]){
+        set[next].focus({preventScroll:true})
+        revealClip(set[next])
+      }
+    })
     const showPage=index=>{
-      if(!compact.matches)return
-      set.forEach((clip,i)=>clip.parentElement.hidden=Math.floor(i/pageSize)!==index)
+      if(!compact.matches){
+        syncRail()
+        revealClip(current)
+        return
+      }
+      const page=Math.max(0,Math.min(index,Math.ceil(set.length/pageSize)-1))
+      set.forEach((clip,i)=>clip.parentElement.hidden=Math.floor(i/pageSize)!==page)
       all('button',pages).forEach((button,i)=>{
-        if(i===index)button.setAttribute('aria-current','page')
+        if(i===page)button.setAttribute('aria-current','page')
         else button.removeAttribute('aria-current')
       })
     }
     const buildPages=()=>{
+      for(const [clip,label] of numbers)label.textContent=originalNumbers.get(clip)
       if(!compact.matches){
         pages.remove()
-        set.forEach((clip,i)=>{
-          clip.parentElement.hidden=false
-          const label=numbers.get(clip)
-          if(label)label.textContent=two(i+1)
-        })
+        set.forEach(clip=>clip.parentElement.hidden=false)
+        if(sideList)return
+        playlist.before(railSteps[0])
+        playlist.after(railSteps[1])
+        syncRail()
         return
       }
-      for(const [clip,label] of numbers)label.textContent=originalNumbers.get(clip)
       playlist.before(pages)
       const count=Math.ceil(set.length/pageSize)
       pages.hidden=count<2
@@ -476,6 +536,7 @@ import clipReports from '../data/video-results.json'
         const page=element('button','',two(i+1))
         page.type='button'
         page.setAttribute('aria-label','Página '+(i+1)+' de '+count)
+        page.setAttribute('aria-controls',playlist.id)
         page.onclick=()=>showPage(i)
         pages.append(page)
       }
@@ -494,7 +555,9 @@ import clipReports from '../data/video-results.json'
       close.hidden=!open
     }
     const arrange=()=>{
+      transport.hidden=!compact.matches
       if(compact.matches){
+        railSteps.forEach(arrow=>arrow.remove())
         position.replaceWith(choose)
         choose.append(cue,close,position)
         ;(video.closest('.video-controls-frame')||video).after(transport,browser)
@@ -521,7 +584,7 @@ import clipReports from '../data/video-results.json'
     })
     arrange()
     compact.addEventListener('change',arrange)
-    const select=(btn,play,scrollList=true)=>{
+    const select=(btn,play)=>{
       if(play&&compact.matches){
         if(browser.contains(document.activeElement))choose.focus({preventScroll:true})
         toggleList(false)
@@ -540,25 +603,24 @@ import clipReports from '../data/video-results.json'
       one('a',error).href=btn.dataset.file
       position.textContent=two(set.indexOf(btn)+1)+' / '+two(set.length)
       showPage(Math.floor(set.indexOf(btn)/pageSize))
-      if(scrollList&&!compact.matches){
-        const rel=btn.getBoundingClientRect().top-playlist.getBoundingClientRect().top
-        if(rel<0||rel+btn.offsetHeight>playlist.clientHeight)playlist.scrollTop+=rel
-      }
       if(play){
         if(compact.matches&&(video.getBoundingClientRect().top<65||transport.getBoundingClientRect().bottom>innerHeight))monitor.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
+        if(!compact.matches&&video.getBoundingClientRect().top<(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)){
+          monitor.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})
+        }
         video.play().catch(err=>{if(current===btn&&err.name!=='AbortError')error.hidden=false})
         if(!motion.matches&&!compact.matches)video.animate([{opacity:.25},{opacity:1}],{duration:250,easing:'ease-out'})
       }
     }
     clips.forEach(c=>{
-      c.onclick=()=>select(c,true,false)
+      c.onclick=()=>select(c,true)
     })
     caption.setAttribute('aria-atomic','true')
     // Um link de projeto seleciona o clipe no player da sua própria lista, sem iniciar o som.
     const requested=new URLSearchParams(location.search).get('video')
     const target=requested && byFile.get(requested+'.mp4')
     if(target)select(target,false)
-    else if(video.getAttribute('src')!==current.dataset.file)select(current,false,false)
+    else if(video.getAttribute('src')!==current.dataset.file)select(current,false)
     else{
       position.textContent='01 / '+two(clips.length)
       describe(current,one('.clipname',current).textContent)
@@ -571,8 +633,8 @@ import clipReports from '../data/video-results.json'
         c.parentElement.hidden=!visible
         return visible
       })
-      playlist.scrollTop=0
       buildPages()
+      if(sideList&&!compact.matches)playlist.scrollTop=0
       if(set.length)select(set[0],false)
     })
     all('[data-step]',studio).forEach(b=>b.onclick=()=>select(set[(set.indexOf(current)+Number(b.dataset.step)+set.length)%set.length],true))

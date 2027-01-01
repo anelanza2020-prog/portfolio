@@ -8,6 +8,7 @@ const sources = [
   'src/styles/site-accessibility.css',
   'src/styles/live-emocoes.css',
   'src/data/visual-projects.json',
+  'src/data/seo.json',
   ...componentDirs.flatMap((dir) => fs.readdirSync(dir)
     .filter((name) => name.endsWith('.astro'))
     .map((name) => `${dir}/${name}`)),
